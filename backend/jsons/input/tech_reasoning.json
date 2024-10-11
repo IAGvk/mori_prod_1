@@ -1,32 +1,4 @@
 {
-  "0": {
-    "dataVolume": "extensive",
-    "dataQuality": "high",
-    "dataSensitivity": "good",
-    "accuracyTolerance": "good"
-  },
-  "1": {
-    "dataVolume": "extensive",
-    "dataQuality": "good",
-    "dataSensitivity": "good",
-    "accuracyTolerance": "high"
-  },
-  "2": {
-    "dataVolume": "extensive",
-    "dataQuality": "high",
-    "dataSensitivity": "high",
-    "accuracyTolerance": "good"
-  },
-  "3": {
-    "dataVolume": "extensive",
-    "dataQuality": "good",
-    "dataSensitivity": "good",
-    "accuracyTolerance": "good"
-  },
-  "4": {
-    "dataVolume": "extensive",
-    "dataQuality": "high",
-    "dataSensitivity": "high",
-    "accuracyTolerance": "high"
-  }
+  "email": "alice.smith@example.com",
+  "password": "Password@123"
 }

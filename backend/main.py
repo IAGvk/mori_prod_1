@@ -2,7 +2,7 @@ import io
 import os
 import json
 from typing import Dict, Tuple
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException, Query, Header
 from fastapi.responses import StreamingResponse
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, validator
@@ -41,6 +41,9 @@ class SlideData(BaseModel):
 class PresentationData(BaseModel):
     slides: List[SlideData]
 
+class UserLogin(BaseModel):
+    email: str
+    password: str
 
 def text_fits(text_frame, max_size):
     """
@@ -217,6 +220,8 @@ def add_chart(slide, data, chart_type):
         plot.data_labels.font.size = Pt(8)
         plot.data_labels.font.color.rgb = RGBColor(0, 0, 0)  # Black color
 
+def ensure_directory(path):
+    os.makedirs(path, exist_ok=True)
 # Function 1: Save data to a JSON file
 def save_to_json(path: str, filename: str, data: dict):
     full_path = os.path.join(path, filename)
@@ -271,12 +276,19 @@ def filter_slides(slides, selected_cards):
 class DataModel(BaseModel):
     data: dict
 
+class UserLoginData(BaseModel):
+    email: str
+    password: str
+
+class UserLogin(BaseModel):
+    data: UserLoginData
+
 class GeneratePPTRequest(BaseModel):
     type: str  
     selected_cards: List[str] 
 
 @app.post("/save-business-context")
-async def save_business_context(data: DataModel):
+async def save_business_context(data: DataModel, user_id: str = Header(...)):
     save_to_json("./jsons/input/", "business_context.json", data.data)
     suggestion_output, status_code, error_message = read_from_json("./jsons/output/", "suggestion_output.json")
     if status_code != 200:
@@ -347,6 +359,20 @@ async def generate_ppt(request: GeneratePPTRequest):
         media_type="application/vnd.openxmlformats-officedocument.presentationml.presentation",
         headers={"Content-Disposition": f"attachment; filename={filename}"}
     )
+
+@app.post("/login")
+def login(data: UserLogin):
+    print("user details", data.data)
+    users, status_code, error_message = read_from_json("./jsons/users/", "users.json")
+    if status_code != 200:
+        raise HTTPException(status_code=status_code, detail=error_message)
+
+    for u in users:
+        if u['email'] == data.data.email and u['password'] == data.data.password:
+            user_details = u.copy()
+            del user_details['password']
+            return {"message": "Login successful", "data": user_details}
+    raise HTTPException(status_code=400, detail="Invalid email or password")
 
 if __name__ == "__main__":
     import uvicorn
