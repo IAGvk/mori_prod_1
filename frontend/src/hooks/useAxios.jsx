@@ -25,7 +25,7 @@ const useAxios = () => {
     const postCall = async (path, body = {}, headers = {}) => {
         setLoading(true);
         try {
-            const response = await axios.post(baseUrl+path, {"data":body}, { headers });
+            const response = await axios.post(baseUrl+path, {"data": body}, { headers });
             return { success: true, data: response.data };
         } catch (err) {
             return { success: false, error: err.message || 'Error occurred' };

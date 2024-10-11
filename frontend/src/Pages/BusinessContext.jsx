@@ -10,7 +10,7 @@ import { useApp } from "context/AppContext";
 
 const BusinessContext = () => {
 
-    const { handleDefaultSuggestions } = useApp();
+    const { handleDefaultSuggestions, userDetails } = useApp();
     const navigate = useNavigate()
     const { postCall } = useAxios()
     const [mainInfo, setMainInfo] = useState({ persona: '', businessVertical: '', winningAspiration: '' });

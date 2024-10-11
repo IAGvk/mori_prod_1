@@ -3,8 +3,6 @@ import { ToastContainer } from 'react-toastify';
 import Header from 'components/Header/Index';
 import Sidebar from 'components/SideBar/Index';
 
-
-
 const DefaultLayout = ({ children }) => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
 

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import useAxios from "hooks/useAxios";
 import { toast } from 'react-toastify';
@@ -10,28 +10,61 @@ const AITechEnablement = () => {
   const { postCall } = useAxios();
   const { techEnableValues } = useApp();
   const [currentArea, setCurrentArea] = useState(0);
+  const [currentQuestion, setCurrentQuestion] = useState(0);
   const [answers, setAnswers] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [techEnablementAreas, setTechEnablementAreas] = useState([]);
   const [showResult, setShowResult] = useState(false);
-  const [FinalresultValues, setFinalResultValues] = useState([])
+  const [FinalresultValues, setFinalResultValues] = useState([]);
+  const [messages, setMessages] = useState([]);
+  const messagesEndRef = useRef(null);
 
-  const handleSelectChange = (assessmentIndex, questionId, value) => {
+  const handleAnswer = (selectedOption) => {
+    const section = techEnablementAreas[currentArea];
+    const question = section.questions[currentQuestion];
     setAnswers(prev => ({
       ...prev,
-      [assessmentIndex]: {
-        ...(prev[assessmentIndex] || {}),
-        [questionId]: value
+      [currentArea]: {
+        ...(prev[currentArea] || {}),
+        [question.id]: selectedOption
       }
     }));
+
+    setMessages((preMessages) => {
+      if(preMessages[preMessages.length-1].type === "user"){
+        preMessages[preMessages.length-1].options.forEach((option)=>{
+          if(option.value === selectedOption.value){
+            option.selected = true
+            preMessages[preMessages.length-1].isAnswered = true
+          }
+        })
+      }
+
+      const updatedMessages = [
+        ...preMessages,
+        { type: 'user', content: selectedOption.label }
+      ];
+      if (currentQuestion < section.questions.length - 1) {
+        const nextQuestion = currentQuestion + 1;
+        setCurrentQuestion(nextQuestion);
+        updatedMessages.push(
+          { type: 'bot', content: section.questions[nextQuestion].label },
+          { type: 'user', content: 'options', options: section.questions[nextQuestion].options, "isAnswered":false }
+        );
+      } else if (currentArea < techEnablementAreas.length - 1) {
+        updatedMessages.push({ type: 'bot', content: 'Great! Let\'s move on to the next section.' });
+      } else {
+        updatedMessages.push({ type: 'bot', content: 'Thank you for completing the assessment!' });
+      }
+      return updatedMessages;
+    })
   };
 
   const handleSubmit = async (event) => {
     event.preventDefault();
     setIsSubmitting(true);
     await new Promise(resolve => setTimeout(resolve, 2000));
-    console.log('Submitted answers:', answers);
     setShowResult(true);
     const result = await postCall("save-tech-reasoning", answers);
       if(result.success){
@@ -52,9 +85,36 @@ const AITechEnablement = () => {
   const canProceed =  currentArea < (techEnablementAreas.length - 1) && isCurrentAssessmentComplete();
   const canSubmit = currentArea === (techEnablementAreas.length - 1) && isCurrentAssessmentComplete();
 
+
+  const scrollToBottom = () => {
+    messagesEndRef.current?.scrollIntoView({ behavior: "smooth",block: "end", inline: "nearest" });
+  };
+
+  useEffect(()=>{
+    if(messages.length){
+      scrollToBottom()
+    }
+  },[messages]);
+
   useEffect(()=>{
     setTechEnablementAreas(techEnableValues);
   },[techEnableValues])
+
+  useEffect(() => {
+    if(techEnablementAreas.length){
+      initializeSection();
+    }
+  }, [currentArea, techEnablementAreas]);
+
+  const initializeSection = () => {
+    const section = techEnablementAreas[currentArea];
+      setMessages([
+        { type: 'bot', content: `Let's discuss ${section.title}.` },
+        { type: 'bot', content: section.questions[0].label },
+        { type: 'user', content: 'options', options: section.questions[0].options, "isAnswered":false }
+      ]);
+      setCurrentQuestion(0);
+  };
 
   if (techEnablementAreas.length === 0) {
     return <div>Loading...</div>;
@@ -69,7 +129,7 @@ const AITechEnablement = () => {
           transition={{ duration: 0.5 }}
           className="w-full"
         >
-          <div className="bg-white shadow-xl rounded-lg overflow-hidden">
+          <div className="bg-white shadow-xl rounded-lg overflow-hidden my-6">
             <div className="bg-primary text-white p-4">
               <h2 className="text-xl font-bold">{techEnablementAreas[currentArea]?.title}</h2>
               <p className="text-sm text-light-gray">
@@ -103,41 +163,43 @@ const AITechEnablement = () => {
               
               <h3 className="font-semibold text-md text-primary mb-3">Reasoning statements</h3>
               
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={currentArea}
-                  initial={{ opacity: 0, x: 50 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: -50 }}
-                  transition={{ duration: 0.3 }}
-                >
-                  <form onSubmit={handleSubmit} className="space-y-4">
-                    {techEnablementAreas[currentArea]?.questions.map((question, index) => (
-                      <motion.div 
-                        key={question.id} 
-                        className="space-y-1"
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 0.1 * index, duration: 0.5 }}
-                      >
-                        <label htmlFor={question.id} className="block text-sm font-medium text-dusky-teal">{question.label}</label>
-                        <select 
-                          id={question.id}
-                          onChange={(e) => handleSelectChange(currentArea, question.id, e.target.value)}
-                          className="w-full p-2 text-sm text-left shadow-sm bg-white border border-primary rounded-md focus:outline-none focus:ring-1 focus:ring-primary"
-                        >
-                          <option value="">Select an option</option>
-                          {question.options.map((option) => (
-                            <option key={option.value} value={option.value}>
-                              {option.label}
-                            </option>
-                          ))}
-                        </select>
-                      </motion.div>
-                    ))}
-                  </form>
-                </motion.div>
-              </AnimatePresence>
+              <div ref={messagesEndRef} className="flex-grow overflow-auto p-4 space-y-4">
+                {messages.map((message, index) => (
+                  <div key={index} className={`flex ${message.type === 'bot' ? 'justify-start' : 'justify-end'}`}>
+                    <div className={`max-w-xs md:max-w-md min-w-125 p-3 rounded-lg ${message.type === 'bot' ? 'bg-primary text-white' : 'bg-light-gray text-dusky-teal'}`}>
+                      {message.content === 'options' ? (
+                        <div className="space-y-2">
+                          {message.options.map((option, optIndex) => {
+                              return (
+                              <label key={option.value} className={`px-4 flex items-center space-x-2 rounded-full transition-all duration-300 ease-in-out "
+                                ${
+                                  message.isAnswered
+                                    ? option.selected
+                                      ? "bg-primary text-white"
+                                      : "bg-light-gray text-dusky-teal"
+                                    : "hover:bg-primary hover:text-white"
+                                }
+                              `}>
+                              <input
+                                type="checkbox"
+                                name={`question-${currentQuestion}-${optIndex}`}
+                                checked={option.selected}
+                                value={option.value}
+                                onChange={()=> handleAnswer(option)}
+                                className="form-radio"
+                                disabled={message.isAnswered}
+                              />
+                              <span>{option.label}</span>
+                            </label>)
+                          })}
+                        </div>
+                      ) : (
+                        message.content
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
             <div className="bg-light-gray px-4 py-3 flex justify-between">
               <button 

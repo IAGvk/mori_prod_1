@@ -11,8 +11,7 @@ export const AppProvider = ({ children }) => {
   const [LinkedAIArea, setLinkedAIArea] = useState([]);
   const [responsibleAIArea, setResponsibelAIArea] = useState([]);
   const [techEnableValues, setTechEnableValues] = useState([]);
-
-
+  const [userDetails, setUserDetails] = useState({})
   const handleDefaultSuggestions = (suggetions) => {
     setDefaultSuggestions(suggetions);
   };
@@ -36,6 +35,8 @@ export const AppProvider = ({ children }) => {
     defaultRecommendedSuggestions,
     handleDefaultSuggestions,
     handleResultValues,
+    userDetails,
+    setUserDetails
   };
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
