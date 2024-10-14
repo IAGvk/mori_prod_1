@@ -18,7 +18,7 @@ app = FastAPI()
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000"],  # Adjust this to your React app's URL
+    allow_origins=["*"],  # Adjust this to your React app's URL
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -222,6 +222,7 @@ def add_chart(slide, data, chart_type):
 
 def ensure_directory(path):
     os.makedirs(path, exist_ok=True)
+
 # Function 1: Save data to a JSON file
 def save_to_json(path: str, filename: str, data: dict):
     full_path = os.path.join(path, filename)
@@ -271,6 +272,21 @@ def filter_slides(slides, selected_cards):
 
     return {"slides": filtered_slides}
 
+def user_exists(user_id):
+    users, status_code, error_message = read_from_json("./jsons/users/", "users.json")
+    if status_code != 200:
+        if status_code == 404:
+            raise HTTPException(status_code=500, detail="Users file not found")
+        elif status_code == 400:
+            raise HTTPException(status_code=500, detail="Invalid users file")
+        else:
+            raise HTTPException(status_code=500, detail=error_message)
+    
+    for user in users:
+        if user.get('id') == user_id:
+            return {"message": "Login successful", "data": user_id}
+    
+    return None
 
 # Pydantic model for request body
 class DataModel(BaseModel):
@@ -288,20 +304,30 @@ class GeneratePPTRequest(BaseModel):
     selected_cards: List[str] 
 
 @app.post("/save-business-context")
-async def save_business_context(data: DataModel, user_id: str = Header(...)):
-    save_to_json("./jsons/input/", "business_context.json", data.data)
-    suggestion_output, status_code, error_message = read_from_json("./jsons/output/", "suggestion_output.json")
+async def save_business_context(data: DataModel, User_id: str = Header(...)):
+    user_check_result = user_exists(User_id)
+    if user_check_result is None:
+        raise HTTPException(status_code=403, detail="User not found")
+
+    save_to_json(f"./jsons/{User_id}/input/", "business_context.json", data.data)
+    linked_ai_vlaues, status_code, error_message = read_from_json(f"./jsons/{User_id}/output/", "linked_ai_vlaues.json")
+
     if status_code != 200:
         raise HTTPException(status_code=status_code, detail=error_message)
-    return suggestion_output
+    return linked_ai_vlaues
 
 @app.post("/save-suggestions")
-async def save_suggestions(data: DataModel):
-    save_to_json("./jsons/input/", "suggestion_input.json", data.data)
+async def save_suggestions(data: DataModel, User_id: str = Header(...)):
+    print("user id", User_id)
+    user_check_result = user_exists(User_id)
+    if user_check_result is None:
+        raise HTTPException(status_code=403, detail="User not found")
+
+    save_to_json(f"./jsons/{User_id}/input/", "suggestion_input.json", data.data)
     
-    opportunities, opp_status, opp_error = read_from_json("./jsons/output/", "opportunities.json")
-    ai_use, ai_status, ai_error = read_from_json("./jsons/output/", "ai_use.json")
-    tech_enablement, tech_status, tech_error = read_from_json("./jsons/output/", "tech_enablement_values.json")
+    opportunities, opp_status, opp_error = read_from_json(f"./jsons/{User_id}/output/", "opportunities.json")
+    ai_use, ai_status, ai_error = read_from_json(f"./jsons/{User_id}/output/", "ai_use.json")
+    tech_enablement, tech_status, tech_error = read_from_json(f"./jsons/{User_id}/output/", "tech_enablement_values.json")
     
     if opp_status != 200:
         raise HTTPException(status_code=opp_status, detail=opp_error)
@@ -317,15 +343,19 @@ async def save_suggestions(data: DataModel):
     }
 
 @app.post("/save-tech-reasoning")
-async def save_business_context(data: DataModel):
-    save_to_json("./jsons/input/", "tech_reasoning.json", data.data)
-    suggestion_output, status_code, error_message = read_from_json("./jsons/output/", "result.json")
+async def save_business_context(data: DataModel, User_id: str = Header(...)):
+    user_check_result = user_exists(User_id)
+    if user_check_result is None:
+        raise HTTPException(status_code=403, detail="User not found")
+
+    save_to_json(f"./jsons/{User_id}/input/", "tech_reasoning.json", data.data)
+    tech_reasoning_result, status_code, error_message = read_from_json(f"./jsons/{User_id}/output/", "result.json")
     if status_code != 200:
         raise HTTPException(status_code=status_code, detail=error_message)
-    return suggestion_output
+    return tech_reasoning_result
 
 @app.post("/generate-ppt")
-async def generate_ppt(request: GeneratePPTRequest):
+async def generate_ppt(request: GeneratePPTRequest, User_id: str = Header(...)):
     # json_data, status_code, error_message = read_from_json("./jsons/output/", "short_table.json")
     if request.type.lower() not in ["short", "comprehensive"]:
         raise HTTPException(status_code=400, detail="Invalid type. Use 'short' or 'comprehensive'.")
@@ -333,7 +363,7 @@ async def generate_ppt(request: GeneratePPTRequest):
     json_file = "short_table.json" if request.type == "short" else "table.json"
     filename = "short_presentation.pptx" if request.type == "short" else "presentation.pptx"
 
-    json_data, status_code, error_message = read_from_json("./jsons/output/", json_file)
+    json_data, status_code, error_message = read_from_json(f"./jsons/{User_id}/output/", json_file)
 
     # Filter slides
     filtered_json_data = filter_slides(json_data.get("slides", []), request.selected_cards)
@@ -362,7 +392,6 @@ async def generate_ppt(request: GeneratePPTRequest):
 
 @app.post("/login")
 def login(data: UserLogin):
-    print("user details", data.data)
     users, status_code, error_message = read_from_json("./jsons/users/", "users.json")
     if status_code != 200:
         raise HTTPException(status_code=status_code, detail=error_message)
