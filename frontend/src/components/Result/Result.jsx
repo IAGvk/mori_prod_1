@@ -10,7 +10,6 @@ function Result({step, resultValues}) {
   
     const navigate = useNavigate();
     const { getCall } = useAxios()
-    // const { resultValues } = useApp();
     const [selectedCards, setSelectedCards] = useState([]);
 
     const handleCardSelect = (cardName) => {

@@ -28,10 +28,10 @@ const BusinessContext = () => {
     };
   
     const submitMainInfo = () => {
-      if (mainInfo.persona && mainInfo.businessVertical && mainInfo.winningAspiration) {
+      if (mainInfo.persona.trim() && mainInfo.businessVertical.trim() && mainInfo.winningAspiration.trim()) {
         setIsMainInfoSubmitted(true);
       } else {
-        alert('Please fill all main info fields before submitting.');
+        toast.warn('Please fill all main info fields before submitting.');
       }
     };
   
@@ -40,18 +40,22 @@ const BusinessContext = () => {
     };
   
     const addFocusArea = () => {
-      if (newFocusArea.priorityOutcome.trim() !== '') {
+      if (newFocusArea.name.trim() && 
+            newFocusArea.priorityOutcome.trim() && 
+            newFocusArea.measurableTarget.trim() && 
+            newFocusArea.risksAndDependencies.trim()) {
         setFocusAreas([...focusAreas, newFocusArea]);
         setNewFocusArea({ priorityOutcome: '', measurableTarget: '', risksAndDependencies: '', name:'' });
+      }else {
+        toast.warn('Please fill focus area fields before adding new focus area.');
       }
     };
   
     const handleSubmit = async(e) => {
       e.preventDefault();
       const data = {businessContext:mainInfo, focusAreas};
-      const result = await postCall("save-business-context", data);
+      const result = await postCall("save-business-context", data, {'user-id': userDetails.id});
       if(result.success){
-          // handleDefaultSuggestions(suggestions)
           handleDefaultSuggestions(result.data)
           toast.success("your request has been summitted successfully")
           setTimeout(()=>{
@@ -60,9 +64,8 @@ const BusinessContext = () => {
       }else{
           toast.warn(`${result.error}`)
       }
-      
-      // Here you would typically send this data to a server or perform other actions
     };
+
   return (
     <>
       <Breadcrumb pageName="Business Context" />

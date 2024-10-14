@@ -51,7 +51,8 @@ function LogInWithImage () {
       }
       const response = await postCall("login", {email:userForm.email, password:userForm.password});
       if(response.success){
-        setUserDetails(response.data)
+        setUserDetails(response.data.data)
+        localStorage.setItem("userid", response.data.data.id);
         navigate("/business-context")
       } else{
         // console.log("in error", response.error)

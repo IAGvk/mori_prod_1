@@ -1,4 +1,5 @@
 import React, { useEffect, useState, useRef } from 'react';
+import { Bot, User } from "lucide-react";
 import { motion, AnimatePresence } from 'framer-motion';
 import useAxios from "hooks/useAxios";
 import { toast } from 'react-toastify';
@@ -8,7 +9,7 @@ import { useApp } from "context/AppContext";
 
 const AITechEnablement = () => {
   const { postCall } = useAxios();
-  const { techEnableValues } = useApp();
+  const { techEnableValues, userDetails } = useApp();
   const [currentArea, setCurrentArea] = useState(0);
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [answers, setAnswers] = useState({});
@@ -66,7 +67,7 @@ const AITechEnablement = () => {
     setIsSubmitting(true);
     await new Promise(resolve => setTimeout(resolve, 2000));
     setShowResult(true);
-    const result = await postCall("save-tech-reasoning", answers);
+    const result = await postCall("save-tech-reasoning", answers, { "user-id": userDetails.id });
       if(result.success){
         setFinalResultValues(result.data)
         setShowResult(true)
@@ -165,7 +166,10 @@ const AITechEnablement = () => {
               
               <div ref={messagesEndRef} className="flex-grow overflow-auto p-4 space-y-4">
                 {messages.map((message, index) => (
+                  <>
+                  
                   <div key={index} className={`flex ${message.type === 'bot' ? 'justify-start' : 'justify-end'}`}>
+                  {message.type === 'bot' ? <Bot size={24} className="text-primary mr-3" /> : null}
                     <div className={`max-w-xs md:max-w-md min-w-125 p-3 rounded-lg ${message.type === 'bot' ? 'bg-primary text-white' : 'bg-light-gray text-dusky-teal'}`}>
                       {message.content === 'options' ? (
                         <div className="space-y-2">
@@ -197,7 +201,10 @@ const AITechEnablement = () => {
                         message.content
                       )}
                     </div>
+                    {message.type === 'user' ? < User size={24} className="text-warm-red ml-3" /> : null}
                   </div>
+                 
+                  </>
                 ))}
               </div>
             </div>
