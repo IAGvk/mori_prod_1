@@ -1,7 +1,7 @@
 {
   "message": [
     {
-      "id": "1729002709212",
+      "id": "1729003447297",
       "text": "Could you please provide a few examples of implementing operational efficiency?",
       "isBot": true,
       "examples": [
@@ -16,7 +16,7 @@
       "isBot": false
     },
     {
-      "id": "1729002717566",
+      "id": "1729003452070",
       "text": "Could you please provide a few examples of enhancing customer value?",
       "isBot": true,
       "examples": [
@@ -29,12 +29,25 @@
       "isBot": false
     },
     {
-      "id": "1729002724171",
+      "id": "1729003459315",
       "text": "Could you please provide a few examples of achieving competitive advantage?",
       "isBot": true,
       "examples": [
         "Developing unique selling propositions in marketing.",
         "Leveraging exclusive partnerships."
+      ]
+    },
+    {
+      "text": "Could you please provide a few examples of implementing operational efficiency?",
+      "isBot": false
+    },
+    {
+      "id": "1729003467570",
+      "text": "Could you please provide a few examples of fostering innovation?",
+      "isBot": true,
+      "examples": [
+        "Encouraging employee-led brainstorming sessions.",
+        "Investing in R&D for new technologies."
       ]
     },
     {

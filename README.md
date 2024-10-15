@@ -27,6 +27,31 @@ marketing-stategies
     npm install
     npm start
 
+## Docker Setup
+
+### Build and Run with Docker Compose
+
+To build and run both the frontend and backend services using Docker Compose, follow these steps:
+
+1. **Ensure Docker and Docker Compose are installed** on your machine.
+
+2. **From the project root directory**, run the following command to build the images and start the containers:
+
+  1. **Navigate to the backend directory**:
+      
+      ```bash
+      cd backend
+      docker build -t backend:latest .
+      docker run -idt -p 8000:8000 backend:latest
+
+  2. **Navigate to the frontend directory**:
+
+      ```bash
+      cd frontend
+      docker build -t frontend:latest .
+      docker run -idt -p 3000:3000 frontend:latest
+
+
 ### Folder structure
 /project-root
     |-- /backend
