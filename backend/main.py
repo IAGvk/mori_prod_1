@@ -348,6 +348,10 @@ async def generate_ppt(request: GeneratePPTRequest):
         headers={"Content-Disposition": f"attachment; filename={filename}"}
     )
 
+@app.get("/")
+async def read_root():
+    return {"message": "Welcome to the FastAPI application!"}
+
 if __name__ == "__main__":
     import uvicorn
     uvicorn.run(app, host="0.0.0.0", port=8000)

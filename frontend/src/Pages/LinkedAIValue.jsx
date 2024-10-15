@@ -23,6 +23,7 @@ const LinkedAIValue = () => {
   const [inputText, setInputText] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [selectedSuggestions, setSelectedSuggestions] = useState([]);
+  const [respondedSuggestion, setRespondedSuggestions] = useState(0)
   const [recommendedSuggestions, setRecommendedSuggestions] = useState(
     defaultRecommendedSuggestions
   );
@@ -33,7 +34,7 @@ const LinkedAIValue = () => {
   const messagesEndRef = useRef(null);
 
   const scrollToBottom = () => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+    messagesEndRef.current?.scrollIntoView({ behavior: "smooth",block: "end", inline: "nearest" });
   };
 
   useEffect(()=>{
@@ -73,7 +74,8 @@ const LinkedAIValue = () => {
           (suggestion) => suggestion.responded
         );
         setAllRecommendedResponded(allResponded);
-      }
+      } 
+      setRespondedSuggestions(prev => prev+1)
     }
   };
 
@@ -117,11 +119,20 @@ const LinkedAIValue = () => {
     const allRecommendedSelected =
       recommendedSuggestions.length <=
       selectedSuggestions.filter((s) => s.recommended).length;
-    if (allRecommendedSelected && allRecommendedResponded) {
-      setShowInput(false);
+
+    
+    if (allRecommendedSelected && allRecommendedResponded ) {
+      if(recommendedSuggestions.length >= selectedSuggestions.length){
+        setShowInput(false);
+      } else {
+        if(respondedSuggestion === selectedSuggestions.length){
+          setShowInput(false);
+        }
+      }
+      
       // You can trigger any action here when all recommended suggestions are addressed
     }
-  }, [selectedSuggestions, recommendedSuggestions, allRecommendedResponded]);
+  }, [selectedSuggestions, recommendedSuggestions, allRecommendedResponded, respondedSuggestion]);
 
   useEffect(() => {
     setRecommendedSuggestions(defaultRecommendedSuggestions);

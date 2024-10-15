@@ -1,32 +1,36 @@
-import React , {useState, useEffect} from 'react';
+import React , { useState } from 'react';
 import { Star} from "lucide-react";
 import { useApp } from "context/AppContext"
 
 const Suggestions = ({ setSelectedMsg }) => {
 
     const { defaultSuggestions } = useApp();
-    const [suggestions, SetSuggestions] = useState(defaultSuggestions);
+    const [suggestions, setSuggestions] = useState([...defaultSuggestions]);
   
     const handleSuggestionClick = (suggestion) => {
-        SetSuggestions(prevData => {
-          const newData = [...prevData];
-          const objectToUpdate = newData.find(item => item.id === suggestion.id);
-          
-          if (objectToUpdate && !objectToUpdate['selected']) {
-            objectToUpdate['selected'] = true;
-            setSelectedMsg(prevSelected =>[...prevSelected, {
-              question:suggestion.question,
-              examples: suggestion.examples,
-              recommended: suggestion.recommended,
-            }])
-          }
-          return newData;
+        setSuggestions(prevData => {
+          return prevData.map(item => {
+            // Create a new object to avoid mutating the original
+            if (item.id === suggestion.id && !item.selected) {
+              return {
+                ...item,
+                selected: true, // Update selected property
+              };
+            }
+            return item; // Return the item unchanged
+          });
         });
-        
+      
+        setSelectedMsg(prevSelected => [
+          ...prevSelected,
+          {
+            question: suggestion.question,
+            examples: suggestion.examples,
+            recommended: suggestion.recommended,
+          }
+        ]);
       };
-    useEffect(()=>{
-      SetSuggestions(defaultSuggestions)
-    },[defaultSuggestions])
+
     return (
       <div className="mt-4">
         <h3 className="text-primary text-lg mb-3">Suggestions:</h3>
