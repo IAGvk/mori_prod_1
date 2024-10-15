@@ -402,6 +402,9 @@ def login(data: UserLogin):
             del user_details['password']
             return {"message": "Login successful", "data": user_details}
     raise HTTPException(status_code=400, detail="Invalid email or password")
+@app.get("/")
+async def read_root():
+    return {"message": "Welcome to the FastAPI application!"}
 
 if __name__ == "__main__":
     import uvicorn
