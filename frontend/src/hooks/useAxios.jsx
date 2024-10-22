@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import axios from 'axios';
 
-const baseUrl = "http://localhost:8000/"
 const useAxios = () => {
     const [loading, setLoading] = useState(false);
+
+    const baseUrl = "http://localhost:8000/";
 
     const getCall = async (path, headers = {}, queryParams = {}) => {
         setLoading(true);
@@ -39,7 +40,7 @@ const useAxios = () => {
         // return { success: true, data: [] };
     };
 
-    return { getCall, postCall, loading };
+    return { getCall, postCall, loading, baseUrl };
 };
 
 export default useAxios;

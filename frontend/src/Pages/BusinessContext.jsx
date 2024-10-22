@@ -10,7 +10,7 @@ import { useApp } from "context/AppContext";
 
 const BusinessContext = () => {
 
-    const { handleDefaultSuggestions, userDetails } = useApp();
+    const { handleDefaultSuggestions, userDetails, setInputId } = useApp();
     const navigate = useNavigate()
     const { postCall } = useAxios()
     const [mainInfo, setMainInfo] = useState({ persona: '', businessVertical: '', winningAspiration: '' });
@@ -56,7 +56,9 @@ const BusinessContext = () => {
       const data = {businessContext:mainInfo, focusAreas};
       const result = await postCall("save-business-context", data, {'user-id': userDetails.id});
       if(result.success){
-          handleDefaultSuggestions(result.data)
+          console.log("result.data", result.data)
+          setInputId(result.data.inputId)
+          handleDefaultSuggestions(result.data.linkedAiVlaues)
           toast.success("your request has been summitted successfully")
           setTimeout(()=>{
             navigate("/linked-ai-value")

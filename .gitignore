@@ -13,6 +13,7 @@ frontend/.env.production.local
 backend/venv/
 backend/__pycache__/
 backend/*.pyc
+backend/.env
 
 # Python specific
 *.pyc

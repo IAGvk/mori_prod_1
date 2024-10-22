@@ -9,7 +9,8 @@ import useAxios from "hooks/useAxios";
 function Result({step, resultValues}) {
   
     const navigate = useNavigate();
-    const { getCall } = useAxios()
+    const { baseUrl } = useAxios()
+    // const { resultValues } = useApp();
     const [selectedCards, setSelectedCards] = useState([]);
 
     const handleCardSelect = (cardName) => {
@@ -26,7 +27,7 @@ function Result({step, resultValues}) {
       try {
         console.log("selectedCards", selectedCards, type)
         const response = await axios.post(
-          `http://localhost:8000/generate-ppt`,
+          `${baseUrl}generate-ppt`,
           {
             type: type, 
             selected_cards: selectedCards,

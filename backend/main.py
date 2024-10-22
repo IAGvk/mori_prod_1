@@ -13,6 +13,12 @@ from pptx.chart.data import CategoryChartData
 from pptx.enum.chart import XL_CHART_TYPE, XL_LEGEND_POSITION, XL_DATA_LABEL_POSITION
 from pptx.enum.text import MSO_AUTO_SIZE, PP_ALIGN
 from pptx.dml.color import RGBColor
+from database.connection import get_db
+from models.user_model import UserModel
+from models.input_model import InputModel
+from models.output_model import OutputModel
+from bson import ObjectId
+from datetime import datetime
 
 app = FastAPI()
 
@@ -23,6 +29,9 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+# Get the database instance
+db = get_db()
 
 # ContentValueType = Union[str, List[str], List[Dict[str, Union[str, int]]]]
 ContentValueType = Union[str, List[str], List[List[Union[str, int]]], List[Dict[str, Union[str, int]]]]
@@ -44,6 +53,22 @@ class PresentationData(BaseModel):
 class UserLogin(BaseModel):
     email: str
     password: str
+
+# Pydantic model for request body
+class DataModel(BaseModel):
+    data: dict
+
+class UserLoginData(BaseModel):
+    email: str
+    password: str
+
+class UserLogin(BaseModel):
+    data: UserLoginData
+
+class GeneratePPTRequest(BaseModel):
+    type: str  
+    selected_cards: List[str] 
+
 
 def text_fits(text_frame, max_size):
     """
@@ -288,71 +313,133 @@ def user_exists(user_id):
     
     return None
 
-# Pydantic model for request body
-class DataModel(BaseModel):
-    data: dict
+def get_user(user_id: str):
+    user = db.users.find_one({"_id": ObjectId(user_id)})
+    if user:
+        return user
+    return None
 
-class UserLoginData(BaseModel):
-    email: str
-    password: str
-
-class UserLogin(BaseModel):
-    data: UserLoginData
-
-class GeneratePPTRequest(BaseModel):
-    type: str  
-    selected_cards: List[str] 
+def upsert_data(find_query, update_data):
+    """
+    Upserts data in the database.
+    
+    Args:
+        find_query (dict): Query to find the existing record
+        update_data (dict): Data to update or insert
+    """
+    try:
+        # Add updated_at timestamp
+        update_data['updated_at'] = datetime.now()
+        
+        # Update if exists, insert if doesn't
+        result = db.inputs.update_one(
+            find_query,
+            {
+                "$set": update_data,
+                "$setOnInsert": {
+                    "created_at": datetime.now()
+                }
+            },
+            upsert=True
+        )
+        
+        return result
+    except Exception as e:
+        print(f"Error in upsert_data: {str(e)}")
+        raise
 
 @app.post("/save-business-context")
 async def save_business_context(data: DataModel, User_id: str = Header(...)):
-    user_check_result = user_exists(User_id)
+    user_check_result = get_user(User_id)
+    
     if user_check_result is None:
         raise HTTPException(status_code=403, detail="User not found")
 
-    save_to_json(f"./jsons/{User_id}/input/", "business_context.json", data.data)
-    linked_ai_vlaues, status_code, error_message = read_from_json(f"./jsons/{User_id}/output/", "linked_ai_vlaues.json")
+    input_data = {
+        "userId": User_id,
+        "businessContext": data.data,
+        "suggestionInput": {},  # Initialize as empty, update as needed
+        "techReasoning": {}  # Initialize as empty, update as needed
+    }
 
-    if status_code != 200:
-        raise HTTPException(status_code=status_code, detail=error_message)
-    return linked_ai_vlaues
+    # new_Input = InputModel(input_data["userId"], input_data["businessContext"], input_data["suggestionInput"], input_data["techReasoning"])
+    # input_dict = new_Input.to_dict()
+    
+    # Insert into the collection
+    # result = db.inputs.insert_one(input_dict)
+
+    output = db.outputs.find_one({"userId": User_id, "inputId":"67173fda2b2fc8caca5ea7f2"})
+    if output and output['linkedAiVlaues']:
+        return {"inputId":str(output["inputId"]), "linkedAiVlaues":output["linkedAiVlaues"]}
+    
+    raise HTTPException(status_code=400, detail="Linked AI values are not found")
+
+
 
 @app.post("/save-suggestions")
 async def save_suggestions(data: DataModel, User_id: str = Header(...)):
-    print("user id", User_id)
-    user_check_result = user_exists(User_id)
+    user_check_result = get_user(User_id)
+    
     if user_check_result is None:
         raise HTTPException(status_code=403, detail="User not found")
 
-    save_to_json(f"./jsons/{User_id}/input/", "suggestion_input.json", data.data)
-    
-    opportunities, opp_status, opp_error = read_from_json(f"./jsons/{User_id}/output/", "opportunities.json")
-    ai_use, ai_status, ai_error = read_from_json(f"./jsons/{User_id}/output/", "ai_use.json")
-    tech_enablement, tech_status, tech_error = read_from_json(f"./jsons/{User_id}/output/", "tech_enablement_values.json")
-    
-    if opp_status != 200:
-        raise HTTPException(status_code=opp_status, detail=opp_error)
-    if ai_status != 200:
-        raise HTTPException(status_code=ai_status, detail=ai_error)
-    if tech_status != 200:
-        raise HTTPException(status_code=tech_status, detail=tech_error)
-    
-    return {
-        "opportunities": opportunities,
-        "ai_responsible_use": ai_use,
-        "tech_enablement": tech_enablement
+    update_data = {
+        "suggestionInput": data.data["data"]
     }
+    
+    result = upsert_data(
+        find_query={"_id":ObjectId(data.data["inputId"]),"userId": User_id},
+        update_data=update_data
+    )
+
+    if result.modified_count > 0 or result.upserted_id:
+        # Fetch the updated document
+        updated_doc = db.inputs.find_one({"userId": User_id})
+        
+        # Check if there's corresponding output data
+        output = db.outputs.find_one({"userId": User_id})
+        if output:
+            return {
+                "inputId": str(updated_doc["_id"]),
+                "opportunities": output.get("opportunities"),
+                "ai_responsible_use": output.get("aiUse"),
+                "tech_enablement": output.get("techEnablement")
+            }
+        return {"message": "Suggestion input updated successfully"}
+    
+    raise HTTPException(status_code=400, detail="Failed to update suggestion input")
+    
 
 @app.post("/save-tech-reasoning")
 async def save_business_context(data: DataModel, User_id: str = Header(...)):
-    user_check_result = user_exists(User_id)
+    user_check_result = get_user(User_id)
+    
     if user_check_result is None:
         raise HTTPException(status_code=403, detail="User not found")
 
-    save_to_json(f"./jsons/{User_id}/input/", "tech_reasoning.json", data.data)
-    tech_reasoning_result, status_code, error_message = read_from_json(f"./jsons/{User_id}/output/", "result.json")
-    if status_code != 200:
-        raise HTTPException(status_code=status_code, detail=error_message)
-    return tech_reasoning_result
+    update_data = {
+        "techReasoning": data.data["answers"]
+    }
+    
+    result = upsert_data(
+        find_query={"_id":ObjectId(data.data["inputId"]),"userId": User_id},
+        update_data=update_data
+    )
+
+    if result.modified_count > 0 or result.upserted_id:
+        # Fetch the updated document
+        updated_doc = db.inputs.find_one({"userId": User_id})
+        
+        # Check if there's corresponding output data
+        output = db.outputs.find_one({"userId": User_id})
+        if output:
+            return output["result"]
+
+        return {"message": "Suggestion input updated successfully"}
+    
+    raise HTTPException(status_code=400, detail="Failed to update suggestion input")
+
+
 
 @app.post("/generate-ppt")
 async def generate_ppt(request: GeneratePPTRequest, User_id: str = Header(...)):
@@ -390,18 +477,21 @@ async def generate_ppt(request: GeneratePPTRequest, User_id: str = Header(...)):
         headers={"Content-Disposition": f"attachment; filename={filename}"}
     )
 
+
 @app.post("/login")
 def login(data: UserLogin):
-    users, status_code, error_message = read_from_json("./jsons/users/", "users.json")
-    if status_code != 200:
-        raise HTTPException(status_code=status_code, detail=error_message)
-
-    for u in users:
-        if u['email'] == data.data.email and u['password'] == data.data.password:
-            user_details = u.copy()
-            del user_details['password']
-            return {"message": "Login successful", "data": user_details}
+    user = db.users.find_one({"email": data.data.email})
+    if user and user['password'] == data.data.password:  # In production, use proper password hashing
+        return {
+            "message": "Login successful", 
+            "data": {
+                    "id": str(user["_id"]),
+                    "email": user["email"],
+                    "name": user["username"]
+                }
+            }
     raise HTTPException(status_code=400, detail="Invalid email or password")
+
 @app.get("/")
 async def read_root():
     return {"message": "Welcome to the FastAPI application!"}
