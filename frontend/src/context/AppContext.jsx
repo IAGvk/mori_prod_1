@@ -13,7 +13,6 @@ export const AppProvider = ({ children }) => {
   const [responsibleAIUse, setResponsibelAIUse] = useState([]);
   const [techEnableValues, setTechEnableValues] = useState([]);
   const [userDetails, setUserDetails] = useState({});
-  const [inputId, setInputId] = useState("")
 
   const handleDefaultSuggestions = (suggetions) => {
     setDefaultSuggestions(suggetions);
@@ -40,8 +39,6 @@ export const AppProvider = ({ children }) => {
     handleResultValues,
     userDetails,
     setUserDetails,
-    setInputId,
-    inputId
   };
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;

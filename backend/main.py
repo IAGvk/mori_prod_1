@@ -13,12 +13,6 @@ from pptx.chart.data import CategoryChartData
 from pptx.enum.chart import XL_CHART_TYPE, XL_LEGEND_POSITION, XL_DATA_LABEL_POSITION
 from pptx.enum.text import MSO_AUTO_SIZE, PP_ALIGN
 from pptx.dml.color import RGBColor
-from database.connection import get_db
-from models.user_model import UserModel
-from models.input_model import InputModel
-from models.output_model import OutputModel
-from bson import ObjectId
-from datetime import datetime
 
 app = FastAPI()
 
@@ -29,9 +23,6 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
-
-# Get the database instance
-db = get_db()
 
 # ContentValueType = Union[str, List[str], List[Dict[str, Union[str, int]]]]
 ContentValueType = Union[str, List[str], List[List[Union[str, int]]], List[Dict[str, Union[str, int]]]]
@@ -53,22 +44,6 @@ class PresentationData(BaseModel):
 class UserLogin(BaseModel):
     email: str
     password: str
-
-# Pydantic model for request body
-class DataModel(BaseModel):
-    data: dict
-
-class UserLoginData(BaseModel):
-    email: str
-    password: str
-
-class UserLogin(BaseModel):
-    data: UserLoginData
-
-class GeneratePPTRequest(BaseModel):
-    type: str  
-    selected_cards: List[str] 
-
 
 def text_fits(text_frame, max_size):
     """
@@ -101,7 +76,7 @@ def fit_text(text_frame, text_type='normal'):
 
     text_frame.word_wrap = True
     text_frame.auto_size = MSO_AUTO_SIZE.SHAPE_TO_FIT_TEXT
-    
+
     # Start with the maximum size
     size = max_size
     for paragraph in text_frame.paragraphs:
@@ -117,7 +92,7 @@ def fit_text(text_frame, text_type='normal'):
         words = text_frame.text.split()
         mid = len(words) // 2
         text_frame.text = ' '.join(words[:mid]) + '\n' + ' '.join(words[mid:])
-        
+
         # Readjust size after wrapping
         while not text_fits(text_frame, size) and size > min_size:
             size = max(size * 0.9, min_size)
@@ -133,7 +108,7 @@ def fit_text(text_frame, text_type='normal'):
 
 def create_slide(prs:Presentation, slide_data:SlideData):
     slide = prs.slides.add_slide(prs.slide_layouts[1])
-    
+
     # Title
     title = slide.shapes.title
     title.text = slide_data.title
@@ -173,7 +148,7 @@ def create_slide(prs:Presentation, slide_data:SlideData):
             rows, cols = len(data) + 1, len(headers)  # +1 for header row
             left, top, width, height = Inches(0.5), content_top, Inches(9), Inches(0.5 * rows)
             table = slide.shapes.add_table(rows, cols, left, top, width, height).table
-            
+
             # Populate the header row
             for col, header in enumerate(headers):
                 cell = table.cell(0, col)
@@ -182,7 +157,7 @@ def create_slide(prs:Presentation, slide_data:SlideData):
                 cell.fill.fore_color.rgb = RGBColor(200, 200, 200)
                 cell.text_frame.paragraphs[0].font.bold = True
                 cell.text_frame.paragraphs[0].font.size = Pt(10)
-            
+
             # Populate the data rows
             for row, row_data in enumerate(data, start=1):
                 for col, cell_data in enumerate(row_data):
@@ -227,10 +202,10 @@ def add_chart(slide, data, chart_type):
         # For charts with category and value axes
         if hasattr(chart, 'category_axis') and hasattr(chart.category_axis, 'tick_labels'):
             chart.category_axis.tick_labels.font.size = Pt(8)
-        
+
         if hasattr(chart, 'value_axis') and hasattr(chart.value_axis, 'tick_labels'):
             chart.value_axis.tick_labels.font.size = Pt(8)
-            
+
     else:
         # For pie charts
         chart.plots[0].has_data_labels = True
@@ -306,147 +281,83 @@ def user_exists(user_id):
             raise HTTPException(status_code=500, detail="Invalid users file")
         else:
             raise HTTPException(status_code=500, detail=error_message)
-    
+
     for user in users:
         if user.get('id') == user_id:
             return {"message": "Login successful", "data": user_id}
-    
+
     return None
 
-def get_user(user_id: str):
-    user = db.users.find_one({"_id": ObjectId(user_id)})
-    if user:
-        return user
-    return None
+# Pydantic model for request body
+class DataModel(BaseModel):
+    data: dict
+class UserLoginData(BaseModel):
+    email: str
+    password: str
+class UserLogin(BaseModel):
+    data: UserLoginData
 
-def upsert_data(find_query, update_data):
-    """
-    Upserts data in the database.
-    
-    Args:
-        find_query (dict): Query to find the existing record
-        update_data (dict): Data to update or insert
-    """
-    try:
-        # Add updated_at timestamp
-        update_data['updated_at'] = datetime.now()
-        
-        # Update if exists, insert if doesn't
-        result = db.inputs.update_one(
-            find_query,
-            {
-                "$set": update_data,
-                "$setOnInsert": {
-                    "created_at": datetime.now()
-                }
-            },
-            upsert=True
-        )
-        
-        return result
-    except Exception as e:
-        print(f"Error in upsert_data: {str(e)}")
-        raise
+class GeneratePPTRequest(BaseModel):
+    type: str  
+    selected_cards: List[str] 
 
 @app.post("/save-business-context")
 async def save_business_context(data: DataModel, User_id: str = Header(...)):
-    user_check_result = get_user(User_id)
-    
+    user_check_result = user_exists(User_id)
     if user_check_result is None:
         raise HTTPException(status_code=403, detail="User not found")
 
-    input_data = {
-        "userId": User_id,
-        "businessContext": data.data,
-        "suggestionInput": {},  # Initialize as empty, update as needed
-        "techReasoning": {}  # Initialize as empty, update as needed
-    }
+    save_to_json(f"./jsons/{User_id}/input/", "business_context.json", data.data)
+    linked_ai_vlaues, status_code, error_message = read_from_json(f"./jsons/{User_id}/output/", "linked_ai_vlaues.json")
 
-    # new_Input = InputModel(input_data["userId"], input_data["businessContext"], input_data["suggestionInput"], input_data["techReasoning"])
-    # input_dict = new_Input.to_dict()
-    
-    # Insert into the collection
-    # result = db.inputs.insert_one(input_dict)
-
-    output = db.outputs.find_one({"userId": User_id, "inputId":"67173fda2b2fc8caca5ea7f2"})
-    if output and output['linkedAiVlaues']:
-        return {"inputId":str(output["inputId"]), "linkedAiVlaues":output["linkedAiVlaues"]}
-    
-    raise HTTPException(status_code=400, detail="Linked AI values are not found")
-
-
+    if status_code != 200:
+        raise HTTPException(status_code=status_code, detail=error_message)
+    return linked_ai_vlaues
 
 @app.post("/save-suggestions")
 async def save_suggestions(data: DataModel, User_id: str = Header(...)):
-    user_check_result = get_user(User_id)
-    
+    print("user id", User_id)
+    user_check_result = user_exists(User_id)
     if user_check_result is None:
         raise HTTPException(status_code=403, detail="User not found")
 
-    update_data = {
-        "suggestionInput": data.data["data"]
-    }
-    
-    result = upsert_data(
-        find_query={"_id":ObjectId(data.data["inputId"]),"userId": User_id},
-        update_data=update_data
-    )
+    save_to_json(f"./jsons/{User_id}/input/", "suggestion_input.json", data.data)
 
-    if result.modified_count > 0 or result.upserted_id:
-        # Fetch the updated document
-        updated_doc = db.inputs.find_one({"userId": User_id})
-        
-        # Check if there's corresponding output data
-        output = db.outputs.find_one({"userId": User_id})
-        if output:
-            return {
-                "inputId": str(updated_doc["_id"]),
-                "opportunities": output.get("opportunities"),
-                "ai_responsible_use": output.get("aiUse"),
-                "tech_enablement": output.get("techEnablement")
-            }
-        return {"message": "Suggestion input updated successfully"}
-    
-    raise HTTPException(status_code=400, detail="Failed to update suggestion input")
-    
+    opportunities, opp_status, opp_error = read_from_json(f"./jsons/{User_id}/output/", "opportunities.json")
+    ai_use, ai_status, ai_error = read_from_json(f"./jsons/{User_id}/output/", "ai_use.json")
+    tech_enablement, tech_status, tech_error = read_from_json(f"./jsons/{User_id}/output/", "tech_enablement_values.json")
+
+    if opp_status != 200:
+        raise HTTPException(status_code=opp_status, detail=opp_error)
+    if ai_status != 200:
+        raise HTTPException(status_code=ai_status, detail=ai_error)
+    if tech_status != 200:
+        raise HTTPException(status_code=tech_status, detail=tech_error)
+
+    return {
+        "opportunities": opportunities,
+        "ai_responsible_use": ai_use,
+        "tech_enablement": tech_enablement
+    }
 
 @app.post("/save-tech-reasoning")
 async def save_business_context(data: DataModel, User_id: str = Header(...)):
-    user_check_result = get_user(User_id)
-    
+    user_check_result = user_exists(User_id)
     if user_check_result is None:
         raise HTTPException(status_code=403, detail="User not found")
 
-    update_data = {
-        "techReasoning": data.data["answers"]
-    }
-    
-    result = upsert_data(
-        find_query={"_id":ObjectId(data.data["inputId"]),"userId": User_id},
-        update_data=update_data
-    )
-
-    if result.modified_count > 0 or result.upserted_id:
-        # Fetch the updated document
-        updated_doc = db.inputs.find_one({"userId": User_id})
-        
-        # Check if there's corresponding output data
-        output = db.outputs.find_one({"userId": User_id})
-        if output:
-            return output["result"]
-
-        return {"message": "Suggestion input updated successfully"}
-    
-    raise HTTPException(status_code=400, detail="Failed to update suggestion input")
-
-
+    save_to_json(f"./jsons/{User_id}/input/", "tech_reasoning.json", data.data)
+    tech_reasoning_result, status_code, error_message = read_from_json(f"./jsons/{User_id}/output/", "result.json")
+    if status_code != 200:
+        raise HTTPException(status_code=status_code, detail=error_message)
+    return tech_reasoning_result
 
 @app.post("/generate-ppt")
 async def generate_ppt(request: GeneratePPTRequest, User_id: str = Header(...)):
     # json_data, status_code, error_message = read_from_json("./jsons/output/", "short_table.json")
     if request.type.lower() not in ["short", "comprehensive"]:
         raise HTTPException(status_code=400, detail="Invalid type. Use 'short' or 'comprehensive'.")
-    
+
     json_file = "short_table.json" if request.type == "short" else "table.json"
     filename = "short_presentation.pptx" if request.type == "short" else "presentation.pptx"
 
@@ -457,7 +368,7 @@ async def generate_ppt(request: GeneratePPTRequest, User_id: str = Header(...)):
 
     if status_code != 200:
         raise HTTPException(status_code=status_code, detail=error_message)
-    
+
     try:
         presentation_data = PresentationData(**filtered_json_data)
     except ValueError as e:
@@ -477,25 +388,20 @@ async def generate_ppt(request: GeneratePPTRequest, User_id: str = Header(...)):
         headers={"Content-Disposition": f"attachment; filename={filename}"}
     )
 
-
 @app.post("/login")
 def login(data: UserLogin):
-    user = db.users.find_one({"email": data.data.email})
-    if user and user['password'] == data.data.password:  # In production, use proper password hashing
-        return {
-            "message": "Login successful", 
-            "data": {
-                    "id": str(user["_id"]),
-                    "email": user["email"],
-                    "name": user["username"]
-                }
-            }
+    users, status_code, error_message = read_from_json("./jsons/users/", "users.json")
+    if status_code != 200:
+        raise HTTPException(status_code=status_code, detail=error_message)
+    for u in users:
+        if u['email'] == data.data.email and u['password'] == data.data.password:
+            user_details = u.copy()
+            del user_details['password']
+            return {"message": "Login successful", "data": user_details}
     raise HTTPException(status_code=400, detail="Invalid email or password")
-
 @app.get("/")
 async def read_root():
     return {"message": "Welcome to the FastAPI application!"}
 
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run(app, host="0.0.0.0", port=8000)

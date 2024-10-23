@@ -9,7 +9,7 @@ import { useApp } from "context/AppContext";
 
 const AITechEnablement = () => {
   const { postCall } = useAxios();
-  const { techEnableValues, userDetails, inputId } = useApp();
+  const { techEnableValues, userDetails } = useApp();
   const [currentArea, setCurrentArea] = useState(0);
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [answers, setAnswers] = useState({});
@@ -67,7 +67,7 @@ const AITechEnablement = () => {
     setIsSubmitting(true);
     await new Promise(resolve => setTimeout(resolve, 2000));
     setShowResult(true);
-    const result = await postCall("save-tech-reasoning", {answers, inputId}, { "user-id": userDetails.id });
+    const result = await postCall("save-tech-reasoning", answers, { "user-id": userDetails.id });
       if(result.success){
         setFinalResultValues(result.data)
         setShowResult(true)

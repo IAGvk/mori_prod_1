@@ -17,7 +17,6 @@ const LinkedAIValue = () => {
     handleResultValues,
     defaultRecommendedSuggestions,
     userDetails,
-    inputId
   } = useApp();
 
   const {postCall} = useAxios()
@@ -83,7 +82,7 @@ const LinkedAIValue = () => {
 
   const fetchResults = async() => {
     if(allRecommendedResponded){
-      const result = await postCall("save-suggestions", {"inputId":inputId, "data":{"message": messages}}, {'user-id': userDetails.id});
+      const result = await postCall("save-suggestions", {"message": messages}, {'user-id': userDetails.id});
       if(result.success){
         handleResultValues(result.data);
         setShowResult(true)
