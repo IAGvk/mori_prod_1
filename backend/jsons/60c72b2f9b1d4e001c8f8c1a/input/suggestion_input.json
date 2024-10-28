@@ -1,45 +1,32 @@
 {
   "message": [
     {
-      "id": "1730114819030",
       "text": "Could you please provide a few examples of implementing operational efficiency?",
-      "isBot": true,
-      "examples": [
-        "Faster claim processing by a claims manager.",
-        "Faster claim classification/segmentation by a claims manager.",
-        "Quicker replies to positive emails by a sales manager.",
-        "Faster conversions of meetings by a sales manager."
-      ]
+      "isBot": false,
+      "value_area": "Operational Efficiency",
+      "question": "Could you please provide a few examples of implementing operational efficiency?",
+      "answered_examples": "Could you please provide a few examples of implementing operational efficiency?"
     },
     {
       "text": "Could you please provide a few examples of implementing operational efficiency?",
-      "isBot": false
-    },
-    {
-      "id": "1730114828031",
-      "text": "Could you please provide a few examples of enhancing customer value?",
-      "isBot": true,
-      "examples": [
-        "Implementing customer feedback loops.",
-        "Offering personalized experiences based on customer data."
-      ]
+      "isBot": false,
+      "value_area": "Customer Value",
+      "question": "Could you please provide a few examples of enhancing customer value?",
+      "answered_examples": "Could you please provide a few examples of implementing operational efficiency?"
     },
     {
       "text": "Could you please provide a few examples of implementing operational efficiency?",
-      "isBot": false
-    },
-    {
-      "id": "1730114833527",
-      "text": "Could you please provide a few examples of achieving competitive advantage?",
-      "isBot": true,
-      "examples": [
-        "Developing unique selling propositions in marketing.",
-        "Leveraging exclusive partnerships."
-      ]
+      "isBot": false,
+      "value_area": "Competitive Advantage",
+      "question": "Could you please provide a few examples of achieving competitive advantage?",
+      "answered_examples": "Could you please provide a few examples of implementing operational efficiency?"
     },
     {
       "text": "Could you please provide a few examples of implementing operational efficiency?",
-      "isBot": false
+      "isBot": false,
+      "value_area": "Employee Satisfaction",
+      "question": "Could you please provide a few examples of enhancing employee satisfaction?",
+      "answered_examples": "Could you please provide a few examples of implementing operational efficiency?"
     }
   ]
 }

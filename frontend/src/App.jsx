@@ -8,6 +8,7 @@ import BusinessContext from "Pages/BusinessContext"
 import LinkedAIValue from 'Pages/LinkedAIValue';
 import AITechEnablement from 'Pages/AITechEnablement';
 import AIResponsibleUse from 'Pages/AIResponsibleUse';
+import AIStrategy from 'Pages/AIStrategy'
 import LogInWithImage from 'Pages/LogInWithImage';
 import SignUp from 'Pages/SignUp';
 import LogIn from 'Pages/LogIn'
@@ -47,6 +48,7 @@ function App() {
             <Route element={<Wrapper/>}>
                 <Route path="business-context" element={<BusinessContext />} />
                 <Route path="linked-ai-value" element={<LinkedAIValue />} />
+                <Route path="ai-strategy" element={<AIStrategy />} />
                 <Route path="ai-responsible-use" element={<AIResponsibleUse />} />
                 <Route path="ai-tech-enablement" element={<AITechEnablement />} />
                 <Route path="test" element={<Test />} />

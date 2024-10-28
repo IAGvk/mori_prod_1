@@ -6,6 +6,7 @@ import { toast } from 'react-toastify';
 import Breadcrumb from "components/Breadcrumb/Breadcrumb";
 import Result from "components/Result/Result";
 import { useApp } from "context/AppContext";
+import AITechEnablementPPT from "../assets/ppts/ai_tech_enablement.pptx";
 
 const AITechEnablement = () => {
   const { postCall } = useAxios();
@@ -67,7 +68,8 @@ const AITechEnablement = () => {
     setIsSubmitting(true);
     await new Promise(resolve => setTimeout(resolve, 2000));
     setShowResult(true);
-    const result = await postCall("save-tech-reasoning", answers, { "user-id": userDetails.id });
+    const userId = localStorage.getItem("userid");
+    const result = await postCall("save-tech-reasoning", answers, { "user-id": userId });
       if(result.success){
         setFinalResultValues(result.data)
         setShowResult(true)
@@ -122,7 +124,7 @@ const AITechEnablement = () => {
   }
   return (
     <>
-      <Breadcrumb pageName="AI Tech Enablement"/>
+      <Breadcrumb pageName="AI Tech Enablement" ppt={AITechEnablementPPT}/>
       {!showResult ? (
         <motion.div
           initial={{ opacity: 0, y: 20 }}

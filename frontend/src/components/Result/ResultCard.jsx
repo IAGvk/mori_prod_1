@@ -153,7 +153,7 @@ function ResultCard({ currentArea, step, isSelected=false, onSelect=()=>{} }) {
           </ul>
         </div>}
         {step === 3 && (
-            
+
               <div className="mt-4">
               <h4 className="text-sm font-semibold text-dusky-teal mb-2">
                 Reasoning:

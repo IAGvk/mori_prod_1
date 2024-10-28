@@ -5,6 +5,8 @@ import { ArrowRight, ArrowDown } from 'lucide-react';
 // import { useApp } from "context/AppContext";
 import ResultCard from "components/Result/ResultCard"
 import useAxios from "hooks/useAxios";
+import OpportunitiesCard from './OpportunitiesCard';
+import AIResponsibleUseCard from './AIResponsibleUseCard';
 
 function Result({step, resultValues}) {
   
@@ -25,7 +27,7 @@ function Result({step, resultValues}) {
 
     const generateAndDownloadPPT = async (type) => {
       try {
-        console.log("selectedCards", selectedCards, type)
+        const userId = localStorage.getItem("userid");
         const response = await axios.post(
           `${baseUrl}generate-ppt`,
           {
@@ -33,7 +35,10 @@ function Result({step, resultValues}) {
             selected_cards: selectedCards,
           },
           {
-            responseType: "blob", // Important: This tells axios to treat the response as binary data
+            responseType: "blob",
+            headers :{
+              "user-id": userId
+            }
           }
         );
   
@@ -56,7 +61,7 @@ function Result({step, resultValues}) {
 
     const handleSubmit = () => {
         if(step === 1){
-            navigate("/ai-responsible-use")
+            navigate("/ai-strategy")
         } else {
             navigate("/ai-tech-enablement")
         }
@@ -65,15 +70,22 @@ function Result({step, resultValues}) {
     return (
         <div className="h-full overflow-y-auto w-full p-6 bg-gray-800 bg-opacity-30 rounded-lg backdrop-blur-sm overflow-hidden">
             {
-              resultValues.map((currentArea, index) => (
-                <ResultCard 
-                  key={index} 
-                  currentArea={currentArea} 
-                  step={step} 
-                  isSelected={selectedCards.includes(currentArea.name)}
-                  onSelect={handleCardSelect}
-                />
-              ))
+              resultValues.map((currentArea, index) => {
+                if(step === 1){
+                  return <OpportunitiesCard currentArea={currentArea} />
+                } else if(step == 2){
+                  return <AIResponsibleUseCard currentArea={currentArea}/>
+                }else{
+                  return <ResultCard 
+                    key={index} 
+                    currentArea={currentArea} 
+                    step={step} 
+                    isSelected={selectedCards.includes(currentArea.name)}
+                    onSelect={handleCardSelect}
+                  />
+                }
+                
+              } )
             }
             {step !== 3 ? <button 
                 className={`w-full space-x-2 p-2 rounded-lg border transition duration-200 flex items-center justify-center mb-4

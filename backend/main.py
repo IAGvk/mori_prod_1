@@ -289,14 +289,48 @@ def user_exists(user_id):
 
     return None
 
+def convert_ai_use_json_list(input_list):
+    converted_list = []
+    
+    for input_json in input_list:
+        # Extract risks dictionary for easier access
+        risks = input_json.get('risks', {})
+        
+        converted_json = {
+            "name": input_json.get('value_area_name'),
+            "applicationTypes": input_json.get('category_name'),
+            "horizon": input_json.get('ai_use_class')+ " " +input_json.get('horizonClassification'),
+            "infoExposure": risks.get('infoExposure'),
+            "dataSensitivity": risks.get('infoSensitivity'),
+            "complexityOfUsage": input_json.get('riskComplexity'),
+            "riskRating": risks.get('riskRating'),
+            "description":input_json.get('description'),
+            "reasoning": [risks.get('reasoning')] if risks.get('reasoning') else [],
+            "level_of_specialisation_interactionact":risks.get('level_of_specialisation_interaction'),
+            "app_operation":risks.get('app_operation'),
+        }
+        
+        converted_list.append(converted_json)
+    return converted_list
+
+def extract_applications(data):
+    applications = []
+    for key, value in data.items():
+        applications.extend(value['applications'])
+    return applications
+
 # Pydantic model for request body
 class DataModel(BaseModel):
     data: dict
+
 class UserLoginData(BaseModel):
     email: str
     password: str
 class UserLogin(BaseModel):
     data: UserLoginData
+
+class DataModelList(BaseModel):
+    data: list
 
 class GeneratePPTRequest(BaseModel):
     type: str  
@@ -309,19 +343,17 @@ async def save_business_context(data: DataModel, User_id: str = Header(...)):
         raise HTTPException(status_code=403, detail="User not found")
 
     save_to_json(f"./jsons/{User_id}/input/", "business_context.json", data.data)
-    linked_ai_vlaues, status_code, error_message = read_from_json(f"./jsons/{User_id}/output/", "linked_ai_vlaues.json")
 
+    suggestion_output, status_code, error_message = read_from_json(f"./jsons/{User_id}/output/", "suggestion_output.json")
     if status_code != 200:
         raise HTTPException(status_code=status_code, detail=error_message)
-    return linked_ai_vlaues
+    return suggestion_output
 
 @app.post("/save-suggestions")
 async def save_suggestions(data: DataModel, User_id: str = Header(...)):
-    print("user id", User_id)
     user_check_result = user_exists(User_id)
     if user_check_result is None:
         raise HTTPException(status_code=403, detail="User not found")
-
     save_to_json(f"./jsons/{User_id}/input/", "suggestion_input.json", data.data)
 
     opportunities, opp_status, opp_error = read_from_json(f"./jsons/{User_id}/output/", "opportunities.json")
@@ -341,6 +373,38 @@ async def save_suggestions(data: DataModel, User_id: str = Header(...)):
         "tech_enablement": tech_enablement
     }
 
+@app.get("/fetch-ai-use")
+async def fetch_ai_use(User_id: str = Header(...)):
+    user_check_result = user_exists(User_id)
+    if user_check_result is None:
+        raise HTTPException(status_code=403, detail="User not found")
+
+    ai_use, ai_status, ai_error = read_from_json(f"./jsons/{User_id}/output/","ai_use_gpt_output.json")
+    result = convert_ai_use_json_list(ai_use["applications"])
+    return result
+
+@app.get("/fetch-ai-strategy")
+async def fetch_ai_strategy(User_id: str = Header(...)):
+    user_check_result = user_exists(User_id)
+    if user_check_result is None:
+        raise HTTPException(status_code=403, detail="User not found")
+
+    ai_strategy, ai_status, ai_error = read_from_json(f"./jsons/{User_id}/output/", "ai_strategy_output.json")
+    application_list = extract_applications(ai_strategy)
+    return application_list
+
+@app.post("/save-ai-strategy")
+async def save_ai_strategy(data: DataModelList, User_id: str = Header(...)):
+    user_check_result = user_exists(User_id)
+    if user_check_result is None:
+        raise HTTPException(status_code=403, detail="User not found")
+
+    save_to_json(f"./jsons/{User_id}/input/", "ai_strategy_input.json", data.data)
+    ai_use, ai_status, ai_error = read_from_json(f"./jsons/{User_id}/output/", "ai_use.json")
+    if ai_status != 200:
+        raise HTTPException(status_code=ai_status, detail=error_message)
+    return ai_use
+
 @app.post("/save-tech-reasoning")
 async def save_business_context(data: DataModel, User_id: str = Header(...)):
     user_check_result = user_exists(User_id)
@@ -348,17 +412,20 @@ async def save_business_context(data: DataModel, User_id: str = Header(...)):
         raise HTTPException(status_code=403, detail="User not found")
 
     save_to_json(f"./jsons/{User_id}/input/", "tech_reasoning.json", data.data)
-    tech_reasoning_result, status_code, error_message = read_from_json(f"./jsons/{User_id}/output/", "result.json")
+    suggestion_output, status_code, error_message = read_from_json(f"./jsons/{User_id}/output/", "result.json")
     if status_code != 200:
         raise HTTPException(status_code=status_code, detail=error_message)
-    return tech_reasoning_result
+    return suggestion_output
 
 @app.post("/generate-ppt")
 async def generate_ppt(request: GeneratePPTRequest, User_id: str = Header(...)):
-    # json_data, status_code, error_message = read_from_json("./jsons/output/", "short_table.json")
+    user_check_result = user_exists(User_id)
+    if user_check_result is None:
+        raise HTTPException(status_code=403, detail="User not found")
+
     if request.type.lower() not in ["short", "comprehensive"]:
         raise HTTPException(status_code=400, detail="Invalid type. Use 'short' or 'comprehensive'.")
-
+    
     json_file = "short_table.json" if request.type == "short" else "table.json"
     filename = "short_presentation.pptx" if request.type == "short" else "presentation.pptx"
 
@@ -369,7 +436,7 @@ async def generate_ppt(request: GeneratePPTRequest, User_id: str = Header(...)):
 
     if status_code != 200:
         raise HTTPException(status_code=status_code, detail=error_message)
-
+    
     try:
         presentation_data = PresentationData(**filtered_json_data)
     except ValueError as e:
@@ -435,3 +502,4 @@ async def read_root():
 
 if __name__ == "__main__":
     import uvicorn
+    uvicorn.run(app, host="0.0.0.0", port=8000)

@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 // import SidebarLinkGroup from './SidebarLinkGroup';
-import { Network, ShieldCheck, Cpu, Briefcase } from 'lucide-react';
+import { Network, ShieldCheck, Cpu, Briefcase, Brain } from 'lucide-react';
 import Mori from 'assets/images/mori.svg';
 
 const Sidebar = ({ sidebarOpen, setSidebarOpen }) => {
@@ -61,7 +61,7 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen }) => {
       {/* <!-- SIDEBAR HEADER --> */}
       <div className="flex items-center justify-center gap-2 px-6 py-5.5 lg:py-6.5">
         <NavLink to="/">
-          {/* <img src={Mori} alt="Logo" width="100px" className="filter brightness-0 invert" /> */}
+          <img src={Mori} alt="Logo" width="100px" className="filter brightness-0 invert" />
         </NavLink>
 
         <button
@@ -126,7 +126,19 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen }) => {
                 </NavLink>
               </li>
               {/* <!-- Menu Item Profile --> */}
-
+              {/* <!-- Menu Item Profile --> */}
+              <li>
+                <NavLink
+                  to="/ai-startegy"
+                  className={`group relative flex items-center gap-2.5 rounded-sm py-2 px-4 font-medium text-bodydark1 duration-300 ease-in-out hover:bg-light-gray hover:text-primary ${
+                    pathname.includes('ai-startegy') && 'bg-light-gray text-primary'
+                  }`}
+                >
+                  <Brain className="w-6 h-6 text-white" />
+                  AI Strategy
+                </NavLink>
+              </li>
+              {/* <!-- Menu Item Profile --> */}
               {/* <!-- Menu Item Tables --> */}
               <li>
                 <NavLink

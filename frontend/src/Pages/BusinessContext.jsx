@@ -5,8 +5,7 @@ import { toast } from 'react-toastify';
 import Breadcrumb from "components/Breadcrumb/Breadcrumb";
 import useAxios from "hooks/useAxios"
 import { useApp } from "context/AppContext";
-// import { suggestions } from 'JSONs/suggestions';
-// import { suggestions } from 'JSONs/suggestions';
+import businessContextPPT from "../assets/ppts/business_context.pptx";
 
 const BusinessContext = () => {
 
@@ -53,8 +52,12 @@ const BusinessContext = () => {
   
     const handleSubmit = async(e) => {
       e.preventDefault();
+      const userId = localStorage.getItem("userid");
+      if(userId == null || userId == undefined || userId == "" ){
+        navigate("/")
+      }
       const data = {businessContext:mainInfo, focusAreas};
-      const result = await postCall("save-business-context", data, {'user-id': userDetails.id});
+      const result = await postCall("save-business-context", data, {'user-id': userId});
       if(result.success){
           console.log("result.data", result.data)
           handleDefaultSuggestions(result.data)
@@ -215,7 +218,7 @@ const BusinessContext = () => {
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
         {focusAreas.map((area, index) => (
-           <div className="bg-white shadow-lg rounded-lg overflow-hidden mb-6">
+           <div className="bg-white shadow-lg rounded-lg overflow-hidden mb-6" key={`${area.name}_${index}`}>
            <div className="text-white p-4 bg-primary">
              <h3 className="text-xl font-bold">{area.name}</h3>
            </div>

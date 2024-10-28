@@ -150,6 +150,23 @@ function LogInWithImage () {
                   </svg>
                   <span className="ml-3">Sign In</span>
                 </button>
+                <button className="mt-5 tracking-wide font-semibold bg-primary text-white w-full py-4 rounded-lg hover:bg-light-gray hover:text-primary transition-all duration-300 ease-in-out flex items-center justify-center focus:shadow-outline focus:outline-none"
+                  onClick={()=> navigate("sign-up")}
+                >
+                  <svg
+                    className="w-6 h-6 -ml-2"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M16 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" />
+                    <circle cx="8.5" cy="7" r="4" />
+                    <path d="M20 8v6M23 11h-6" />
+                  </svg>
+                  <span className="ml-3">Sign Up</span>
+                </button>
                 <p className="mt-6 text-xs text-gray-600 text-center">
                   I agree to abide by
                   <a

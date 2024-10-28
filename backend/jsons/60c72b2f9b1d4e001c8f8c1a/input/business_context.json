@@ -1,15 +1,15 @@
 {
   "businessContext": {
-    "persona": "asFD",
-    "businessVertical": "asd",
-    "winningAspiration": "aSD"
+    "persona": "dac",
+    "businessVertical": "as",
+    "winningAspiration": "as"
   },
   "focusAreas": [
     {
-      "name": "asd",
-      "priorityOutcome": "asD",
-      "measurableTarget": "asd",
-      "risksAndDependencies": "asD"
+      "name": "as",
+      "priorityOutcome": "as",
+      "measurableTarget": "as",
+      "risksAndDependencies": "sa"
     }
   ]
 }

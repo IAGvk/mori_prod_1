@@ -27,6 +27,7 @@ const Suggestions = ({ setSelectedMsg }) => {
             question: suggestion.question,
             examples: suggestion.examples,
             recommended: suggestion.recommended,
+            area:suggestion.text
           }
         ]);
       };
@@ -35,8 +36,9 @@ const Suggestions = ({ setSelectedMsg }) => {
       <div className="mt-4">
         <h3 className="text-primary text-lg mb-3">Suggestions:</h3>
         <div className="flex flex-wrap gap-2">
-          {suggestions.map((suggestion) => (
+          {suggestions.map((suggestion, index) => (
               <button
+              key={`${suggestion.text}_${index}`}
                 onClick={() => handleSuggestionClick(suggestion)}
                 className={`flex items-center px-4 py-2 rounded-full text-sm transition-all duration-200
                     ${

@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useState, useEffect } from "react";
-import { suggestions } from "JSONs/suggestions"
+
 
 // Create a context
 const AppContext = createContext();
@@ -7,7 +7,7 @@ const AppContext = createContext();
 // Create a provider component
 export const AppProvider = ({ children }) => {
   
-  const [defaultSuggestions, setDefaultSuggestions] = useState(suggestions);
+  const [defaultSuggestions, setDefaultSuggestions] = useState([]);
   const [defaultRecommendedSuggestions, setDefaultRecommendedSuggestions] = useState([]);
   const [LinkedAIArea, setLinkedAIArea] = useState([]);
   const [responsibleAIUse, setResponsibelAIUse] = useState([]);

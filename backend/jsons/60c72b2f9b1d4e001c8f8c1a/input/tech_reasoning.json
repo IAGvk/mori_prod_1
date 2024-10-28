@@ -1,8 +1,8 @@
 {
   "0": {
     "dataVolume": {
-      "value": "moderate",
-      "label": "Moderate data volume (gigabytes)",
+      "value": "large",
+      "label": "Large data volume (terabytes)",
       "selected": true
     },
     "dataQuality": {
@@ -33,17 +33,39 @@
       "selected": true
     },
     "dataSensitivity": {
-      "value": "good",
-      "label": "Generally sensitive (e.g., financial records)",
+      "value": "average",
+      "label": "Moderately sensitive(e.g., internal business documents)",
       "selected": true
     },
     "accuracyTolerance": {
-      "value": "good",
-      "label": "Very high accuracy required (above 95%)",
+      "value": "average",
+      "label": "Moderate accuracy required (80-95%)",
       "selected": true
     }
   },
   "2": {
+    "dataVolume": {
+      "value": "moderate",
+      "label": "Moderate data volume (gigabytes)",
+      "selected": true
+    },
+    "dataQuality": {
+      "value": "average",
+      "label": "Average quality, requires some cleaning",
+      "selected": true
+    },
+    "dataSensitivity": {
+      "value": "average",
+      "label": "Moderately sensitive(e.g., internal business documents)",
+      "selected": true
+    },
+    "accuracyTolerance": {
+      "value": "average",
+      "label": "Moderate accuracy required (80-95%)",
+      "selected": true
+    }
+  },
+  "3": {
     "dataVolume": {
       "value": "large",
       "label": "Large data volume (terabytes)",
@@ -65,32 +87,10 @@
       "selected": true
     }
   },
-  "3": {
-    "dataVolume": {
-      "value": "moderate",
-      "label": "Moderate data volume (gigabytes)",
-      "selected": true
-    },
-    "dataQuality": {
-      "value": "average",
-      "label": "Average quality, requires some cleaning",
-      "selected": true
-    },
-    "dataSensitivity": {
-      "value": "average",
-      "label": "Moderately sensitive(e.g., internal business documents)",
-      "selected": true
-    },
-    "accuracyTolerance": {
-      "value": "average",
-      "label": "Moderate accuracy required (80-95%)",
-      "selected": true
-    }
-  },
   "4": {
     "dataVolume": {
-      "value": "moderate",
-      "label": "Moderate data volume (gigabytes)",
+      "value": "large",
+      "label": "Large data volume (terabytes)",
       "selected": true
     },
     "dataQuality": {
@@ -99,8 +99,8 @@
       "selected": true
     },
     "dataSensitivity": {
-      "value": "average",
-      "label": "Moderately sensitive(e.g., internal business documents)",
+      "value": "good",
+      "label": "Generally sensitive (e.g., financial records)",
       "selected": true
     },
     "accuracyTolerance": {
