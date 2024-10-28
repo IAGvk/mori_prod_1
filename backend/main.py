@@ -13,6 +13,7 @@ from pptx.chart.data import CategoryChartData
 from pptx.enum.chart import XL_CHART_TYPE, XL_LEGEND_POSITION, XL_DATA_LABEL_POSITION
 from pptx.enum.text import MSO_AUTO_SIZE, PP_ALIGN
 from pptx.dml.color import RGBColor
+from signup import generate_next_id, create_user_folders, save_users
 
 app = FastAPI()
 
@@ -399,6 +400,35 @@ def login(data: UserLogin):
             del user_details['password']
             return {"message": "Login successful", "data": user_details}
     raise HTTPException(status_code=400, detail="Invalid email or password")
+
+@app.post("/signup")
+async def signup(data: DataModel):
+    users, status_code, error_message = read_from_json("./jsons/users/", "users.json")
+    
+    if any(existing_user['email'] == data.data["email"] for existing_user in users):
+        raise HTTPException(status_code=400, detail="User with this email already exists")
+    
+    if any(existing_user['name'] == data.data["name"] for existing_user in users):
+        raise HTTPException(status_code=400, detail="Username already taken")
+    
+    existing_ids = [u['id'] for u in users]
+    new_user_id = generate_next_id(existing_ids)
+    
+    new_user = {
+        "id": new_user_id,
+        "name": data.data["name"],
+        "email": data.data["email"],
+        "password": data.data["password"]  # Note: In production, hash the password!
+    }
+    
+    users.append(new_user)
+    # save_users(users)
+    save_to_json(f"./jsons/users/", "users.json", users)
+    
+    create_user_folders(new_user_id)
+    
+    return {"message": "User created successfully", "data": {"id":new_user["id"], "name":new_user["name"], "email":new_user["email"]}}
+
 @app.get("/")
 async def read_root():
     return {"message": "Welcome to the FastAPI application!"}
