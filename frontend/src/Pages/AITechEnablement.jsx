@@ -14,6 +14,7 @@ const AITechEnablement = () => {
   const [currentArea, setCurrentArea] = useState(0);
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [answers, setAnswers] = useState({});
+  const [inputAnswers, setInputAnswers] = useState({})
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [techEnablementAreas, setTechEnablementAreas] = useState([]);
@@ -25,6 +26,7 @@ const AITechEnablement = () => {
   const handleAnswer = (selectedOption) => {
     const section = techEnablementAreas[currentArea];
     const question = section.questions[currentQuestion];
+    
     setAnswers(prev => ({
       ...prev,
       [currentArea]: {
@@ -32,7 +34,36 @@ const AITechEnablement = () => {
         [question.id]: selectedOption
       }
     }));
-
+    setInputAnswers(prev => {
+      const existingSection = prev[section.title] || [];
+      
+      // Find if question already exists in the section array
+      const questionIndex = existingSection.findIndex(
+        item => item.question === question.label
+      );
+    
+      const newQuestionData = {
+        question: question.label,
+        options: question.options,
+        selectedOptions: selectedOption
+      };
+    
+      let updatedSection;
+      if (questionIndex >= 0) {
+        // Update existing question
+        updatedSection = existingSection.map((item, index) =>
+          index === questionIndex ? newQuestionData : item
+        );
+      } else {
+        // Add new question
+        updatedSection = [...existingSection, newQuestionData];
+      }
+    
+      return {
+        ...prev,
+        [section.title]: updatedSection
+      };
+    });
     setMessages((preMessages) => {
       if(preMessages[preMessages.length-1].type === "user"){
         preMessages[preMessages.length-1].options.forEach((option)=>{
@@ -69,7 +100,7 @@ const AITechEnablement = () => {
     await new Promise(resolve => setTimeout(resolve, 2000));
     setShowResult(true);
     const userId = localStorage.getItem("userid");
-    const result = await postCall("save-tech-reasoning", answers, { "user-id": userId });
+    const result = await postCall("save-tech-reasoning", inputAnswers, { "user-id": userId });
       if(result.success){
         setFinalResultValues(result.data)
         setShowResult(true)
