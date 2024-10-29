@@ -1,0 +1,156 @@
+import json
+from langchain.prompts import PromptTemplate
+
+import utils.gpt_utils as gut
+import utils.segment_prompts as sp 
+import utils.fe_utils as fut
+
+
+m, j = gut.initialize_gpt_models()
+sp = sp.sp
+
+def load_business_context():
+    with open("./jsons/input/business_context.json", "r") as fp:
+        business_context = json.load(fp)
+
+    return business_context
+
+# ============ format model outputs ===================
+
+def format_gpt_output(previous_output, expected_sample_op, special_instruction = ""):
+    
+    format_prompt = PromptTemplate.from_template(sp["4"]["get_format_prompt"]).format(special_instruction = special_instruction, 
+                                                                    previous_output = previous_output, 
+                                                                    expected_sample_op = expected_sample_op
+                                                                    )
+    
+    output = gut.get_gpt_model_response(format_prompt, m, j)
+
+    return output  
+    
+def get_seg1_p1_value_areas():
+    business_context = load_business_context()
+    p1_1_v = PromptTemplate.from_template(sp["1"]["get_value_areas"]).format(persona = business_context["businessContext"]["persona"], 
+                                                                    businessVertical = business_context["businessContext"]["businessVertical"], 
+                                                                    business_context = business_context,
+                                                                    value_areas = sp["1"]["value_areas"]
+                                                                    )
+    
+    va = gut.get_gpt_model_response(p1_1_v, m, j)
+    with open("./jsons/gpt_output/suggested_va.json", "w") as f:
+        json.dump(va, f)
+    # print(va)
+    return va
+
+def filter_suggestion_output():
+    va = get_seg1_p1_value_areas()
+    with open("./jsons/gpt_output/suggested_va.json", "r") as f:
+        va = json.load(f)
+    with open("./jsons/output/suggestion_output_template.json", "r") as f2:
+        s_out = json.load(f2)
+    # Update the recommended key based on va data
+    for item in s_out:
+        item["recommended"] = False
+        if item["text"] in va["strategy_linked_value_areas"]:
+            item["recommended"] = True
+
+    # Save the updated output data
+    with open("./jsons/output/suggestion_output.json", "w") as f2:
+        json.dump(s_out, f2)
+    # print(s_out)
+    return s_out
+
+def filter_suggestion_input():
+    with open("./jsons/input/suggestion_input.json","r") as f1:
+        suggestions_json = json.load(f1)
+
+    value_areas = sp["1"]["value_areas"]
+    print(value_areas)
+    # Extract value_area and answered_examples into a new JSON structure
+    value_area_with_examples = []
+    for item in suggestions_json["message"]:
+        desc = value_areas[f'{item["value_area"]}']["Description"]
+        print(desc)
+        v = {
+            "value_area": item["value_area"],
+            "answered_examples": item["answered_examples"],
+            "description" : f'{desc}'
+            }
+        value_area_with_examples.append(v)
+
+    return value_area_with_examples
+
+def get_opportunities_gpt():
+    business_context = load_business_context()
+    value_area_with_examples = filter_suggestion_input()
+
+    p1_2_o = PromptTemplate.from_template(sp["1"]["get_opportunities"]).format(persona = business_context["businessContext"]["persona"], 
+                                                                    businessVertical = business_context["businessContext"]["businessVertical"], 
+                                                                    value_area_with_examples = value_area_with_examples,
+                                                                    example_opps = sp["1"]["example_opps"]
+                                                                    )
+    opps = gut.get_gpt_model_response(p1_2_o, m, j)
+    with open("./jsons/gpt_output/opportunities.json", "w") as f:
+        json.dump(opps, f)
+    
+    opps_list = fut.convert_json_to_opps_list()
+    
+    return opps_list
+
+
+
+def get_ai_use():
+    business_context = load_business_context()
+    with open("./jsons/gpt_output/opportunities.json", "r") as f2:
+        opps_json = json.load(f2)
+
+    p2_1_a = PromptTemplate.from_template(sp["2"]["get_horizon"]).format(business_context = business_context, 
+                                                                    opp_output = opps_json, 
+                                                                    responsible_use_guidelines = sp["2"]["responsible_use_guidelines"],
+                                                                    sample_ai_use_op = sp["2"]["sample_ai_use_op"]
+                                                                    )
+    
+    ai_use_1 = gut.get_gpt_model_response(p2_1_a, m, j)
+    print(ai_use_1.keys(), "length of ai_use_1 ", len(ai_use_1))
+    with open("./jsons/gpt_output/ai_use_1.json", "w") as f2:
+        json.dump(ai_use_1,f2)
+    formatted_ai_use_1 = format_gpt_output(ai_use_1, sp["2"]["sample_ai_use_op"])
+
+    p2_2_id = PromptTemplate.from_template(sp["2"]["get_risks"]).format(ai_use_applications = formatted_ai_use_1["applications"], 
+                                                                    info_exposure_vs_sensitivity_rating =  sp["2"]["info_exposure_vs_sensitivity_rating"],
+                                                                    complexity_of_use_vs_type_of_application = sp["2"]["complexity_of_use_vs_type_of_application"],
+                                                                    sample_ai_use_op_2 = sp["2"]["sample_ai_use_op_2"]
+                                                                    )
+
+
+    ai_use_2 = gut.get_gpt_model_response(p2_2_id, m, j)
+
+    formatted_ai_use_2 = format_gpt_output(ai_use_2, sp["2"]["sample_ai_use_op_2"])
+
+    with open("./jsons/gpt_output/ai_use.json", "w") as f3:
+        json.dump(formatted_ai_use_2,f3)
+
+    # convert gpt output into front end specific json
+    ai_use_for_fe = fut.convert_ai_use_json_list(formatted_ai_use_2["applications"])
+
+    with open("./jsons/output/ai_use.json", "w") as f4:
+        json.dump(ai_use_for_fe,f4)
+
+    return ai_use_for_fe
+
+def get_tech_quadrant():
+    business_context = load_business_context()
+    with open("./jsons/gpt_output/opportunities.json", "r") as f1:
+        opps_json = json.load(f1)
+
+
+    p3_1_q = PromptTemplate.from_template(sp["3"]["get_quad"]).format(business_context = business_context, 
+                                                                    opp_output = opps_json, 
+                                                                    responsible_use_guidelines = sp["2"]["responsible_use_guidelines"],
+                                                                    sample_ai_use_op = sp["2"]["sample_ai_use_op"]
+                                                                    )
+    tech_quads = gut.get_gpt_model_response(p3_1_q, m, j)
+
+
+
+    return True

@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app
+      - ~/.azure/msal_token_cache.json:/root/.azure/msal_token_cache.json
+      - ~/.azure/msal_http_cache.bin:/root/.azure/msal_http_cache.bin
+      - ~/.azure/azureProfile.json:/root/.azure/azureProfile.json
+    depends_on:
+      - frontend
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./frontend:/app

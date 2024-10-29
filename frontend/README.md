@@ -1,70 +1,93 @@
-# Getting Started with Create React App
+# Project Title
+ai-first strategies
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+## Table of Contents
 
-## Available Scripts
+## Technologies
 
-In the project directory, you can run:
+- **Frontend**: React
+  - Node.js version: 18.18
+- **Backend**: Python
+  - Python version: 3.9.20
 
-### `yarn start`
+  ## Installation
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+### Backend Setup
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+    Clone the repository:
+    cd backend
+    python -m venv venv
+    pip install -r requirements.txt
+    uvicorn main:app --reload
 
-### `yarn test`
+### Frontend Setup
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+    Clone the repository:
+    cd frontend
+    npm install
+    npm start
 
-### `yarn build`
+## Docker Setup
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### Build and Run with Docker Compose
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+To build and run both the frontend and backend services using Docker Compose, follow these steps:
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+1. **Ensure Docker and Docker Compose are installed** on your machine.
 
-### `yarn eject`
+2. **From the project root directory**, run the following command to build the images and start the containers:
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+  1. **Navigate to the backend directory**:
+      
+      ```bash
+      cd backend
+      docker build -t backend:latest .
+      docker run -idt -p 8000:8000 backend:latest
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+  2. **Navigate to the frontend directory**:
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+      ```bash
+      cd frontend
+      docker build -t frontend:latest .
+      docker run -idt -p 3000:3000 frontend:latest
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+**OR**
 
-## Learn More
+  1. **Navigate to the root directory**:
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+      ```bash
+      cd mori_v1
+      docker-compose up --build
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+### Local Azure OpenAI authentication with personal credentials in docker
 
-### Code Splitting
+Make sure you have access to Azure console and the openai endpoint. Run this in your local. 
+```shell
+az login
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+Docker compose would map the credentials in your local to the container. 
 
-### Analyzing the Bundle Size
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+### Folder structure
 
-### Making a Progressive Web App
+```shell
+/project-root
+    |-- Readme.md
+    |-- docker-compose.yml
+    |-- /backend
+    |   |-- venv/
+    |   |-- main.py 
+    |   |-- Dockerfile  
+    |   |-- requirements.txt
+    |
+    |-- /frontend
+    |   |-- node_modules/
+    |   |-- src/
+    |   |-- public/
+    |   |-- Dockerfile
+    |   |-- package.json
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
 
-### Advanced Configuration
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `yarn build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)

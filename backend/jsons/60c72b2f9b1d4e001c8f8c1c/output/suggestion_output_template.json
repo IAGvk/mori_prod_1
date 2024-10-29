@@ -1,0 +1,100 @@
+[
+    {
+      "id": 1,
+      "text": "Operational Efficiency",
+      "recommended": true,
+      "question": "Could you please provide a few examples of implementing operational efficiency?",
+      "examples": [
+         "performing current workflows with less cost, more accuracy​",
+        "Faster claim processing by a claims manager.",
+        "Faster claim classification/segmentation by a claims manager.",
+        "Quicker replies to positive emails by a sales manager.",
+        "Faster conversions of meetings by a sales manager."
+      ],
+      "selected": false
+    },
+    {
+      "id": 2,
+      "text": "Customer Value",
+      "recommended": false,
+      "question": "Could you please provide a few examples of enhancing customer value?",
+      "examples": [
+        "improving customer experience, customer service, and increasing personalisation​",
+        "Implementing customer feedback loops.",
+        "Offering personalized experiences based on customer data."
+      ],
+      "selected": false
+    },
+    {
+      "id": 3,
+      "text": "Competitive Advantage",
+      "recommended": false,
+      "question": "Could you please provide a few examples of achieving competitive advantage?",
+      "examples": [
+        "new products and services that differentiate from competitors​",
+        "Developing unique selling propositions in marketing.",
+        "Leveraging exclusive partnerships."
+      ],
+      "selected": false
+    },
+    {
+      "id": 4,
+      "text": "Decision Intelligence And Reporting",
+      "recommended": true,
+      "question": "Could you please provide a few examples of imbuing decision intelligence and reporting?",
+      "examples": [
+        "support strategic choices with data-driven insights and creation of reporting​",
+        "Implementing reporting analytics for tracking all ratios important to marketing.",
+        "Creating pod level dashboards for realtime report generation on development backlogs."
+      ],
+      "selected": false
+    },
+    {
+      "id": 5,
+      "text": "Technology Effectiveness",
+      "recommended": true,
+      "question": "Could you please provide a few examples of implementing technology effectiveness?",
+      "examples": [
+        "accelerating the creation and maintenance of software and IT infrastructure by developing code, test scripts, insights​",
+        "Launching environment specific testing plans.",
+        "Having a robust IT infrastructure to support user traffic during peaks."
+      ],
+      "selected": false
+    },
+    {
+      "id": 6,
+      "text": "Creative Design And Market Growth",
+      "recommended": false,
+      "question": "Could you please provide a few examples of supporting creative design and visual consistency?",
+      "examples": [
+        "supporting the creation and consistency of visual and creative elements​.",
+        "suggesting complementary images for unbiased and inclusive visual elements."
+      ],
+      "selected": false
+    },
+    {
+      "id": 7,
+      "text": "Strategic Planning And Risk Management",
+      "recommended": true,
+      "question": "Could you please provide a few examples of ensuring strategic planning and risk management?",
+      "examples": [
+        "enhancing the ability to anticipate and prepare for scenarios and potential risks​",
+        "Scenario planning for disasters or significant events.​",
+        "Adopting sustainable risk management practices."
+      ],
+      "selected": false
+    },
+    {
+      "id": 8,
+      "text": "Team Satisfaction And Effectiveness",
+      "recommended": false,
+      "question": "Could you please provide a few examples of promoting team satisfaction in your vertical?",
+      "examples": [
+        "team communications, knowledge management, onboarding, training team, capability uplift​", 
+        "Reducing skewed workloads on team members.",
+        "Creating customised onboarding packs based on current policy documents​.",
+        "Implementing flexible work policies."
+      ],
+      "selected": false
+    }
+  ]

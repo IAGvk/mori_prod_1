@@ -21,6 +21,7 @@ backend/testing
 *.pyo
 *.pyd
 __pycache__/
+*.ipynb_checkpoints/
 
 # MacOS system files
 .DS_Store
