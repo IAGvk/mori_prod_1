@@ -5,12 +5,12 @@
       "options": [
         {
           "value": "extensive",
-          "label": "Extensive data (petabytes or more)"
+          "label": "Extensive data (petabytes or more)",
+          "selected": true
         },
         {
           "value": "large",
-          "label": "Large data volume (terabytes)",
-          "selected": true
+          "label": "Large data volume (terabytes)"
         },
         {
           "value": "moderate",
@@ -26,8 +26,8 @@
         }
       ],
       "selectedOptions": {
-        "value": "large",
-        "label": "Large data volume (terabytes)",
+        "value": "extensive",
+        "label": "Extensive data (petabytes or more)",
         "selected": true
       }
     },
@@ -36,12 +36,12 @@
       "options": [
         {
           "value": "high",
-          "label": "High quality, well-curated data",
-          "selected": true
+          "label": "High quality, well-curated data"
         },
         {
           "value": "good",
-          "label": "Good quality with minor inconsistencies"
+          "label": "Good quality with minor inconsistencies",
+          "selected": true
         },
         {
           "value": "average",
@@ -53,8 +53,8 @@
         }
       ],
       "selectedOptions": {
-        "value": "high",
-        "label": "High quality, well-curated data",
+        "value": "good",
+        "label": "Good quality with minor inconsistencies",
         "selected": true
       }
     },
@@ -67,8 +67,7 @@
         },
         {
           "value": "good",
-          "label": "Generally sensitive (e.g., financial records)",
-          "selected": true
+          "label": "Generally sensitive (e.g., financial records)"
         },
         {
           "value": "average",
@@ -80,12 +79,13 @@
         },
         {
           "value": "not",
-          "label": "Not sensitive (e.g., anonymized or aggregated data)"
+          "label": "Not sensitive (e.g., anonymized or aggregated data)",
+          "selected": true
         }
       ],
       "selectedOptions": {
-        "value": "good",
-        "label": "Generally sensitive (e.g., financial records)",
+        "value": "not",
+        "label": "Not sensitive (e.g., anonymized or aggregated data)",
         "selected": true
       }
     },
@@ -98,8 +98,7 @@
         },
         {
           "value": "good",
-          "label": "Very high accuracy required (above 95%)",
-          "selected": true
+          "label": "Very high accuracy required (above 95%)"
         },
         {
           "value": "average",
@@ -107,7 +106,8 @@
         },
         {
           "value": "low",
-          "label": "Some tolerance for inaccuracies (60-80%)"
+          "label": "Some tolerance for inaccuracies (60-80%)",
+          "selected": true
         },
         {
           "value": "not",
@@ -115,8 +115,8 @@
         }
       ],
       "selectedOptions": {
-        "value": "good",
-        "label": "Very high accuracy required (above 95%)",
+        "value": "low",
+        "label": "Some tolerance for inaccuracies (60-80%)",
         "selected": true
       }
     }
@@ -128,7 +128,7 @@
         {
           "value": "extensive",
           "label": "Extensive data (petabytes or more)",
-          "selected": true
+          "selected": false
         },
         {
           "value": "large",
@@ -138,7 +138,7 @@
         {
           "value": "moderate",
           "label": "Moderate data volume (gigabytes)",
-          "selected": false
+          "selected": true
         },
         {
           "value": "small",
@@ -152,8 +152,8 @@
         }
       ],
       "selectedOptions": {
-        "value": "extensive",
-        "label": "Extensive data (petabytes or more)",
+        "value": "moderate",
+        "label": "Moderate data volume (gigabytes)",
         "selected": true
       }
     },
@@ -163,7 +163,7 @@
         {
           "value": "high",
           "label": "High quality, well-curated data",
-          "selected": true
+          "selected": false
         },
         {
           "value": "good",
@@ -178,12 +178,12 @@
         {
           "value": "low",
           "label": "Poor quality, significant preprocessing needed",
-          "selected": false
+          "selected": true
         }
       ],
       "selectedOptions": {
-        "value": "high",
-        "label": "High quality, well-curated data",
+        "value": "low",
+        "label": "Poor quality, significant preprocessing needed",
         "selected": true
       }
     },
@@ -208,17 +208,17 @@
         {
           "value": "low",
           "label": "Low sensitive (e.g., public-facing content)",
-          "selected": false
+          "selected": true
         },
         {
           "value": "not",
           "label": "Not sensitive (e.g., anonymized or aggregated data)",
-          "selected": true
+          "selected": false
         }
       ],
       "selectedOptions": {
-        "value": "not",
-        "label": "Not sensitive (e.g., anonymized or aggregated data)",
+        "value": "low",
+        "label": "Low sensitive (e.g., public-facing content)",
         "selected": true
       }
     },
@@ -300,7 +300,7 @@
         {
           "value": "high",
           "label": "High quality, well-curated data",
-          "selected": true
+          "selected": false
         },
         {
           "value": "good",
@@ -315,12 +315,12 @@
         {
           "value": "low",
           "label": "Poor quality, significant preprocessing needed",
-          "selected": false
+          "selected": true
         }
       ],
       "selectedOptions": {
-        "value": "high",
-        "label": "High quality, well-curated data",
+        "value": "low",
+        "label": "Poor quality, significant preprocessing needed",
         "selected": true
       }
     },
@@ -335,7 +335,7 @@
         {
           "value": "good",
           "label": "Generally sensitive (e.g., financial records)",
-          "selected": false
+          "selected": true
         },
         {
           "value": "average",
@@ -350,12 +350,12 @@
         {
           "value": "not",
           "label": "Not sensitive (e.g., anonymized or aggregated data)",
-          "selected": true
+          "selected": false
         }
       ],
       "selectedOptions": {
-        "value": "not",
-        "label": "Not sensitive (e.g., anonymized or aggregated data)",
+        "value": "good",
+        "label": "Generally sensitive (e.g., financial records)",
         "selected": true
       }
     },
@@ -380,17 +380,17 @@
         {
           "value": "low",
           "label": "Some tolerance for inaccuracies (60-80%)",
-          "selected": false
+          "selected": true
         },
         {
           "value": "not",
           "label": "High tolerance for inaccuracies (below 60%)",
-          "selected": true
+          "selected": false
         }
       ],
       "selectedOptions": {
-        "value": "not",
-        "label": "High tolerance for inaccuracies (below 60%)",
+        "value": "low",
+        "label": "Some tolerance for inaccuracies (60-80%)",
         "selected": true
       }
     }
@@ -467,7 +467,7 @@
         {
           "value": "high",
           "label": " Highly sensitive (e.g., personally identifiable information)",
-          "selected": false
+          "selected": true
         },
         {
           "value": "good",
@@ -487,12 +487,12 @@
         {
           "value": "not",
           "label": "Not sensitive (e.g., anonymized or aggregated data)",
-          "selected": true
+          "selected": false
         }
       ],
       "selectedOptions": {
-        "value": "not",
-        "label": "Not sensitive (e.g., anonymized or aggregated data)",
+        "value": "high",
+        "label": " Highly sensitive (e.g., personally identifiable information)",
         "selected": true
       }
     },
@@ -502,7 +502,7 @@
         {
           "value": "high",
           "label": "Zero tolerance for errors (critical systems)",
-          "selected": true
+          "selected": false
         },
         {
           "value": "good",
@@ -522,12 +522,12 @@
         {
           "value": "not",
           "label": "High tolerance for inaccuracies (below 60%)",
-          "selected": false
+          "selected": true
         }
       ],
       "selectedOptions": {
-        "value": "high",
-        "label": "Zero tolerance for errors (critical systems)",
+        "value": "not",
+        "label": "High tolerance for inaccuracies (below 60%)",
         "selected": true
       }
     }
@@ -539,7 +539,7 @@
         {
           "value": "extensive",
           "label": "Extensive data (petabytes or more)",
-          "selected": true
+          "selected": false
         },
         {
           "value": "large",
@@ -554,7 +554,7 @@
         {
           "value": "small",
           "label": "Small but manageable data volume (megabytes)",
-          "selected": false
+          "selected": true
         },
         {
           "value": "limited",
@@ -563,8 +563,8 @@
         }
       ],
       "selectedOptions": {
-        "value": "extensive",
-        "label": "Extensive data (petabytes or more)",
+        "value": "small",
+        "label": "Small but manageable data volume (megabytes)",
         "selected": true
       }
     },
@@ -649,7 +649,7 @@
         {
           "value": "average",
           "label": "Moderate accuracy required (80-95%)",
-          "selected": false
+          "selected": true
         },
         {
           "value": "low",
@@ -659,12 +659,12 @@
         {
           "value": "not",
           "label": "High tolerance for inaccuracies (below 60%)",
-          "selected": true
+          "selected": false
         }
       ],
       "selectedOptions": {
-        "value": "not",
-        "label": "High tolerance for inaccuracies (below 60%)",
+        "value": "average",
+        "label": "Moderate accuracy required (80-95%)",
         "selected": true
       }
     }

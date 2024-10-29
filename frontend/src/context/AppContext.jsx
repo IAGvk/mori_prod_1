@@ -10,7 +10,6 @@ export const AppProvider = ({ children }) => {
   const [defaultSuggestions, setDefaultSuggestions] = useState([]);
   const [defaultRecommendedSuggestions, setDefaultRecommendedSuggestions] = useState([]);
   const [LinkedAIArea, setLinkedAIArea] = useState([]);
-  const [responsibleAIUse, setResponsibelAIUse] = useState([]);
   const [techEnableValues, setTechEnableValues] = useState([]);
   const [userDetails, setUserDetails] = useState({});
 
@@ -20,7 +19,6 @@ export const AppProvider = ({ children }) => {
 
   const handleResultValues = (values) => {
     setLinkedAIArea(values.opportunities);
-    setResponsibelAIUse(values.ai_responsible_use);
     setTechEnableValues(values.tech_enablement)
   }
 
@@ -31,7 +29,6 @@ export const AppProvider = ({ children }) => {
 
   const value = {
     LinkedAIArea,
-    responsibleAIUse,
     techEnableValues,
     defaultSuggestions,
     defaultRecommendedSuggestions,

@@ -360,19 +360,15 @@ async def save_suggestions(data: DataModel, User_id: str = Header(...)):
     save_to_json(f"./jsons/{User_id}/input/", "suggestion_input.json", data.data)
 
     opportunities, opp_status, opp_error = read_from_json(f"./jsons/{User_id}/output/", "opportunities.json")
-    ai_use, ai_status, ai_error = read_from_json(f"./jsons/{User_id}/output/", "ai_use.json")
     tech_enablement, tech_status, tech_error = read_from_json(f"./jsons/{User_id}/output/", "tech_enablement_values.json")
 
     if opp_status != 200:
         raise HTTPException(status_code=opp_status, detail=opp_error)
-    if ai_status != 200:
-        raise HTTPException(status_code=ai_status, detail=ai_error)
     if tech_status != 200:
         raise HTTPException(status_code=tech_status, detail=tech_error)
 
     return {
         "opportunities": opportunities,
-        "ai_responsible_use": ai_use,
         "tech_enablement": tech_enablement
     }
 
@@ -409,7 +405,7 @@ async def save_ai_strategy(data: DataModelList, User_id: str = Header(...)):
     return ai_use
 
 @app.post("/save-tech-reasoning")
-async def save_business_context(data: DataModel, User_id: str = Header(...)):
+async def save_tech_reasoning(data: DataModel, User_id: str = Header(...)):
     user_check_result = user_exists(User_id)
     if user_check_result is None:
         raise HTTPException(status_code=403, detail="User not found")
