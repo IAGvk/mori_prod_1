@@ -1,15 +1,15 @@
 {
   "businessContext": {
-    "persona": "Marketing Manager",
-    "businessVertical": "Retail",
-    "winningAspiration": "Become the market leader in eco-friendly products."
+    "persona": "adf",
+    "businessVertical": "asdf",
+    "winningAspiration": "asdf"
   },
   "focusAreas": [
     {
-      "name": "Experience Improvement",
-      "priorityOutcome": "Increase customer satisfaction scores by 20%",
-      "measurableTarget": "Achieve a Net Promoter Score (NPS) of 75 by Q4",
-      "risksAndDependencies": "Risk of supply chain disruptions; dependent on timely software updates."
+      "name": "af",
+      "priorityOutcome": "adsf",
+      "measurableTarget": "asdf",
+      "risksAndDependencies": "adsfa"
     }
   ]
 }

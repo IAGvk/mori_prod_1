@@ -248,6 +248,9 @@ def read_from_json(path: str, filename: str) -> Tuple[Dict, int, str]:
         return {}, 500, f"Error reading file: {str(e)}"
 
 def filter_slides(slides, selected_cards):
+    if not selected_cards:
+        return {"slides": slides}
+
     filtered_slides = []
 
     for slide in slides:
