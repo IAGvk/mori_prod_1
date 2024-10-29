@@ -1,16 +1,16 @@
 import React, { useEffect, useState, useRef, useCallback } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Bot, User } from "lucide-react";
 import { motion } from 'framer-motion';
 import useAxios from "hooks/useAxios";
 import { toast } from 'react-toastify';
 import Breadcrumb from "components/Breadcrumb/Breadcrumb";
 import Result from "components/Result/Result";
-import { useApp } from "context/AppContext";
 import AITechEnablementPPT from "../assets/ppts/ai_tech_enablement.pptx";
 
 const AITechEnablement = () => {
-  const { postCall } = useAxios();
-  const { techEnableValues } = useApp();
+  const navigate = useNavigate()
+  const { postCall, getCall } = useAxios();
   const [currentArea, setCurrentArea] = useState(0);
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [answers, setAnswers] = useState({});
@@ -124,31 +124,42 @@ const AITechEnablement = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth",block: "end", inline: "nearest" });
   };
 
+  
+
+  useEffect(()=>{
+    const userId = localStorage.getItem("userid");
+    if(userId === null || userId === undefined || userId === "" ){
+      navigate("/")
+    }
+    getCall("fetch-tech-reasoning", {'user-id': userId}).then((result)=>{
+      setTechEnablementAreas(result.data)
+    })
+    // eslint-disable-next-line
+  },[])
+
   const initializeSection = useCallback(() => {
-    const section = techEnablementAreas[currentArea];
+    if(techEnablementAreas.length){
+      const section = techEnablementAreas[currentArea];
       setMessages([
         { type: 'bot', content: `Let's discuss ${section.title}.` },
         { type: 'bot', content: section.questions[0].label },
         { type: 'user', content: 'options', options: section.questions[0].options, "isAnswered":false }
       ]);
       setCurrentQuestion(0);
-  },[techEnablementAreas, currentArea])
-
-  useEffect(()=>{
-    if(messages.length){
-      scrollToBottom()
     }
-  },[messages]);
-
-  useEffect(()=>{
-    setTechEnablementAreas(techEnableValues);
-  },[techEnableValues])
+  },[techEnablementAreas, currentArea])
 
   useEffect(() => {
     if(techEnablementAreas.length){
       initializeSection();
     }
   }, [currentArea, techEnablementAreas, initializeSection]);
+
+  useEffect(()=>{
+    if(messages.length){
+      scrollToBottom()
+    }
+  },[messages]);
 
   if (techEnablementAreas.length === 0) {
     return <div>Loading...</div>;
@@ -208,7 +219,7 @@ const AITechEnablement = () => {
                         <div className="space-y-2">
                           {message.options.map((option, optIndex) => {
                               return (
-                              <label key={option.value} className={`px-4 flex items-center space-x-2 rounded-full transition-all duration-300 ease-in-out "
+                              <label key={`${option.value}_${optIndex}_${index}`} className={`px-4 flex items-center space-x-2 rounded-full transition-all duration-300 ease-in-out "
                                 ${
                                   message.isAnswered
                                     ? option.selected

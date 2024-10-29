@@ -16,7 +16,7 @@ import linkedAiValuePPT from "../assets/ppts/linked_ai_value.pptx";
 const LinkedAIValue = () => {
   const {
     LinkedAIArea,
-    handleResultValues,
+    setLinkedAIArea,
     defaultRecommendedSuggestions,
   } = useApp();
   const navigate = useNavigate()
@@ -97,7 +97,7 @@ const LinkedAIValue = () => {
       const userMessage = messages.filter((item) => !item.isBot);
       const result = await postCall("save-suggestions", {"message": userMessage}, {'user-id': userId});
       if(result.success){
-        handleResultValues(result.data);
+        setLinkedAIArea(result.data);
         setShowResult(true)
       } else {
         toast.warn(`${result.error}`)
@@ -127,7 +127,7 @@ const LinkedAIValue = () => {
         ]);
       }, responseDelay);
     }
-  }, [selectedSuggestions.length]);
+  }, [selectedSuggestions, selectedSuggestions.length]);
 
   useEffect(() => {
     const allRecommendedSelected =

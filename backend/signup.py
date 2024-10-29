@@ -1,6 +1,7 @@
 from pydantic import BaseModel
 import json
 import os
+import shutil
 from typing import List, Dict, Union
 import string
 from datetime import datetime
@@ -35,18 +36,37 @@ def generate_next_id(existing_ids):
         next_char_index = chars.index(last_char) + 1
         return f"{base_id}{chars[next_char_index]}"
 
+# def create_user_folders(user_id: str):
+#     # Create user's base directory
+#     user_base_dir = os.path.join(f"./jsons/", user_id)
+    
+#     # Create input and output folders within user's directory
+#     input_folder = os.path.join(user_base_dir, "input")
+#     output_folder = os.path.join(user_base_dir, "output")
+#     gpt_output_folder = os.path.join(user_base_dir, "gpt_output")
+
+#     os.makedirs(input_folder, exist_ok=True)
+#     os.makedirs(output_folder, exist_ok=True)
+#     os.makedirs(gpt_output_folder, exist_ok=True)
+
+
 def create_user_folders(user_id: str):
+    default_folder="./jsons/default_folders"
     # Create user's base directory
     user_base_dir = os.path.join(f"./jsons/", user_id)
     
-    # Create input and output folders within user's directory
+    # Create input, output, and gpt_output folders by copying from default folder
     input_folder = os.path.join(user_base_dir, "input")
     output_folder = os.path.join(user_base_dir, "output")
     gpt_output_folder = os.path.join(user_base_dir, "gpt_output")
-
-    os.makedirs(input_folder, exist_ok=True)
-    os.makedirs(output_folder, exist_ok=True)
-    os.makedirs(gpt_output_folder, exist_ok=True)
+    
+    # Create user's base directory
+    os.makedirs(user_base_dir, exist_ok=True)
+    
+    # Copy default folders to user's base directory
+    shutil.copytree(os.path.join(default_folder, "input"), input_folder)
+    shutil.copytree(os.path.join(default_folder, "output"), output_folder)
+    shutil.copytree(os.path.join(default_folder, "gpt_output"), gpt_output_folder)
 
 def save_users(users: List[Dict]):
     os.makedirs(os.path.dirname(USER_FILE), exist_ok=True)

@@ -10,6 +10,7 @@ function AIResponsibleUse() {
   const { getCall } = useAxios();
   const navigate = useNavigate();
   const [responsibleAIArea, setResponsibleAIArea] = useState([]);
+  
   useEffect(()=>{
     const userId = localStorage.getItem("userid");
     if(userId === null || userId === undefined || userId === "" ){
@@ -20,6 +21,7 @@ function AIResponsibleUse() {
     })
     // eslint-disable-next-line
   },[])
+  
   if(responsibleAIArea.length > 0){
     return (
       <>

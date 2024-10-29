@@ -10,17 +10,11 @@ export const AppProvider = ({ children }) => {
   const [defaultSuggestions, setDefaultSuggestions] = useState([]);
   const [defaultRecommendedSuggestions, setDefaultRecommendedSuggestions] = useState([]);
   const [LinkedAIArea, setLinkedAIArea] = useState([]);
-  const [techEnableValues, setTechEnableValues] = useState([]);
   const [userDetails, setUserDetails] = useState({});
 
   const handleDefaultSuggestions = (suggetions) => {
     setDefaultSuggestions(suggetions);
   };
-
-  const handleResultValues = (values) => {
-    setLinkedAIArea(values.opportunities);
-    setTechEnableValues(values.tech_enablement)
-  }
 
   useEffect(()=>{
     const recommended = defaultSuggestions.filter(suggestion => suggestion.recommended);
@@ -29,13 +23,12 @@ export const AppProvider = ({ children }) => {
 
   const value = {
     LinkedAIArea,
-    techEnableValues,
     defaultSuggestions,
     defaultRecommendedSuggestions,
     handleDefaultSuggestions,
-    handleResultValues,
     userDetails,
     setUserDetails,
+    setLinkedAIArea,
   };
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
