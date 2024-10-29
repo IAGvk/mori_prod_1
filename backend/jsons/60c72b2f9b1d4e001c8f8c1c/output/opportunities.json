@@ -1,37 +1,34 @@
 [
-    {
-      "name": "Operational Efficiency",
-      "opportunities": [
-        "Automate repetitive tasks to reduce manual labor and errors",
-        "Optimize resource allocation through predictive analytics"
-      ]
-    },
-    {
-      "name": "Customer Value",
-      "opportunities": [
-        "Personalize customer experiences using AI-driven insights",
-        "Enhance customer support with intelligent chatbots"
-      ]
-    },
-    {
-      "name": "Competitive Advantage",
-      "opportunities": [
-        "Leverage AI for faster, data-driven decision making",
-        "Develop AI-powered products to differentiate from competitors"
-      ]
-    },
-    {
-      "name": "Reporting Intelligence",
-      "opportunities": [
-        "Generate automated, insightful reports from complex data sets",
-        "Provide real-time analytics dashboards for better visibility"
-      ]
-    },
-    {
-      "name": "Technology Development",
-      "opportunities": [
-        "Accelerate R&D processes with AI-assisted simulations",
-        "Implement machine learning models to improve existing systems"
-      ]
-    }
-  ]
+  {
+    "name": "Operational Efficiency",
+    "opportunities": [
+      "Deploy AI to enhance procurement processes by analyzing historical data and predicting future trends, leading to a 5% increase in user satisfaction and higher compliance rates.",
+      "Introduce AI-powered chatbots to provide immediate assistance to internal users, streamlining the procurement process and reducing manual intervention.",
+      "Utilize machine learning to optimize inventory management, predicting stock levels and reducing waste through more accurate ordering."
+    ]
+  },
+  {
+    "name": "Decision Intelligence And Reporting",
+    "opportunities": [
+      "Implement AI-driven analytics to provide real-time insights into supplier performance, aligning with APRA survey requirements and CPS 230 for enhanced Supplier Governance.",
+      "Develop advanced AI algorithms for predictive analytics in procurement, enabling proactive decision-making and strategic planning.",
+      "Create AI-powered custom reporting tools that automatically aggregate and visualize procurement metrics, facilitating more informed decision-making."
+    ]
+  },
+  {
+    "name": "Technology Effectiveness",
+    "opportunities": [
+      "Leverage AI to streamline the supplier onboarding and management process, reducing time-to-market and improving partner relationships.",
+      "Incorporate AI-driven tools to monitor and analyze technology performance metrics, demonstrating continuous improvement in Procurement & Partnering processes.",
+      "Use AI to automate the evaluation and selection of technology solutions, ensuring the best fit for the company's needs and enhancing operational efficiency."
+    ]
+  },
+  {
+    "name": "Strategic Planning And Risk Management",
+    "opportunities": [
+      "Employ AI to develop category/portfolio plans that align with T&O priorities, optimizing spend and improving contract management with key partners like Microsoft, PwC, EY, Salesforce.",
+      "Integrate AI into strategic planning to simulate and predict outcomes of various scenarios, enhancing the company's preparedness for future risks.",
+      "Adopt AI-powered risk assessment tools to continuously monitor and evaluate potential threats, ensuring robust risk management practices."
+    ]
+  }
+]

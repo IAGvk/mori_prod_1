@@ -1,3 +1,4 @@
+import os
 import json
 from langchain.prompts import PromptTemplate
 
@@ -9,9 +10,11 @@ import utils.fe_utils as fut
 m, j = gut.initialize_gpt_models()
 sp = sp.sp
 
-def load_business_context():
-    with open("./jsons/input/business_context.json", "r") as fp:
-        business_context = json.load(fp)
+def load_business_context(User_id):
+    business_context, business_context_status_code, business_context_error_message = read_from_json(f"./jsons/{User_id}/input/", "business_context.json")
+
+    # with open("./jsons/input/business_context.json", "r") as fp:
+    #     business_context = json.load(fp)
 
     return business_context
 
@@ -28,8 +31,8 @@ def format_gpt_output(previous_output, expected_sample_op, special_instruction =
 
     return output  
     
-def get_seg1_p1_value_areas():
-    business_context = load_business_context()
+def get_seg1_p1_value_areas(business_context):
+    # business_context = load_business_context()
     p1_1_v = PromptTemplate.from_template(sp["1"]["get_value_areas"]).format(persona = business_context["businessContext"]["persona"], 
                                                                     businessVertical = business_context["businessContext"]["businessVertical"], 
                                                                     business_context = business_context,
@@ -37,32 +40,37 @@ def get_seg1_p1_value_areas():
                                                                     )
     
     va = gut.get_gpt_model_response(p1_1_v, m, j)
-    with open("./jsons/gpt_output/suggested_va.json", "w") as f:
-        json.dump(va, f)
+
+    # with open("./jsons/gpt_output/suggested_va.json", "w") as f:
+    #     json.dump(va, f)
     # print(va)
     return va
 
-def filter_suggestion_output():
-    va = get_seg1_p1_value_areas()
-    with open("./jsons/gpt_output/suggested_va.json", "r") as f:
-        va = json.load(f)
-    with open("./jsons/output/suggestion_output_template.json", "r") as f2:
-        s_out = json.load(f2)
+def filter_suggestion_output(va, s_out_template):
+    
+    # with open("./jsons/gpt_output/suggested_va.json", "r") as f:
+    #     va = json.load(f)
+
+    # with open("./jsons/output/suggestion_output_template.json", "r") as f2:
+    #     s_out_template = json.load(f2)
+    print(s_out_template)
     # Update the recommended key based on va data
-    for item in s_out:
+    for item in s_out_template:
         item["recommended"] = False
         if item["text"] in va["strategy_linked_value_areas"]:
             item["recommended"] = True
 
-    # Save the updated output data
-    with open("./jsons/output/suggestion_output.json", "w") as f2:
-        json.dump(s_out, f2)
-    # print(s_out)
-    return s_out
+    # # Save the updated output data
+    # with open("./jsons/output/suggestion_output.json", "w") as f2:
+    #     json.dump(s_out, f2)
+    print(va)
+    print(s_out_template)
+    return s_out_template
 
-def filter_suggestion_input():
-    with open("./jsons/input/suggestion_input.json","r") as f1:
-        suggestions_json = json.load(f1)
+def filter_suggestion_input(suggestions_json):
+
+    # with open("./jsons/input/suggestion_input.json","r") as f1:
+    #     suggestions_json = json.load(f1)
 
     value_areas = sp["1"]["value_areas"]
     print(value_areas)
@@ -80,9 +88,8 @@ def filter_suggestion_input():
 
     return value_area_with_examples
 
-def get_opportunities_gpt():
-    business_context = load_business_context()
-    value_area_with_examples = filter_suggestion_input()
+def get_opportunities_gpt(business_context, value_area_with_examples):
+    
 
     p1_2_o = PromptTemplate.from_template(sp["1"]["get_opportunities"]).format(persona = business_context["businessContext"]["persona"], 
                                                                     businessVertical = business_context["businessContext"]["businessVertical"], 
@@ -90,12 +97,12 @@ def get_opportunities_gpt():
                                                                     example_opps = sp["1"]["example_opps"]
                                                                     )
     opps = gut.get_gpt_model_response(p1_2_o, m, j)
-    with open("./jsons/gpt_output/opportunities.json", "w") as f:
-        json.dump(opps, f)
+    # with open("./jsons/gpt_output/opportunities.json", "w") as f:
+    #     json.dump(opps, f)
     
-    opps_list = fut.convert_json_to_opps_list()
     
-    return opps_list
+    
+    return opps
 
 
 
@@ -154,3 +161,26 @@ def get_tech_quadrant():
 
 
     return True
+
+# Function 1: Save data to a JSON file
+def save_to_json(path: str, filename: str, data: dict):
+    full_path = os.path.join(path, filename)
+    try:
+        os.makedirs(os.path.dirname(full_path), exist_ok=True)
+        with open(full_path, 'w') as file:
+            json.dump(data, file, indent=2)
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Error saving file: {str(e)}")
+
+# Function 2: Read data from a JSON file
+def read_from_json(path: str, filename: str) -> tuple[dict, int, str]:
+    full_path = os.path.join(path, filename)
+    try:
+        with open(full_path, 'r') as file:
+            return json.load(file), 200, ""
+    except FileNotFoundError:
+        return {}, 404, "File not found"
+    except json.JSONDecodeError:
+        return {}, 400, "Invalid JSON file"
+    except Exception as e:
+        return {}, 500, f"Error reading file: {str(e)}"

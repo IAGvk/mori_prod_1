@@ -1,32 +1,32 @@
 {
   "message": [
     {
-      "text": "Faster claim processing by a claims manager. Faster claim classification/segmentation by a claims manager.",
+      "text": "Improve effectiveness in procurement by improving user satisfaction by 5% and increasing compliance",
       "isBot": false,
       "value_area": "Operational Efficiency",
       "question": "Could you please provide a few examples of implementing operational efficiency?",
-      "answered_examples": "Faster claim processing by a claims manager. Faster claim classification/segmentation by a claims manager."
+      "answered_examples": "Improve effectiveness in procurement by improving user satisfaction by 5% and increasing compliance"
     },
     {
-      "text": "Faster claim processing by a claims manager. Faster claim classification/segmentation by a claims manager.",
+      "text": "real-time insights into supplier performance and procurement metrics for Supplier Governance uplift with reference to APRA survey, CPS 230 ",
       "isBot": false,
-      "value_area": "Customer Value",
-      "question": "Could you please provide a few examples of enhancing customer value?",
-      "answered_examples": "Faster claim processing by a claims manager. Faster claim classification/segmentation by a claims manager."
+      "value_area": "Decision Intelligence And Reporting",
+      "question": "Could you please provide a few examples of imbuing decision intelligence and reporting?",
+      "answered_examples": "real-time insights into supplier performance and procurement metrics for Supplier Governance uplift with reference to APRA survey, CPS 230 "
     },
     {
-      "text": "Faster claim processing by a claims manager. Faster claim classification/segmentation by a claims manager.",
+      "text": "Optimise our Procurement & Partnering process to make it easier to onboard/manage suppliers. Leverage metrics to demonstrate continuous improvement. ",
       "isBot": false,
-      "value_area": "Competitive Advantage",
-      "question": "Could you please provide a few examples of achieving competitive advantage?",
-      "answered_examples": "Faster claim processing by a claims manager. Faster claim classification/segmentation by a claims manager."
+      "value_area": "Technology Effectiveness",
+      "question": "Could you please provide a few examples of implementing technology effectiveness?",
+      "answered_examples": "Optimise our Procurement & Partnering process to make it easier to onboard/manage suppliers. Leverage metrics to demonstrate continuous improvement. "
     },
     {
-      "text": "Faster claim processing by a claims manager. Faster claim classification/segmentation by a claims manager.",
+      "text": "Optimise spend through category/portfolio plans in-line with T&O priorities. Nail major contract renewals with Microsoft, PwC, EY, Salesforce",
       "isBot": false,
-      "value_area": "Employee Satisfaction",
-      "question": "Could you please provide a few examples of enhancing employee satisfaction?",
-      "answered_examples": "Faster claim processing by a claims manager. Faster claim classification/segmentation by a claims manager."
+      "value_area": "Strategic Planning And Risk Management",
+      "question": "Could you please provide a few examples of ensuring strategic planning and risk management?",
+      "answered_examples": "Optimise spend through category/portfolio plans in-line with T&O priorities. Nail major contract renewals with Microsoft, PwC, EY, Salesforce"
     }
   ]
 }

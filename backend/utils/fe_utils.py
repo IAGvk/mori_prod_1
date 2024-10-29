@@ -3,8 +3,8 @@ import json
 
 def convert_json_to_opps_list(opp_json):
     opps_list = [{"name": value["value_area"], "opportunities": value["opportunities_identified"]} for value in opp_json.values()]
-    with open("./jsons/output/opportunities.json", "w") as f3:
-        json.dump(opps_list, f3)
+    # with open("./jsons/output/opportunities.json", "w") as f3:
+    #     json.dump(opps_list, f3)
 
     return opps_list
 

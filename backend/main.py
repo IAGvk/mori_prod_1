@@ -10,6 +10,8 @@ from typing import List, Dict, Union, Optional
 from pptx import Presentation
 from signup import generate_next_id, create_user_folders, save_users
 from ppt import create_slide
+import utils.fe_utils as fut
+import utils.segment_outputs as so
 
 app = FastAPI()
 
@@ -168,6 +170,14 @@ async def save_business_context(data: DataModel, User_id: str = Header(...)):
 
     save_to_json(f"./jsons/{User_id}/input/", "business_context.json", data.data)
 
+    va = so.get_seg1_p1_value_areas(data.data)
+    save_to_json(f"./jsons/{User_id}/gpt_output/", "suggested_va.json", va)
+
+    s_template, s_status, s_err = read_from_json(f"./jsons/{User_id}/output/", "suggestion_output_template.json")
+
+    s_out_new = so.filter_suggestion_output(va, s_template) 
+    save_to_json(f"./jsons/{User_id}/output/", "suggestion_output.json", s_out_new)
+
     suggestion_output, status_code, error_message = read_from_json(f"./jsons/{User_id}/output/", "suggestion_output.json")
     if status_code != 200:
         raise HTTPException(status_code=status_code, detail=error_message)
@@ -179,6 +189,18 @@ async def save_suggestions(data: DataModel, User_id: str = Header(...)):
     if user_check_result is None:
         raise HTTPException(status_code=403, detail="User not found")
     save_to_json(f"./jsons/{User_id}/input/", "suggestion_input.json", data.data)
+
+
+    business_context = so.load_business_context(User_id)
+    
+    suggestions_json, suggestions_json_status_code, suggestions_json_error_message = read_from_json(f"./jsons/{User_id}/input/", "suggestion_input.json")
+    value_area_with_examples = so.filter_suggestion_input(suggestions_json)
+
+    opps = so.get_opportunities_gpt(business_context, value_area_with_examples) 
+    save_to_json(f"./jsons/{User_id}/gpt_output/", "opportunities.json", opps)
+
+    opps_list = fut.convert_json_to_opps_list(opps)
+    save_to_json(f"./jsons/{User_id}/output/", "opportunities.json", opps_list)
 
     opportunities, opp_status, opp_error = read_from_json(f"./jsons/{User_id}/output/", "opportunities.json")
 
@@ -192,9 +214,9 @@ async def fetch_ai_use(User_id: str = Header(...)):
     user_check_result = user_exists(User_id)
     if user_check_result is None:
         raise HTTPException(status_code=403, detail="User not found")
-
+    #save ai_use json to ./jsons/{User_id}/output/","ai_use_gpt_output.json"
     ai_use, ai_status, ai_error = read_from_json(f"./jsons/{User_id}/output/","ai_use_gpt_output.json")
-    result = convert_ai_use_json_list(ai_use["applications"])
+    result = fut.convert_ai_use_json_list(ai_use["applications"])
     return result
 
 @app.get("/fetch-ai-strategy")
@@ -202,7 +224,7 @@ async def fetch_ai_strategy(User_id: str = Header(...)):
     user_check_result = user_exists(User_id)
     if user_check_result is None:
         raise HTTPException(status_code=403, detail="User not found")
-
+    # save ai_use_1 as "./jsons/{User_id}/output/", "ai_strategy_output.json"
     ai_strategy, ai_status, ai_error = read_from_json(f"./jsons/{User_id}/output/", "ai_strategy_output.json")
     application_list = extract_applications(ai_strategy)
     return application_list
@@ -225,7 +247,7 @@ async def save_ai_strategy(data: DataModelList, User_id: str = Header(...)):
     user_check_result = user_exists(User_id)
     if user_check_result is None:
         raise HTTPException(status_code=403, detail="User not found")
-
+    # selected applications saved into ai_strategy_input > prompt > ai_use
     save_to_json(f"./jsons/{User_id}/input/", "ai_strategy_input.json", data.data)
     ai_use, ai_status, ai_error = read_from_json(f"./jsons/{User_id}/output/", "ai_use.json")
     if ai_status != 200:
