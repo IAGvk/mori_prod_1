@@ -43,12 +43,13 @@ function AIStrategy() {
   
   useEffect(()=>{
     const userId = localStorage.getItem("userid");
-    if(userId == null || userId == undefined || userId == "" ){
+    if(userId === null || userId === undefined || userId === "" ){
       navigate("/")
     }
     getCall("fetch-ai-strategy", {'user-id': userId}).then((result)=>{
       setAiStrategies(result.data)
     })
+    // eslint-disable-next-line
   },[])
 
   if(aiStrategies.length){
@@ -58,6 +59,7 @@ function AIStrategy() {
           <div className="h-full overflow-y-auto w-full p-6 bg-gray-800 bg-opacity-30 rounded-lg backdrop-blur-sm overflow-hidden">
             {aiStrategies.map((aiStrategy, index) => (
                <AIStrategyCard 
+                key={`ai_startegy_${index}`}
                 index={index}
                 app={aiStrategy}
                 isSelected={checkIsSelected(aiStrategy.category_name)}

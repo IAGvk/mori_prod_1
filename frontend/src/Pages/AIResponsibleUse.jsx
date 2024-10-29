@@ -12,12 +12,13 @@ function AIResponsibleUse() {
   const [responsibleAIArea, setResponsibleAIArea] = useState([]);
   useEffect(()=>{
     const userId = localStorage.getItem("userid");
-    if(userId == null || userId == undefined || userId == "" ){
+    if(userId === null || userId === undefined || userId === "" ){
       navigate("/")
     }
     getCall("fetch-ai-use", {'user-id': userId}).then((result)=>{
       setResponsibleAIArea(result.data)
     })
+    // eslint-disable-next-line
   },[])
   if(responsibleAIArea.length > 0){
     return (

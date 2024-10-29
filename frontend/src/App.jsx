@@ -9,10 +9,8 @@ import LinkedAIValue from 'Pages/LinkedAIValue';
 import AITechEnablement from 'Pages/AITechEnablement';
 import AIResponsibleUse from 'Pages/AIResponsibleUse';
 import AIStrategy from 'Pages/AIStrategy'
-import LogInWithImage from 'Pages/LogInWithImage';
+import LogIn from 'Pages/LogIn';
 import SignUp from 'Pages/SignUp';
-import LogIn from 'Pages/LogIn'
-import Test from 'Pages/Test'
 
 import './App.css';
 import 'react-toastify/dist/ReactToastify.css';
@@ -43,7 +41,7 @@ function App() {
     <>
       <AppProvider>
         <Routes>
-            <Route index element={<LogInWithImage />} />
+            <Route index element={<LogIn />} />
             <Route path="sign-up" element={<SignUp />} />
             <Route element={<Wrapper/>}>
                 <Route path="business-context" element={<BusinessContext />} />
@@ -51,7 +49,6 @@ function App() {
                 <Route path="ai-strategy" element={<AIStrategy />} />
                 <Route path="ai-responsible-use" element={<AIResponsibleUse />} />
                 <Route path="ai-tech-enablement" element={<AITechEnablement />} />
-                <Route path="test" element={<Test />} />
             </Route>
         </Routes>
         </AppProvider>

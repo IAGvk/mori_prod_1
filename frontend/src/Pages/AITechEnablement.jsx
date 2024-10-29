@@ -1,6 +1,6 @@
-import React, { useEffect, useState, useRef } from 'react';
+import React, { useEffect, useState, useRef, useCallback } from 'react';
 import { Bot, User } from "lucide-react";
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import useAxios from "hooks/useAxios";
 import { toast } from 'react-toastify';
 import Breadcrumb from "components/Breadcrumb/Breadcrumb";
@@ -10,7 +10,7 @@ import AITechEnablementPPT from "../assets/ppts/ai_tech_enablement.pptx";
 
 const AITechEnablement = () => {
   const { postCall } = useAxios();
-  const { techEnableValues, userDetails } = useApp();
+  const { techEnableValues } = useApp();
   const [currentArea, setCurrentArea] = useState(0);
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [answers, setAnswers] = useState({});
@@ -93,6 +93,16 @@ const AITechEnablement = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth",block: "end", inline: "nearest" });
   };
 
+  const initializeSection = useCallback(() => {
+    const section = techEnablementAreas[currentArea];
+      setMessages([
+        { type: 'bot', content: `Let's discuss ${section.title}.` },
+        { type: 'bot', content: section.questions[0].label },
+        { type: 'user', content: 'options', options: section.questions[0].options, "isAnswered":false }
+      ]);
+      setCurrentQuestion(0);
+  },[techEnablementAreas, currentArea])
+
   useEffect(()=>{
     if(messages.length){
       scrollToBottom()
@@ -107,17 +117,7 @@ const AITechEnablement = () => {
     if(techEnablementAreas.length){
       initializeSection();
     }
-  }, [currentArea, techEnablementAreas]);
-
-  const initializeSection = () => {
-    const section = techEnablementAreas[currentArea];
-      setMessages([
-        { type: 'bot', content: `Let's discuss ${section.title}.` },
-        { type: 'bot', content: section.questions[0].label },
-        { type: 'user', content: 'options', options: section.questions[0].options, "isAnswered":false }
-      ]);
-      setCurrentQuestion(0);
-  };
+  }, [currentArea, techEnablementAreas, initializeSection]);
 
   if (techEnablementAreas.length === 0) {
     return <div>Loading...</div>;
@@ -155,7 +155,7 @@ const AITechEnablement = () => {
                     </div>
                     <div className="flex flex-wrap gap-1">
                       {item.options.map((option, optIndex) => (
-                        <span key={optIndex} className={`px-1 py-0.5 rounded text-xs ${ option.selected ? 'bg-primary text-light-gray' : 'text-primary bg-white'} `}>
+                        <span key={`opt_${index}_${optIndex}`} className={`px-1 py-0.5 rounded text-xs ${ option.selected ? 'bg-primary text-light-gray' : 'text-primary bg-white'} `}>
                           {option.value}
                         </span>
                       ))}

@@ -5,11 +5,9 @@ import { toast } from 'react-toastify';
 import Breadcrumb from "components/Breadcrumb/Breadcrumb";
 import useAxios from "hooks/useAxios"
 import { useApp } from "context/AppContext";
-import businessContextPPT from "../assets/ppts/business_context.pptx";
 
 const BusinessContext = () => {
-
-    const { handleDefaultSuggestions, userDetails } = useApp();
+    const { handleDefaultSuggestions } = useApp();
     const navigate = useNavigate()
     const { postCall } = useAxios()
     const [mainInfo, setMainInfo] = useState({ persona: '', businessVertical: '', winningAspiration: '' });
@@ -53,13 +51,12 @@ const BusinessContext = () => {
     const handleSubmit = async(e) => {
       e.preventDefault();
       const userId = localStorage.getItem("userid");
-      if(userId == null || userId == undefined || userId == "" ){
+      if(userId === null || userId === undefined || userId === "" ){
         navigate("/")
       }
       const data = {businessContext:mainInfo, focusAreas};
       const result = await postCall("save-business-context", data, {'user-id': userId});
       if(result.success){
-          console.log("result.data", result.data)
           handleDefaultSuggestions(result.data)
           toast.success("your request has been summitted successfully")
           setTimeout(()=>{

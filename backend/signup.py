@@ -5,35 +5,35 @@ from typing import List, Dict, Union
 import string
 from datetime import datetime
 
-def generate_next_id(existing_ids: List[str]) -> str:
+def generate_next_id(existing_ids):
     if not existing_ids:
         return "60c72b2f9b1d4e001c8f8c1a"
     
     last_id = existing_ids[-1]
-    last_char = last_id[-1]
-    base_id = last_id[:-1]
     
-    chars = string.ascii_lowercase
+    # Find the position of the last number in the ID
+    last_num_pos = -2  # Position right before the last character
+    while last_num_pos >= -len(last_id) and not last_id[last_num_pos].isdigit():
+        last_num_pos -= 1
     
-    if last_char == 'z':
-        return increment_previous_char(last_id)
+    # If the last character is 'z' and we found a number before it
+    if last_id[-1] == 'z' and last_num_pos >= -len(last_id):
+        num = int(last_id[last_num_pos])
+        # Replace the number with its increment and reset letter to 'a'
+        new_id = (
+            last_id[:last_num_pos] + 
+            str(num + 1) + 
+            last_id[last_num_pos + 1:-1] + 
+            'a'
+        )
+        return new_id
     else:
+        # If not ending in 'z' or no number found, just increment the last letter
+        base_id = last_id[:-1]
+        last_char = last_id[-1]
+        chars = string.ascii_lowercase
         next_char_index = chars.index(last_char) + 1
         return f"{base_id}{chars[next_char_index]}"
-
-def increment_previous_char(id_str: str) -> str:
-    chars = list(id_str)
-    
-    for i in range(len(chars)-1, -1, -1):
-        if chars[i] in string.ascii_lowercase:
-            if chars[i] != 'z':
-                chars[i] = string.ascii_lowercase[string.ascii_lowercase.index(chars[i]) + 1]
-                for j in range(i+1, len(chars)):
-                    if chars[j] in string.ascii_lowercase:
-                        chars[j] = 'a'
-                break
-    
-    return ''.join(chars)
 
 def create_user_folders(user_id: str):
     # Create user's base directory

@@ -12,7 +12,6 @@ function Result({step, resultValues}) {
   
     const navigate = useNavigate();
     const { baseUrl } = useAxios()
-    // const { resultValues } = useApp();
     const [selectedCards, setSelectedCards] = useState([]);
 
     const handleCardSelect = (cardName) => {
@@ -72,12 +71,12 @@ function Result({step, resultValues}) {
             {
               resultValues.map((currentArea, index) => {
                 if(step === 1){
-                  return <OpportunitiesCard currentArea={currentArea} />
-                } else if(step == 2){
-                  return <AIResponsibleUseCard currentArea={currentArea}/>
+                  return <OpportunitiesCard key={`opportunities_${index}`} currentArea={currentArea} />
+                } else if(step === 2){
+                  return <AIResponsibleUseCard key={`ai_use_${index}`} currentArea={currentArea}/>
                 }else{
                   return <ResultCard 
-                    key={index} 
+                    key={`result_${index}`} 
                     currentArea={currentArea} 
                     step={step} 
                     isSelected={selectedCards.includes(currentArea.name)}

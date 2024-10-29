@@ -1,5 +1,5 @@
 import React, {useState} from "react";
-import { useNavigate } from 'react-router-dom';
+import { useNavigate,Link } from 'react-router-dom';
 import { toast } from 'react-toastify';
 import { useApp } from "context/AppContext";
 import useAxios from "hooks/useAxios";
@@ -61,12 +61,11 @@ function SignUp () {
         localStorage.setItem("userid", response.data.data.id);
         navigate("/business-context")
       } else{
-        // console.log("in error", response.error)
         toast.warn(`${response.error}`)
       }
       return;
     } catch(error){
-      console.log("in catch" ,error)
+      console.log(error)
     }
     
 
@@ -183,19 +182,19 @@ function SignUp () {
                 </button>
                 <p className="mt-6 text-xs text-gray-600 text-center">
                   I agree to abide by
-                  <a
-                    href="#"
+                  <Link
+                    to=""
                     className="border-b border-gray-00 border-dotted"
                   >
                     Terms of Service
-                  </a>
+                  </Link>
                   and its &nbsp;
-                  <a
-                    href="#"
+                  <Link
+                    to=""
                     className="border-b border-gray-500 border-dotted"
                   >
                     Privacy Policy
-                  </a>
+                  </Link>
                 </p>
               </div>
             </div>

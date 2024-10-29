@@ -18,7 +18,6 @@ const LinkedAIValue = () => {
     LinkedAIArea,
     handleResultValues,
     defaultRecommendedSuggestions,
-    userDetails,
   } = useApp();
   const navigate = useNavigate()
   const {postCall} = useAxios()
@@ -91,7 +90,7 @@ const LinkedAIValue = () => {
 
   const fetchResults = async() => {
     const userId = localStorage.getItem("userid");
-    if(userId == null || userId == undefined || userId == "" ){
+    if(userId === null || userId === undefined || userId === "" ){
       navigate("/")
     }
     if(allRecommendedResponded){
