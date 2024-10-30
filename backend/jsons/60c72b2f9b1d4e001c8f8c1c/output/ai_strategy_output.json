@@ -1,73 +1,100 @@
 {
-    "1": {
-      "Strategy": "To responsibly use AI while executing the implementations outlined in the strategy for various value areas, we need to consider the applications based on their Risk & Complexity vs Impact graph and determine their Horizon classification based on timelines and effort for implementation.",
-      "applications": [
-        {
-          "category_name": "Content Workers",
-          "riskComplexity": "Low to Medium Risk & Complexity",
-          "impact": "Medium Impact",
-          "description": "AI-powered automation to streamline claims processing and enhance engineering tooling governance.",
-          "value_area_name": "Operational Efficiency",
-          "horizonClassification": "Horizon 1 (FY24-FY26)",
-          "ai_use_class": "Everyday Use"
-        },
-        {
-          "category_name": "Connected Knowledge",
-          "riskComplexity": "High Risk & Complexity",
-          "impact": "Very High Impact",
-          "description": "Develop AI models to forecast engineering market trends and customer behavior for strategic planning.",
-          "value_area_name": "Operational Efficiency ",
-          "horizonClassification": "Horizon 3 (FY26-30)",
-          "ai_use_class": "Transformation"
-        }
-      ]
+  "1": [
+    {
+      "value_area_name": "Operational Efficiency",
+      "category_name": "Personal Assistants",
+      "riskComplexity": "Low Risk & Complexity",
+      "impact": "Medium Impact",
+      "description": "Deploy AI-enhanced chatbots to provide 24/7 procurement inquiry support and guided procurement processes, improving stakeholder satisfaction and compliance.",
+      "horizonClassification": "Horizon 1 (FY24-FY26)",
+      "ai_use_class": "Everyday Use"
     },
-  
-    "2": {
-      "Strategy": "To responsibly use AI while executing the implementations outlined in the strategy for various value areas, we need to consider the applications based on their Risk & Complexity vs Impact graph and determine their Horizon classification based on timelines and effort for implementation.",
-      "applications": [
-        {
-          "category_name": "Claims Automation",
-          "riskComplexity": "Low to Medium Risk & Complexity",
-          "impact": "Medium Impact",
-          "description": "AI-powered automation to streamline claims processing and enhance engineering tooling governance.",
-          "value_area_name": "Technology Effectiveness",
-          "horizonClassification": "Horizon 1 (FY24-FY26)",
-          "ai_use_class": "Everyday Use"
-        },
-        {
-          "category_name": "Market Forecasting",
-          "riskComplexity": "High Risk & Complexity",
-          "impact": "Very High Impact",
-          "description": "Develop AI models to forecast engineering market trends and customer behavior for strategic planning.",
-          "value_area_name": "Technology Effectiveness",
-          "horizonClassification": "Horizon 3 (FY26-30)",
-          "ai_use_class": "Transformation"
-        }
-      ]
-    },
-  
-    "3": {
-      "Strategy": "To responsibly use AI while executing the implementations outlined in the strategy for various value areas, we need to consider the applications based on their Risk & Complexity vs Impact graph and determine their Horizon classification based on timelines and effort for implementation.",
-      "applications": [
-        {
-          "category_name": "Customer Insights",
-          "riskComplexity": "Low to Medium Risk & Complexity",
-          "impact": "Medium Impact",
-          "description": "AI-powered automation to streamline claims processing and enhance engineering tooling governance.",
-          "value_area_name": "Strategic Planning And Risk Managemen",
-          "horizonClassification": "Horizon 1 (FY24-FY26)",
-          "ai_use_class": "Everyday Use"
-        },
-        {
-          "category_name": "Claims Processing Enhancement",
-          "riskComplexity": "High Risk & Complexity",
-          "impact": "Very High Impact",
-          "description": "Develop AI models to forecast engineering market trends and customer behavior for strategic planning.",
-          "value_area_name": "Strategic Planning And Risk Management",
-          "horizonClassification": "Horizon 3 (FY26-30)",
-          "ai_use_class": "Transformation"
-        }
-      ]
+    {
+      "value_area_name": "Operational Efficiency",
+      "category_name": "Triage, Review & Risk Assessment",
+      "riskComplexity": "Medium Risk & Complexity",
+      "impact": "High Impact",
+      "description": "Introduce machine learning algorithms to analyze procurement patterns and predict future inventory needs, optimizing stock levels and reducing waste for operational continuity.",
+      "horizonClassification": "Horizon 2 (FY25-FY27)",
+      "ai_use_class": "Augmentation"
     }
-  }
+  ],
+  "2": [
+    {
+      "value_area_name": "Decision Intelligence And Reporting",
+      "category_name": "Triage, Review & Risk Assessment",
+      "riskComplexity": "Medium to High Risk & Complexity",
+      "impact": "High Impact",
+      "description": "AI-driven predictive analytics models to assess supplier risks and performance, which aligns with regulatory requirements such as APRA's CPS 230. This application would provide foresight into potential issues, enabling proactive management of supplier relationships.",
+      "horizonClassification": "Horizon 2 (FY25-FY27)",
+      "ai_use_class": "Augmentation"
+    },
+    {
+      "value_area_name": "Decision Intelligence And Reporting",
+      "category_name": "Connected Knowledge",
+      "riskComplexity": "High Risk & Complexity",
+      "impact": "High Impact",
+      "description": "Implementation of AI-driven data visualization tools for real-time, interactive reporting on procurement metrics. This would facilitate strategic decision-making and continuous improvement in procurement processes.",
+      "horizonClassification": "Horizon 2 (FY25-FY27)",
+      "ai_use_class": "Augmentation"
+    }
+  ],
+  "3": [
+    {
+      "value_area_name": "Procurement and Supplier Management",
+      "category_name": "Triage, Review & Risk Assessment",
+      "riskComplexity": "Medium to High Risk & Complexity",
+      "impact": "High Impact",
+      "description": "AI-driven solutions for automating the supplier onboarding and management process, which includes risk assessment and compliance checks against regulatory requirements such as CPS230. This will reduce manual effort and improve the speed and efficiency of the procurement cycle.",
+      "horizonClassification": "Horizon 2 (FY25-FY27)",
+      "ai_use_class": "Augmentation"
+    },
+    {
+      "value_area_name": "Procurement and Supplier Management",
+      "category_name": "End-to-End Decisioning",
+      "riskComplexity": "High Risk & Complexity",
+      "impact": "High Impact",
+      "description": "Advanced AI systems for managing major contract renewals, including negotiation simulations, cost optimization analysis, and predictive analytics for future procurement needs. This will support strategic decision-making and optimize spend.",
+      "horizonClassification": "Horizon 3 (FY26-FY30)",
+      "ai_use_class": "Transformation"
+    },
+    {
+      "value_area_name": "Technology Effectiveness",
+      "category_name": "Connected Knowledge",
+      "riskComplexity": "Medium to High Risk & Complexity",
+      "impact": "High Impact",
+      "description": "AI to monitor and analyze IT infrastructure performance, leveraging unstructured data and predictive models to identify areas for technological improvement and ensure alignment with continuous improvement metrics.",
+      "horizonClassification": "Horizon 2 (FY25-FY27)",
+      "ai_use_class": "Augmentation"
+    },
+    {
+      "value_area_name": "Technology Effectiveness",
+      "category_name": "Content Workers",
+      "riskComplexity": "Low to Medium Risk & Complexity",
+      "impact": "Medium Impact",
+      "description": "Automated tools for document review and content generation to support the creation of category/portfolio plans and procurement process documentation, enhancing the efficiency and accuracy of these critical documents.",
+      "horizonClassification": "Horizon 1 (FY24-FY26)",
+      "ai_use_class": "Everyday Use"
+    }
+  ],
+  "4": [
+    {
+      "value_area_name": "Strategic Planning And Risk Management",
+      "category_name": "Triage, Review & Risk Assessment",
+      "riskComplexity": "Medium to High Risk & Complexity",
+      "impact": "High Impact",
+      "description": "AI-driven scenario planning tools that assist in forecasting and strategic planning by analyzing procurement trends, supplier performance, and market conditions. These tools can help align procurement strategies with organizational priorities and anticipate future challenges.",
+      "horizonClassification": "Horizon 2 (FY25-FY27)",
+      "ai_use_class": "Augmentation"
+    },
+    {
+      "value_area_name": "Strategic Planning And Risk Management",
+      "category_name": "End-to-End Decisioning",
+      "riskComplexity": "High Risk & Complexity",
+      "impact": "High Impact",
+      "description": "Advanced AI systems for real-time contract analysis that can predict renewal risks and identify strategic opportunities. These systems would enable more effective negotiations and help maintain beneficial relationships with key suppliers by providing actionable insights and decision support.",
+      "horizonClassification": "Horizon 3 (FY26-FY30)",
+      "ai_use_class": "Transformation"
+    }
+  ]
+}

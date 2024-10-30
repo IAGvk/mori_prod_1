@@ -25,40 +25,38 @@ sp = {
                 "1": 
                 {'value_area': 'Operational Efficiency',
                 'opportunities_identified': ['Implement AI-driven predictive maintenance systems to preemptively address IT infrastructure issues, reducing downtime and maintenance costs.',
-                'Utilize AI algorithms to optimize staff scheduling and resource allocation, ensuring peak performance with minimal waste.',
                 'Adopt AI-powered automation to streamline claims processing, enhancing speed and accuracy while reducing operational expenses.']
                 },
                 "2": 
                 {'value_area': 'Strategic Planning And Risk Management',
                 'opportunities_identified': ['Develop AI models to forecast market trends and customer behavior, providing actionable insights for strategic planning.',
-                'Employ AI simulation tools to evaluate the impact of various business decisions and external factors on company performance.',
                 'Integrate AI into risk management frameworks to identify and assess potential risks in real-time, enabling proactive mitigation strategies.']
                 },
                 "3": 
                 {'value_area': 'Decision Intelligence And Reporting',
                 'opportunities_identified': ['Leverage AI to create dynamic, real-time dashboards that provide insights into engineering team backlogs and productivity metrics.',
-                'Use AI-driven analytics to monitor and report on technology adoption, ensuring alignment with governance and strategic objectives.',
-                'Incorporate AI into decision-making processes to provide predictive analytics and trend analysis, supporting informed strategic choices.']
+                'Use AI-driven analytics to monitor and report on technology adoption, ensuring alignment with governance and strategic objectives.',]
                 },
                 "4": 
                 {'value_area': 'Technology Effectiveness',
                 'opportunities_identified': ['Apply AI to automate the review and update of technology controls, ensuring compliance with evolving standards.',
-                'Utilize AI for intelligent tool migration, identifying and transitioning to strategic tooling while decommissioning outdated systems.',
                 'Enhance software development and IT operations with AI-powered code analysis and test automation, accelerating delivery and improving quality.']
                 }
                 },
         "get_opportunities" : """
-                As an strategy assistant, your aim is to help develop an AI focussed implementation for {persona} of {businessVertical}, in a leading Australian Insurance Group that has multiple departments and teams.
+                As an strategy assistant, your aim is to help develop an AI focussed implementation for persona - {persona} of business vertical - {businessVertical}, in a leading Australian Insurance Group that has multiple departments and teams.
                 
-                The aim is to work on AI-based opportunities in the identified value_areas as follows: {value_area_with_examples} 
-                Examples are provided in each value area, to help you align your AI based opportunities. 
+                The aim is to identify and work on AI-based opportunities in the identified value_areas as follows: {value_area_with_examples} 
+                Examples are provided in each value area, to help you align your AI based opportunities for above persona. 
                 
-                Generate opportunity statements on how AI can be utilised to drive value for each of the identified value areas in context of examples collected.
+                Generate two opportunity statements on how AI can be utilised to drive value for each of the identified value areas in context of examples collected.
+                Use the focus areas and their metrics as a reference for creating opportunities specific to the business context:{businessContext}
                 Here's a sample output of opportunity json :
                 {example_opps}
 
-                Ensure the output is strictly list of json as shown in sample, for each value area.
+                Ensure the output is strictly list of json as shown in sample, with 2 opportunities for each value area.
                 """
+
         },
 "2" : {
         "responsible_use_guidelines":{
@@ -82,41 +80,44 @@ sp = {
                 }
         },
         "sample_ai_use_op" : {
-                'Strategy': 'To responsibly use AI while executing the implementations outlined in the strategy, we need to consider the applications that can be created based on their position in the Risk & Complexity vs Impact graph and determine their Horizon classification based on timelines and effort for implementation.',
-                'applications': [{
-                'name': 'Personal Assistants',
-                'riskComplexity': 'Low Risk & Complexity',
-                'impact': 'Low Impact',
-                'description': 'AI-powered chatbots for internal use to assist employees with integration-related queries.',
-                'horizonClassification': 'Horizon 1 (FY24-FY26)',
-                'ai_use_class' : 'Everyday Use'
-                },        
-                {'name': 'Content Workers',
-                'riskComplexity': 'Low to Medium Risk & Complexity',
-                'impact': 'Medium Impact',
-                'description': 'Automated document review and content generation tools for creating and maintaining API documentation and integration standards.',
-                'horizonClassification': 'Horizon 1 (FY24-FY26)'}],
-                'ai_use_class' : 'Everyday Use'
-         },
-        "get_horizon" : """
-                Take into account this strategy : 
+        'Strategy': "To responsibly use AI while executing the implementations outlined in the strategy of Executive Manager for 'Integration, API & Services' , we need to consider the applications that can be created based on their position in the Risk & Complexity vs Impact graph and determine their Horizon classification based on timelines and effort for implementation.",
+        'applications': [{
+            'value_area_name' : "Operational Efficiency",
+            'category_name': 'Personal Assistants',
+           'riskComplexity': 'Low Risk & Complexity',
+           'impact': 'Low Impact',
+           'description': 'AI-powered chatbots for internal use to assist employees with integration-related queries. They can provide quick answers to common queries and improve team efficiency for integration workloads.',
+            'horizonClassification': 'Horizon 1 (FY24-FY26)',
+            'ai_use_class' : 'Everyday Use'
+        },        
+          {
+            'value_area_name' : "Technology Effectiveness",
+            'category_name': 'Content Workers',
+           'riskComplexity': 'Low to Medium Risk & Complexity',
+           'impact': 'Medium Impact',
+           'description': 'Automated document review and content generation tools for creating and maintaining API documentation and integration standards. Allows for quicker document creation and automating repetitive tasks which are otherwise ignored by developers leading to knowledge bottlenecks.',
+            'horizonClassification': 'Horizon 1 (FY24-FY26)'}],
+            'ai_use_class' : 'Everyday Use'
+    },
+        "get_horizon" :"""
+                Taking into account this strategy : 
                 {business_context}
-                Along with the previously computed AI-led value discovery and opportunity identification:
+                Along with the previously computed AI-led value area discovery and opportunity identification:
                 {opp_output}
-
-                Now determine how should AI be responsibly used while executing these implementations. 
+                Determine how should AI be responsibly used while executing these identified opportunites within these value areas.
+                
                 Here are some guidelines mapped from a Risk vs Impact graph for understanding a structure of output. 
                 {responsible_use_guidelines}
 
                 The two primary aims are :
-                1) To identify what kind of applications can be created based on where they lie in the Risk & Complexity vs Impact graph
-                2) To determine, for each of the suggested type application, what would be its Horizon classification based on timelines and effort for implementation 
+                1) To identify what kind of applications can be created, for implementing the identified opportunities, based on where they may lie in the Risk & Complexity vs Impact graph
+                2) To determine, for each of the suggested type of application, what would be its Horizon classification based on timelines and effort for implementation 
 
-                Here's a sample output :
+                Here's a sample output json :
                 {sample_ai_use_op}
 
-                Strictly return a json as provided in the sample output.                 
-        """,
+                Strictly return a json in the format as provided in the sample output. Provide top two application suggestions, per value area. Target feasible and easily implementable options first.
+                """,
         "info_exposure_vs_sensitivity_rating" : {
                 "title": "Risk Rating for Using Specific Type of Information vs How it is Used with AI Application",
                 "data": [
@@ -169,11 +170,11 @@ sp = {
         "sample_ai_use_op_2" : {
                         'strategy': "To responsibly use AI while executing the implementations outlined in the strategy of Executive Manager for 'Integration, API & Services' , we need to consider the applications that can be created based on their position in the Risk & Complexity vs Impact graph and determine their Horizon classification based on timelines and effort for implementation.",
                         'applications': [{
+                                'value_area_name' : "Operational Efficiency",
                                 'category_name': 'Content Workers',
                                 'riskComplexity': 'Low Risk & Complexity',
                                 'impact': 'Medium Impact',
                                 'description': 'Automated document review and content generation tools for creating and maintaining API documentation and integration standards.',
-                                'value_area_name' : "Operational Efficiency",
                                 'horizonClassification': 'Horizon 1 (FY24-FY26)',
                                 'ai_use_class' : 'Everyday Use',
                                 'risks' : {
@@ -182,14 +183,14 @@ sp = {
                                         "level_of_specialisation_interaction": "Process Augmentation with Expert in the Loop",
                                         "app_operation" : "Internal or Non-material Applications",
                                         "riskRating": [2,2],
-                                        "reasoning" : "reason why this app is rated such"}
+                                        "reasoning" : "detailed reasoning why this app is rated this risk rating"}
                                 },        
                                 {
+                                'value_area_name' : "Customer Value",
                                 'category_name': 'Customer Service Delivery',
                                 'riskComplexity': 'Low to Medium Risk & Complexity',
                                 'impact': 'Medium Impact',
                                 'description': 'Email bot for sending downtime emails and query resolutions to customers around Integration and API services incidents.',
-                                'value_area_name' : "Customer Value",
                                 'horizonClassification': 'Horizon 1 (FY24-FY26)',
                                 'ai_use_class' : 'Everyday Use',
                                 'risks' : {
@@ -201,11 +202,11 @@ sp = {
                                         "reasoning" : "reason why this app is rated such"}
                                 },
                                 {
+                                'value_area_name': 'Technology Effectiveness',
                                 'category_name': 'End-to-End Decisioning',
                                 'riskComplexity': 'High Risk & Complexity',
                                 'impact': 'High Impact',
                                 'description': 'Incorporate AI into IT service management for predictive incident prioritization in engineering operations.',
-                                'value_area_name': 'Technology Effectiveness',
                                 'horizonClassification': 'Horizon 3 (FY26-30)',
                                 'ai_use_class': 'Transformation',
                                 'risks': {'infoExposure': 'Training/Tuning',
@@ -214,6 +215,25 @@ sp = {
                                         'app_operation': 'External or Material Insurance Operations',
                                         'riskRating': [5,5],
                                         'reasoning': 'The application uses highly protected information for AI training and is critical to operations, thus it has the highest risk rating.'}
+                                }]
+                },
+        "sample_ai_use_op_2_2" : {
+                        'strategy': "To responsibly use AI while executing the implementations outlined in the strategy of Executive Manager for 'Integration, API & Services' , we need to consider the risk rating, info sensitivity, info exposure, level_of_specialisation_interaction, category of app_operationas well the reasoning for this risk, that can be estimated based on their Risk complexity, Impact in the Risk & Complexity vs Impact graph, Horizon classification and app category provided.",
+                        'applications': [{
+                                'value_area_name' : "Operational Efficiency",
+                                'category_name': 'Content Workers',
+                                'riskComplexity': 'Low Risk & Complexity',
+                                'impact': 'Medium Impact',
+                                'description': 'Automated document review and content generation tools for creating and maintaining API documentation and integration standards.',
+                                'horizonClassification': 'Horizon 1 (FY24-FY26)',
+                                'ai_use_class' : 'Everyday Use',
+                                'risks' : {
+                                        "infoExposure": "Document Upload or Training/Tuning tasks",
+                                        "infoSensitivity": "Internal",
+                                        "level_of_specialisation_interaction": "Process Augmentation with Expert in the Loop",
+                                        "app_operation" : "Internal or Non-material Applications",
+                                        "riskRating": [2,2],
+                                        "reasoning" : "detailed reasoning why this app is rated this risk rating"}
                                 }]
                 },
         "get_risks" : """Consider the following Responsible Use recommendations provided earlier << {ai_use_applications}>>

@@ -8,6 +8,13 @@ def convert_json_to_opps_list(opp_json):
 
     return opps_list
 
+def convert_apps_list_json(selected_apps_list):
+    
+    result = {str(i+1): selected_apps_list[i] for i in range(len(selected_apps_list))}
+
+    return result
+
+
 def convert_ai_use_json_list(input_list):
     converted_list = []
     

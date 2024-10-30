@@ -142,7 +142,8 @@ def convert_ai_use_json_list(input_list):
 def extract_applications(data):
     applications = []
     for key, value in data.items():
-        applications.extend(value['applications'])
+        # applications.extend(value['applications'])
+        applications.extend(value)
     return applications
 
 # Pydantic model for request body
@@ -215,17 +216,35 @@ async def fetch_ai_use(User_id: str = Header(...)):
     if user_check_result is None:
         raise HTTPException(status_code=403, detail="User not found")
     #save ai_use json to ./jsons/{User_id}/output/","ai_use_gpt_output.json"
-    ai_use, ai_status, ai_error = read_from_json(f"./jsons/{User_id}/output/","ai_use_gpt_output.json")
-    result = fut.convert_ai_use_json_list(ai_use["applications"])
-    return result
+    
+    business_context = so.load_business_context(User_id)
+    selected_ai_apps, selected_ai_apps_status, selected_ai_apps_error = read_from_json(f"./jsons/{User_id}/input/", "ai_strategy_input.json")
+    apps_json = fut.convert_apps_list_json(selected_ai_apps)
+    
+    ai_use_json, ai_use_list = so.get_ai_use(business_context, apps_json)
+    save_to_json(f"./jsons/{User_id}/gpt_output/", "ai_use.json", ai_use_json)
+    save_to_json(f"./jsons/{User_id}/output/", "ai_use.json", ai_use_list)
+
+    # ai_use, ai_status, ai_error = read_from_json(f"./jsons/{User_id}/output/","ai_use_gpt_output.json")
+    # result = fut.convert_ai_use_json_list(ai_use["applications"])
+
+    return ai_use_list
 
 @app.get("/fetch-ai-strategy")
 async def fetch_ai_strategy(User_id: str = Header(...)):
     user_check_result = user_exists(User_id)
     if user_check_result is None:
         raise HTTPException(status_code=403, detail="User not found")
-    # save ai_use_1 as "./jsons/{User_id}/output/", "ai_strategy_output.json"
+
+    business_context = so.load_business_context(User_id)
+    opps, opps_status, opps_error = read_from_json(f"./jsons/{User_id}/gpt_output/", "opportunities.json")
+
+    ai_apps = so.get_ai_applications(business_context, opps)
+    save_to_json(f"./jsons/{User_id}/gpt_output/", "ai_strategy_output.json", ai_apps)
+    save_to_json(f"./jsons/{User_id}/output/", "ai_strategy_output.json", ai_apps)
+
     ai_strategy, ai_status, ai_error = read_from_json(f"./jsons/{User_id}/output/", "ai_strategy_output.json")
+
     application_list = extract_applications(ai_strategy)
     return application_list
 
