@@ -12,6 +12,7 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen }) => {
   const sidebar = useRef(null);
 
   const storedSidebarExpanded = localStorage.getItem('sidebar-expanded');
+  // eslint-disable-next-line
   const [sidebarExpanded, setSidebarExpanded] = useState(
     storedSidebarExpanded === null ? false : storedSidebarExpanded === 'true'
   );
@@ -129,9 +130,9 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen }) => {
               {/* <!-- Menu Item Profile --> */}
               <li>
                 <NavLink
-                  to="/ai-startegy"
+                  to="ai-strategy"
                   className={`group relative flex items-center gap-2.5 rounded-sm py-2 px-4 font-medium text-bodydark1 duration-300 ease-in-out hover:bg-light-gray hover:text-primary ${
-                    pathname.includes('ai-startegy') && 'bg-light-gray text-primary'
+                    pathname.includes('ai-strategy') && 'bg-light-gray text-primary'
                   }`}
                 >
                   <Brain className="w-6 h-6 text-white" />

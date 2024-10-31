@@ -14,12 +14,12 @@ function Result({step, resultValues}) {
     const { baseUrl } = useAxios()
     const [selectedCards, setSelectedCards] = useState([]);
 
-    const handleCardSelect = (cardName) => {
+    const handleCardSelect = (card) => {
       setSelectedCards(prevSelected => {
-        if (prevSelected.includes(cardName)) {
-          return prevSelected.filter(name => name !== cardName);
+        if (prevSelected.some(oldCard => oldCard.id === card.id)) {
+          return prevSelected.filter(oldCard => oldCard.id !== card.id);
         } else {
-          return [...prevSelected, cardName];
+          return [...prevSelected, card];
         }
       });
     };
@@ -31,7 +31,7 @@ function Result({step, resultValues}) {
           `${baseUrl}generate-ppt`,
           {
             type: type, 
-            selected_cards: selectedCards,
+            selected_cards: selectedCards.length ? selectedCards : resultValues,
           },
           {
             responseType: "blob",
@@ -79,7 +79,7 @@ function Result({step, resultValues}) {
                     key={`result_${index}`} 
                     currentArea={currentArea} 
                     step={step} 
-                    isSelected={selectedCards.includes(currentArea.name)}
+                    isSelected={selectedCards.some(oldCard => oldCard.id === currentArea.id)}
                     onSelect={handleCardSelect}
                   />
                 }

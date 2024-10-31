@@ -5,6 +5,7 @@ import { toast } from 'react-toastify';
 import Breadcrumb from "components/Breadcrumb/Breadcrumb";
 import useAxios from "hooks/useAxios"
 import { useApp } from "context/AppContext";
+import BusinessContextPPT from "../assets/ppts/business_context.pptx";
 
 const BusinessContext = () => {
     const { handleDefaultSuggestions } = useApp();
@@ -69,7 +70,7 @@ const BusinessContext = () => {
 
   return (
     <>
-      <Breadcrumb pageName="Business Context" />
+      <Breadcrumb pageName="Business Context" ppt={BusinessContextPPT} />
 
       <div className="grid grid-cols-1">
         <div className="flex flex-col gap-9">

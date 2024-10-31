@@ -1,672 +1,118 @@
 {
-  "Operational Efficiency": [
-    {
-      "question": "What do you think is the volume of data the organization has available for this application?",
-      "options": [
-        {
-          "value": "extensive",
-          "label": "Extensive data (petabytes or more)",
-          "selected": true
-        },
-        {
-          "value": "large",
-          "label": "Large data volume (terabytes)"
-        },
-        {
-          "value": "moderate",
-          "label": "Moderate data volume (gigabytes)"
-        },
-        {
-          "value": "small",
-          "label": "Small but manageable data volume (megabytes)"
-        },
-        {
-          "value": "limited",
-          "label": "Limited data availability (kilobytes or less)"
-        }
-      ],
-      "selectedOptions": {
-        "value": "extensive",
-        "label": "Extensive data (petabytes or more)",
-        "selected": true
-      }
-    },
-    {
-      "question": "What do you think is the quality of data the organization has available?",
-      "options": [
-        {
-          "value": "high",
-          "label": "High quality, well-curated data"
-        },
-        {
-          "value": "good",
-          "label": "Good quality with minor inconsistencies",
-          "selected": true
-        },
-        {
-          "value": "average",
-          "label": "Average quality, requires some cleaning"
-        },
-        {
-          "value": "low",
-          "label": "Poor quality, significant preprocessing needed"
-        }
-      ],
-      "selectedOptions": {
-        "value": "good",
-        "label": "Good quality with minor inconsistencies",
-        "selected": true
-      }
-    },
-    {
-      "question": "What do you think is the sensitivity of the data that will be used?",
-      "options": [
-        {
-          "value": "high",
-          "label": " Highly sensitive (e.g., personally identifiable information)"
-        },
-        {
-          "value": "good",
-          "label": "Generally sensitive (e.g., financial records)"
-        },
-        {
-          "value": "average",
-          "label": "Moderately sensitive(e.g., internal business documents)"
-        },
-        {
-          "value": "low",
-          "label": "Low sensitive (e.g., public-facing content)"
-        },
-        {
-          "value": "not",
-          "label": "Not sensitive (e.g., anonymized or aggregated data)",
-          "selected": true
-        }
-      ],
-      "selectedOptions": {
-        "value": "not",
-        "label": "Not sensitive (e.g., anonymized or aggregated data)",
-        "selected": true
-      }
-    },
-    {
-      "question": "What is the accuracy tolerance for the application's output for this use case?",
-      "options": [
-        {
-          "value": "high",
-          "label": "Zero tolerance for errors (critical systems)"
-        },
-        {
-          "value": "good",
-          "label": "Very high accuracy required (above 95%)"
-        },
-        {
-          "value": "average",
-          "label": "Moderate accuracy required (80-95%)"
-        },
-        {
-          "value": "low",
-          "label": "Some tolerance for inaccuracies (60-80%)",
-          "selected": true
-        },
-        {
-          "value": "not",
-          "label": "High tolerance for inaccuracies (below 60%)"
-        }
-      ],
-      "selectedOptions": {
-        "value": "low",
-        "label": "Some tolerance for inaccuracies (60-80%)",
-        "selected": true
+  "1": {
+    "new_app_name": "ProcureAssist",
+    "category_name": "Personal Assistants",
+    "description": "AI-powered chatbots for handling routine procurement inquiries to improve stakeholder engagement and streamline the procurement process. These chatbots can provide immediate responses to frequently asked questions, guide users through procurement procedures, and offer support for basic supplier management tasks.",
+    "value_area_name": "Operational Efficiency",
+    "ai_enablement_quadrant": "Quadrant-2",
+    "quadrant_reasoning": "This application falls into Quadrant 2 as it is a specialized application designed to act as a 'Process or Team Copilot', enhancing the procurement process and team functions with AI-powered chatbots tailored for routine inquiries and basic tasks.",
+    "questions": {
+      "1": {
+        "question": "how widely AI is used in your current team today?",
+        "answer": "AI is applied in a limited number of specific tasks or experimental projects."
+      },
+      "2": {
+        "question": "What do you think is the volume of data the organization has available for this application?",
+        "answer": "Large data volume (terabytes)"
+      },
+      "3": {
+        "question": "What do you think is the quality of data the organization has available?",
+        "answer": "Good quality with minor inconsistencies"
+      },
+      "4": {
+        "question": "What do you think is the sensitivity of the data that will be used?",
+        "answer": "Generally sensitive (e.g., financial records)"
+      },
+      "5": {
+        "question": "What is the accuracy tolerance for the application's output for this use case?",
+        "answer": "Moderate accuracy required (80-95%)"
+      },
+      "6": {
+        "question": "Will the data to be used for this application be considered to be core to IAG's insurance, customer or employee operations?",
+        "answer": "It is core to one of these operations"
+      },
+      "7": {
+        "question": "Which segment would you consider your business vertical to be most closely aligned to ?",
+        "answer": "Marketing, Digital, Customer Experience"
       }
     }
-  ],
-  "Customer value": [
-    {
-      "question": "What do you think is the volume of data the organization has available for this application?",
-      "options": [
-        {
-          "value": "extensive",
-          "label": "Extensive data (petabytes or more)",
-          "selected": false
-        },
-        {
-          "value": "large",
-          "label": "Large data volume (terabytes)",
-          "selected": false
-        },
-        {
-          "value": "moderate",
-          "label": "Moderate data volume (gigabytes)",
-          "selected": true
-        },
-        {
-          "value": "small",
-          "label": "Small but manageable data volume (megabytes)",
-          "selected": false
-        },
-        {
-          "value": "limited",
-          "label": "Limited data availability (kilobytes or less)",
-          "selected": false
-        }
-      ],
-      "selectedOptions": {
-        "value": "moderate",
-        "label": "Moderate data volume (gigabytes)",
-        "selected": true
-      }
-    },
-    {
-      "question": "What do you think is the quality of data the organization has available?",
-      "options": [
-        {
-          "value": "high",
-          "label": "High quality, well-curated data",
-          "selected": false
-        },
-        {
-          "value": "good",
-          "label": "Good quality with minor inconsistencies",
-          "selected": false
-        },
-        {
-          "value": "average",
-          "label": "Average quality, requires some cleaning",
-          "selected": false
-        },
-        {
-          "value": "low",
-          "label": "Poor quality, significant preprocessing needed",
-          "selected": true
-        }
-      ],
-      "selectedOptions": {
-        "value": "low",
-        "label": "Poor quality, significant preprocessing needed",
-        "selected": true
-      }
-    },
-    {
-      "question": "What do you think is the sensitivity of the data that will be used?",
-      "options": [
-        {
-          "value": "high",
-          "label": " Highly sensitive (e.g., personally identifiable information)",
-          "selected": false
-        },
-        {
-          "value": "good",
-          "label": "Generally sensitive (e.g., financial records)",
-          "selected": false
-        },
-        {
-          "value": "average",
-          "label": "Moderately sensitive(e.g., internal business documents)",
-          "selected": false
-        },
-        {
-          "value": "low",
-          "label": "Low sensitive (e.g., public-facing content)",
-          "selected": true
-        },
-        {
-          "value": "not",
-          "label": "Not sensitive (e.g., anonymized or aggregated data)",
-          "selected": false
-        }
-      ],
-      "selectedOptions": {
-        "value": "low",
-        "label": "Low sensitive (e.g., public-facing content)",
-        "selected": true
-      }
-    },
-    {
-      "question": "What is the accuracy tolerance for the application's output for this use case?",
-      "options": [
-        {
-          "value": "high",
-          "label": "Zero tolerance for errors (critical systems)",
-          "selected": true
-        },
-        {
-          "value": "good",
-          "label": "Very high accuracy required (above 95%)",
-          "selected": false
-        },
-        {
-          "value": "average",
-          "label": "Moderate accuracy required (80-95%)",
-          "selected": false
-        },
-        {
-          "value": "low",
-          "label": "Some tolerance for inaccuracies (60-80%)",
-          "selected": false
-        },
-        {
-          "value": "not",
-          "label": "High tolerance for inaccuracies (below 60%)",
-          "selected": false
-        }
-      ],
-      "selectedOptions": {
-        "value": "high",
-        "label": "Zero tolerance for errors (critical systems)",
-        "selected": true
+  },
+  "2": {
+    "new_app_name": "InventoryOptimizer",
+    "category_name": "Triage, Review & Risk Assessment",
+    "description": "Machine learning algorithms to optimize inventory levels, which can analyze historical data and predict future inventory requirements. This will reduce waste, ensure resource availability, and support the Procurement and Supplier Governance uplift by providing data-driven insights for better decision-making.",
+    "value_area_name": "Operational Efficiency",
+    "ai_use_class": "Augmentation",
+    "ai_enablement_quadrant": "Quadrant-2",
+    "quadrant_reasoning": "This application falls into Quadrant 2 as it is a specialized application designed to enhance the process of inventory management. It acts as a 'Process or Team Copilot' by providing data-driven insights for better decision-making, tailored to the specific needs of the procurement and supplier governance function.",
+    "questions": {
+      "1": {
+        "question": "how widely AI is used in your current team today?",
+        "answer": "AI is applied in a limited number of specific tasks or experimental projects."
+      },
+      "2": {
+        "question": "What do you think is the volume of data the organization has available for this application?",
+        "answer": "Moderate data volume (gigabytes)"
+      },
+      "3": {
+        "question": "What do you think is the quality of data the organization has available?",
+        "answer": "Average quality, requires some cleaning"
+      },
+      "4": {
+        "question": "What do you think is the sensitivity of the data that will be used?",
+        "answer": "Moderately sensitive(e.g., internal business documents)"
+      },
+      "5": {
+        "question": "What is the accuracy tolerance for the application's output for this use case?",
+        "answer": "Very high accuracy required (above 95%)"
+      },
+      "6": {
+        "question": "Will the data to be used for this application be considered to be core to IAG's insurance, customer or employee operations?",
+        "answer": "It is core to one of these operations"
+      },
+      "7": {
+        "question": "Which segment would you consider your business vertical to be most closely aligned to ?",
+        "answer": "People & Finance, Operations, Risk"
       }
     }
-  ],
-  "Competitive Advantage": [
-    {
-      "question": "What do you think is the volume of data the organization has available for this application?",
-      "options": [
-        {
-          "value": "extensive",
-          "label": "Extensive data (petabytes or more)",
-          "selected": true
-        },
-        {
-          "value": "large",
-          "label": "Large data volume (terabytes)",
-          "selected": false
-        },
-        {
-          "value": "moderate",
-          "label": "Moderate data volume (gigabytes)",
-          "selected": false
-        },
-        {
-          "value": "small",
-          "label": "Small but manageable data volume (megabytes)",
-          "selected": false
-        },
-        {
-          "value": "limited",
-          "label": "Limited data availability (kilobytes or less)",
-          "selected": false
-        }
-      ],
-      "selectedOptions": {
-        "value": "extensive",
-        "label": "Extensive data (petabytes or more)",
-        "selected": true
-      }
-    },
-    {
-      "question": "What do you think is the quality of data the organization has available?",
-      "options": [
-        {
-          "value": "high",
-          "label": "High quality, well-curated data",
-          "selected": false
-        },
-        {
-          "value": "good",
-          "label": "Good quality with minor inconsistencies",
-          "selected": false
-        },
-        {
-          "value": "average",
-          "label": "Average quality, requires some cleaning",
-          "selected": false
-        },
-        {
-          "value": "low",
-          "label": "Poor quality, significant preprocessing needed",
-          "selected": true
-        }
-      ],
-      "selectedOptions": {
-        "value": "low",
-        "label": "Poor quality, significant preprocessing needed",
-        "selected": true
-      }
-    },
-    {
-      "question": "What do you think is the sensitivity of the data that will be used?",
-      "options": [
-        {
-          "value": "high",
-          "label": "Highly sensitive (e.g., personally identifiable information)",
-          "selected": false
-        },
-        {
-          "value": "good",
-          "label": "Generally sensitive (e.g., financial records)",
-          "selected": true
-        },
-        {
-          "value": "average",
-          "label": "Moderately sensitive(e.g., internal business documents)",
-          "selected": false
-        },
-        {
-          "value": "low",
-          "label": "Low sensitive (e.g., public-facing content)",
-          "selected": false
-        },
-        {
-          "value": "not",
-          "label": "Not sensitive (e.g., anonymized or aggregated data)",
-          "selected": false
-        }
-      ],
-      "selectedOptions": {
-        "value": "good",
-        "label": "Generally sensitive (e.g., financial records)",
-        "selected": true
-      }
-    },
-    {
-      "question": "What is the accuracy tolerance for the application's output for this use case?",
-      "options": [
-        {
-          "value": "high",
-          "label": "Zero tolerance for errors (critical systems)",
-          "selected": false
-        },
-        {
-          "value": "good",
-          "label": "Very high accuracy required (above 95%)",
-          "selected": false
-        },
-        {
-          "value": "average",
-          "label": "Moderate accuracy required (80-95%)",
-          "selected": false
-        },
-        {
-          "value": "low",
-          "label": "Some tolerance for inaccuracies (60-80%)",
-          "selected": true
-        },
-        {
-          "value": "not",
-          "label": "High tolerance for inaccuracies (below 60%)",
-          "selected": false
-        }
-      ],
-      "selectedOptions": {
-        "value": "low",
-        "label": "Some tolerance for inaccuracies (60-80%)",
-        "selected": true
+  },
+  "3": {
+    "new_app_name": "CustomerSentimentAnalyzer",
+    "category_name": "Triage, Review & Risk Assessment",
+    "description": "AI-powered sentiment analysis tools for analyzing customer feedback to identify service enhancement opportunities. These tools can process large volumes of feedback data to provide actionable insights, informing training programs and service improvements.",
+    "value_area_name": "Customer Value",
+    "ai_use_class": "Augmentation",
+    "ai_enablement_quadrant": "Quadrant-2",
+    "quadrant_reasoning": "This application falls into Quadrant 2 as it is a specialized application designed to enhance the triage, review, and risk assessment process for customer feedback. It serves as a 'Process or Team Copilot' by providing actionable insights to inform service improvements and training programs.",
+    "questions": {
+      "1": {
+        "question": "how widely AI is used in your current team today?",
+        "answer": "AI is applied in a limited number of specific tasks or experimental projects."
+      },
+      "2": {
+        "question": "What do you think is the volume of data the organization has available for this application?",
+        "answer": "Extensive data (petabytes or more)"
+      },
+      "3": {
+        "question": "What do you think is the quality of data the organization has available?",
+        "answer": "Good quality with minor inconsistencies"
+      },
+      "4": {
+        "question": "What do you think is the sensitivity of the data that will be used?",
+        "answer": " Highly sensitive (e.g., personally identifiable information)"
+      },
+      "5": {
+        "question": "What is the accuracy tolerance for the application's output for this use case?",
+        "answer": "Very high accuracy required (above 95%)"
+      },
+      "6": {
+        "question": "Will the data to be used for this application be considered to be core to IAG's insurance, customer or employee operations?",
+        "answer": "It is core to two of these operations."
+      },
+      "7": {
+        "question": "Which segment would you consider your business vertical to be most closely aligned to ?",
+        "answer": "Marketing, Digital, Customer Experience"
       }
     }
-  ],
-  "Innovation": [
-    {
-      "question": "What do you think is the volume of data the organization has available for this application?",
-      "options": [
-        {
-          "value": "extensive",
-          "label": "Extensive data (petabytes or more)",
-          "selected": true
-        },
-        {
-          "value": "large",
-          "label": "Large data volume (terabytes)",
-          "selected": false
-        },
-        {
-          "value": "moderate",
-          "label": "Moderate data volume (gigabytes)",
-          "selected": false
-        },
-        {
-          "value": "small",
-          "label": "Small but manageable data volume (megabytes)",
-          "selected": false
-        },
-        {
-          "value": "limited",
-          "label": "Limited data availability (kilobytes or less)",
-          "selected": false
-        }
-      ],
-      "selectedOptions": {
-        "value": "extensive",
-        "label": "Extensive data (petabytes or more)",
-        "selected": true
-      }
-    },
-    {
-      "question": "What do you think is the quality of data the organization has available?",
-      "options": [
-        {
-          "value": "high",
-          "label": "High quality, well-curated data",
-          "selected": false
-        },
-        {
-          "value": "good",
-          "label": "Good quality with minor inconsistencies",
-          "selected": false
-        },
-        {
-          "value": "average",
-          "label": "Average quality, requires some cleaning",
-          "selected": false
-        },
-        {
-          "value": "low",
-          "label": "Poor quality, significant preprocessing needed",
-          "selected": true
-        }
-      ],
-      "selectedOptions": {
-        "value": "low",
-        "label": "Poor quality, significant preprocessing needed",
-        "selected": true
-      }
-    },
-    {
-      "question": "What do you think is the sensitivity of the data that will be used?",
-      "options": [
-        {
-          "value": "high",
-          "label": " Highly sensitive (e.g., personally identifiable information)",
-          "selected": true
-        },
-        {
-          "value": "good",
-          "label": "Generally sensitive (e.g., financial records)",
-          "selected": false
-        },
-        {
-          "value": "average",
-          "label": "Moderately sensitive(e.g., internal business documents)",
-          "selected": false
-        },
-        {
-          "value": "low",
-          "label": "Low sensitive (e.g., public-facing content)",
-          "selected": false
-        },
-        {
-          "value": "not",
-          "label": "Not sensitive (e.g., anonymized or aggregated data)",
-          "selected": false
-        }
-      ],
-      "selectedOptions": {
-        "value": "high",
-        "label": " Highly sensitive (e.g., personally identifiable information)",
-        "selected": true
-      }
-    },
-    {
-      "question": "What is the accuracy tolerance for the application's output for this use case?",
-      "options": [
-        {
-          "value": "high",
-          "label": "Zero tolerance for errors (critical systems)",
-          "selected": false
-        },
-        {
-          "value": "good",
-          "label": "Very high accuracy required (above 95%)",
-          "selected": false
-        },
-        {
-          "value": "average",
-          "label": "Moderate accuracy required (80-95%)",
-          "selected": false
-        },
-        {
-          "value": "low",
-          "label": "Some tolerance for inaccuracies (60-80%)",
-          "selected": false
-        },
-        {
-          "value": "not",
-          "label": "High tolerance for inaccuracies (below 60%)",
-          "selected": true
-        }
-      ],
-      "selectedOptions": {
-        "value": "not",
-        "label": "High tolerance for inaccuracies (below 60%)",
-        "selected": true
-      }
-    }
-  ],
-  "Market Share": [
-    {
-      "question": "What do you think is the volume of data the organization has available for this application?",
-      "options": [
-        {
-          "value": "extensive",
-          "label": "Extensive data (petabytes or more)",
-          "selected": false
-        },
-        {
-          "value": "large",
-          "label": "Large data volume (terabytes)",
-          "selected": false
-        },
-        {
-          "value": "moderate",
-          "label": "Moderate data volume (gigabytes)",
-          "selected": false
-        },
-        {
-          "value": "small",
-          "label": "Small but manageable data volume (megabytes)",
-          "selected": true
-        },
-        {
-          "value": "limited",
-          "label": "Limited data availability (kilobytes or less)",
-          "selected": false
-        }
-      ],
-      "selectedOptions": {
-        "value": "small",
-        "label": "Small but manageable data volume (megabytes)",
-        "selected": true
-      }
-    },
-    {
-      "question": "What do you think is the quality of data the organization has available?",
-      "options": [
-        {
-          "value": "high",
-          "label": "High quality, well-curated data",
-          "selected": false
-        },
-        {
-          "value": "good",
-          "label": "Good quality with minor inconsistencies",
-          "selected": false
-        },
-        {
-          "value": "average",
-          "label": "Average quality, requires some cleaning",
-          "selected": false
-        },
-        {
-          "value": "low",
-          "label": "Poor quality, significant preprocessing needed",
-          "selected": true
-        }
-      ],
-      "selectedOptions": {
-        "value": "low",
-        "label": "Poor quality, significant preprocessing needed",
-        "selected": true
-      }
-    },
-    {
-      "question": "What do you think is the sensitivity of the data that will be used?",
-      "options": [
-        {
-          "value": "high",
-          "label": " Highly sensitive (e.g., personally identifiable information)",
-          "selected": false
-        },
-        {
-          "value": "good",
-          "label": "Generally sensitive (e.g., financial records)",
-          "selected": false
-        },
-        {
-          "value": "average",
-          "label": "Moderately sensitive(e.g., internal business documents)",
-          "selected": false
-        },
-        {
-          "value": "low",
-          "label": "Low sensitive (e.g., public-facing content)",
-          "selected": false
-        },
-        {
-          "value": "not",
-          "label": "Not sensitive (e.g., anonymized or aggregated data)",
-          "selected": true
-        }
-      ],
-      "selectedOptions": {
-        "value": "not",
-        "label": "Not sensitive (e.g., anonymized or aggregated data)",
-        "selected": true
-      }
-    },
-    {
-      "question": "What is the accuracy tolerance for the application's output for this use case?",
-      "options": [
-        {
-          "value": "high",
-          "label": "Zero tolerance for errors (critical systems)",
-          "selected": false
-        },
-        {
-          "value": "good",
-          "label": "Very high accuracy required (above 95%)",
-          "selected": false
-        },
-        {
-          "value": "average",
-          "label": "Moderate accuracy required (80-95%)",
-          "selected": true
-        },
-        {
-          "value": "low",
-          "label": "Some tolerance for inaccuracies (60-80%)",
-          "selected": false
-        },
-        {
-          "value": "not",
-          "label": "High tolerance for inaccuracies (below 60%)",
-          "selected": false
-        }
-      ],
-      "selectedOptions": {
-        "value": "average",
-        "label": "Moderate accuracy required (80-95%)",
-        "selected": true
-      }
-    }
-  ]
+  }
 }

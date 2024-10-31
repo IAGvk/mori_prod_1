@@ -4,6 +4,8 @@ import { Bot, User } from "lucide-react";
 import { motion } from 'framer-motion';
 import useAxios from "hooks/useAxios";
 import { toast } from 'react-toastify';
+import { HelpCircle } from "lucide-react";
+import { TooltipProvider, Tooltip, TooltipTrigger, TooltipContent } from "common/Tooltip";
 import Breadcrumb from "components/Breadcrumb/Breadcrumb";
 import Result from "components/Result/Result";
 import AITechEnablementPPT from "../assets/ppts/ai_tech_enablement.pptx";
@@ -23,10 +25,28 @@ const AITechEnablement = () => {
   const [messages, setMessages] = useState([]);
   const messagesEndRef = useRef(null);
 
+  const extractSelectedValues = (data) => {
+    return data.reduce((acc, item) => {
+      const selectedOption = item.options.find(opt => opt.selected);
+      const propertyMap = {
+        'Linked AI Value': 'linkedAIvalue',
+        'AI Responsiible Use': 'aiResponsibleUse',
+        'Quadrant Mapping': 'quadrantMapping'
+      };
+      
+      const propertyName = propertyMap[item.title];
+      if (propertyName && selectedOption) {
+        acc[propertyName] = selectedOption.value;
+      }
+      
+      return acc;
+    }, {});
+  };
+
   const handleAnswer = (selectedOption) => {
     const section = techEnablementAreas[currentArea];
     const question = section.questions[currentQuestion];
-    
+    const { linkedAIvalue, aiResponsibleUse, quadrantMapping } = extractSelectedValues(section.defaultInfo)
     setAnswers(prev => ({
       ...prev,
       [currentArea]: {
@@ -34,35 +54,48 @@ const AITechEnablement = () => {
         [question.id]: selectedOption
       }
     }));
-    setInputAnswers(prev => {
-      const existingSection = prev[section.title] || [];
-      
-      // Find if question already exists in the section array
-      const questionIndex = existingSection.findIndex(
-        item => item.question === question.label
-      );
-    
-      const newQuestionData = {
-        question: question.label,
-        options: question.options,
-        selectedOptions: selectedOption
-      };
-    
-      let updatedSection;
-      if (questionIndex >= 0) {
-        // Update existing question
-        updatedSection = existingSection.map((item, index) =>
-          index === questionIndex ? newQuestionData : item
-        );
-      } else {
-        // Add new question
-        updatedSection = [...existingSection, newQuestionData];
+
+    setInputAnswers(prevState => {
+      const newState = { ...prevState };
+      const [newAppName, categoryName] = section.title.split('-').map(item => item.trim());
+      // If this section doesn't exist, create it
+      if (!newState[currentArea+1]) {
+        newState[currentArea+1] = {
+          new_app_name: newAppName,
+          category_name: categoryName,
+          description: section.description,
+          value_area_name: linkedAIvalue,
+          ai_use_class: aiResponsibleUse,
+          ai_enablement_quadrant: quadrantMapping,
+          quadrant_reasoning: section.quadrant_reasoning, // Add reasoning if available
+          questions: {}
+        };
       }
-    
-      return {
-        ...prev,
-        [section.title]: updatedSection
-      };
+      
+      // Add or update the question for this section
+      if (question) {
+        // Check if question already exists
+        const existingQuestionIndex = Object.values(newState[currentArea+1].questions)
+          .findIndex(q => q.question === question.label);
+
+        if (existingQuestionIndex === -1) {
+          // Question doesn't exist, add it with next available number
+          const questionCount = Object.keys(newState[currentArea+1].questions).length + 1;
+          newState[currentArea+1].questions[questionCount] = {
+            question: question.label,
+            answer: selectedOption?.label || ''
+          };
+        } else {
+          // Question exists, update the answer if needed
+          const existingQuestionNumber = Object.keys(newState[currentArea+1].questions)[existingQuestionIndex];
+          newState[currentArea+1].questions[existingQuestionNumber] = {
+            question: question.label,
+            answer: selectedOption?.label || ''
+          };
+        }
+      }
+      
+      return newState;
     });
     setMessages((preMessages) => {
       if(preMessages[preMessages.length-1].type === "user"){
@@ -81,10 +114,19 @@ const AITechEnablement = () => {
       if (currentQuestion < section.questions.length - 1) {
         const nextQuestion = currentQuestion + 1;
         setCurrentQuestion(nextQuestion);
-        updatedMessages.push(
-          { type: 'bot', content: section.questions[nextQuestion].label },
-          { type: 'user', content: 'options', options: section.questions[nextQuestion].options, "isAnswered":false }
-        );
+        if(section.questions[nextQuestion].explanation){
+          updatedMessages.push(
+            { type: 'bot', content: section.questions[nextQuestion].label },
+            { type: 'bot', content:section.questions[nextQuestion].explanation },
+            { type: 'user', content: 'options', options: section.questions[nextQuestion].options, "isAnswered":false }
+          );
+        } else{
+          updatedMessages.push(
+            { type: 'bot', content: section.questions[nextQuestion].label },
+            { type: 'user', content: 'options', options: section.questions[nextQuestion].options, "isAnswered":false }
+          );
+        }
+        
       } else if (currentArea < techEnablementAreas.length - 1) {
         updatedMessages.push({ type: 'bot', content: 'Great! Let\'s move on to the next section.' });
       } else {
@@ -124,8 +166,6 @@ const AITechEnablement = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth",block: "end", inline: "nearest" });
   };
 
-  
-
   useEffect(()=>{
     const userId = localStorage.getItem("userid");
     if(userId === null || userId === undefined || userId === "" ){
@@ -140,11 +180,20 @@ const AITechEnablement = () => {
   const initializeSection = useCallback(() => {
     if(techEnablementAreas.length){
       const section = techEnablementAreas[currentArea];
-      setMessages([
-        { type: 'bot', content: `Let's discuss ${section.title}.` },
-        { type: 'bot', content: section.questions[0].label },
-        { type: 'user', content: 'options', options: section.questions[0].options, "isAnswered":false }
-      ]);
+      if(section?.questions[0]?.explanation){
+        setMessages([
+          { type: 'bot', content: `Let's discuss ${section.title}.` },
+          { type: 'bot', content: section.questions[0].label },
+          { type: 'bot', content: section.questions[0].explanation },
+          { type: 'user', content: 'options', options: section.questions[0].options, "isAnswered":false }
+        ]);
+      } else {
+        setMessages([
+          { type: 'bot', content: `Let's discuss ${section.title}.` },
+          { type: 'bot', content: section.questions[0].label },
+          { type: 'user', content: 'options', options: section.questions[0].options, "isAnswered":false }
+        ]);
+      } 
       setCurrentQuestion(0);
     }
   },[techEnablementAreas, currentArea])
@@ -178,7 +227,8 @@ const AITechEnablement = () => {
             <div className="bg-primary text-white p-4">
               <h2 className="text-xl font-bold">{techEnablementAreas[currentArea]?.title}</h2>
               <p className="text-sm text-light-gray">
-                Step {currentArea + 1} of {techEnablementAreas.length}
+                {/* Step {currentArea + 1} of {techEnablementAreas.length} */}
+                {techEnablementAreas[currentArea].description}
               </p>
             </div>
             <div className="p-4">
@@ -191,9 +241,32 @@ const AITechEnablement = () => {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.1 * index, duration: 0.5 }}
                   >
-                    <div className="flex items-center mb-1">
-                      <span className="mr-1 text-lg">{item.icon}</span>
-                      <h4 className="font-semibold text-sm text-primary">{item.title}</h4>
+                    <div className="flex items-center justify-between mb-1">
+                      <div className="flex items-center">
+                        <span className="mr-1 text-lg">{item.icon}</span>
+                        <h4 className="font-semibold text-sm text-primary">{item.title}</h4>
+                      </div>
+                      
+                      {item.title === "Quadrant Mapping" ? 
+                      <TooltipProvider>
+                        <Tooltip>
+                          <TooltipTrigger asChild>
+                            <button className="flex-shrink-0 p-1 hover:bg-gray-200 rounded-full transition-colors">
+                              <HelpCircle className="h-4 w-4 text-primary" />
+                            </button>
+                          </TooltipTrigger>
+                          <TooltipContent 
+                            className="bg-white text-black z-50"
+                            side="left"
+                            sideOffset={5}
+                          >
+                            <p className="mb-2 text-xs">
+                             {techEnablementAreas[currentArea].quadrant_reasoning}
+                            </p>
+                          </TooltipContent>
+                        </Tooltip>
+                      </TooltipProvider>
+                       : null}
                     </div>
                     <div className="flex flex-wrap gap-1">
                       {item.options.map((option, optIndex) => (

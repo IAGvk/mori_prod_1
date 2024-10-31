@@ -1,0 +1,20 @@
+[
+  {
+    "value_area_name": "Technology Effectiveness",
+    "category_name": "Content Workers",
+    "riskComplexity": "Low to Medium Risk & Complexity",
+    "impact": "Medium Impact",
+    "description": "Automated tools for document review and content generation to support the creation of category/portfolio plans and procurement process documentation, enhancing the efficiency and accuracy of these critical documents.",
+    "horizonClassification": "Horizon 1 (FY24-FY26)",
+    "ai_use_class": "Everyday Use"
+  },
+  {
+    "value_area_name": "Operational Efficiency",
+    "category_name": "Personal Assistants",
+    "riskComplexity": "Low Risk & Complexity",
+    "impact": "Medium Impact",
+    "description": "Deploy AI-enhanced chatbots to provide 24/7 procurement inquiry support and guided procurement processes, improving stakeholder satisfaction and compliance.",
+    "horizonClassification": "Horizon 1 (FY24-FY26)",
+    "ai_use_class": "Everyday Use"
+  }
+]

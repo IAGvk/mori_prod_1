@@ -13,6 +13,7 @@ sp = sp.sp
 def load_business_context(User_id):
     business_context, business_context_status_code, business_context_error_message = read_from_json(f"./jsons/{User_id}/input/", "business_context.json")
 
+    sp["business_context"] = business_context
     # with open("./jsons/input/business_context.json", "r") as fp:
     #     business_context = json.load(fp)
 
@@ -53,7 +54,7 @@ def filter_suggestion_output(va, s_out_template):
 
     # with open("./jsons/output/suggestion_output_template.json", "r") as f2:
     #     s_out_template = json.load(f2)
-    print(s_out_template)
+    
     # Update the recommended key based on va data
     for item in s_out_template:
         item["recommended"] = False
@@ -63,8 +64,8 @@ def filter_suggestion_output(va, s_out_template):
     # # Save the updated output data
     # with open("./jsons/output/suggestion_output.json", "w") as f2:
     #     json.dump(s_out, f2)
-    print(va)
-    print(s_out_template)
+    
+    
     return s_out_template
 
 def filter_suggestion_input(suggestions_json):
@@ -73,12 +74,12 @@ def filter_suggestion_input(suggestions_json):
     #     suggestions_json = json.load(f1)
 
     value_areas = sp["1"]["value_areas"]
-    print(value_areas)
+    # print(value_areas)
     # Extract value_area and answered_examples into a new JSON structure
     value_area_with_examples = []
     for item in suggestions_json["message"]:
         desc = value_areas[f'{item["value_area"]}']["Description"]
-        print(desc)
+        # print(desc)
         v = {
             "value_area": item["value_area"],
             "answered_examples": item["answered_examples"],
@@ -131,15 +132,18 @@ def get_ai_applications(business_context, opps):
         print(len(str(ai_use_1)), "#"*10)
 
         ai_use_apps.update({k : ai_use_1["applications"]})
+        print(ai_use_apps)
 
     return ai_use_apps
 
 def get_ai_use(business_context, apps_json):
 
+    raw_ai_use = {}
     ai_use_final = {}
     ai_use_final_list = []
+    ordered_apps = {}
     for k, v in apps_json.items():
-        print(len(str(v)), v)
+        
         p2_2_id = PromptTemplate.from_template(sp["2"]["get_risks"]).format(ai_use_applications = v, 
                                                                         info_exposure_vs_sensitivity_rating =  sp["2"]["info_exposure_vs_sensitivity_rating"],
                                                                         complexity_of_use_vs_type_of_application = sp["2"]["complexity_of_use_vs_type_of_application"],
@@ -148,11 +152,14 @@ def get_ai_use(business_context, apps_json):
 
 
         ai_use_2 = gut.get_gpt_model_response(p2_2_id, m, j)
+        raw_ai_use.update({k : ai_use_2})
 
         # formatted_ai_use_2 = format_gpt_output(ai_use_2, sp["2"]["sample_ai_use_op_2"])
         # ai_use_final.update({k : formatted_ai_use_2["applications"]})
-
         ai_use_final.update({k : ai_use_2["applications"]})
+        
+        v.update(ai_use_2["applications"][0])
+        ordered_apps.update({k : v})
         # convert gpt output into front end specific json
         # ai_use_for_fe = fut.convert_ai_use_json_list(formatted_ai_use_2["applications"])
         ai_use_for_fe = fut.convert_ai_use_json_list(ai_use_2["applications"])
@@ -167,21 +174,42 @@ def get_ai_use(business_context, apps_json):
     # with open("./jsons/output/ai_use.json", "w") as f4:
     #     json.dump(ai_use_for_fe,f4)
 
-    return ai_use_final, ai_use_final_list
+    return raw_ai_use, ai_use_final, ai_use_final_list, ordered_apps
 
-def get_tech_quadrant(business_context, opps):
+def get_tech_quadrant(ai_use_json_gpt):
 
+    tech_quad = {}
+    for k, v in ai_use_json_gpt.items():
 
-    # p3_1_q = PromptTemplate.from_template(sp["3"]["get_quad"]).format(business_context = business_context, 
-    #                                                                 opp_output = opps_json, 
-    #                                                                 responsible_use_guidelines = sp["2"]["responsible_use_guidelines"],
-    #                                                                 sample_ai_use_op = sp["3"]["sample_tech"]
-    #                                                                 )
-    # tech_quads = gut.get_gpt_model_response(p3_1_q, m, j)
+        p_3_1_q = PromptTemplate.from_template(sp["3"]["get_quad"]).format( application = v , 
+                                                                        ai_enablment_business_matrix = sp["3"]["ai_enablment_business_matrix"],
+                                                                        sample_tech_quad_ip_1 = sp["3"]["sample_tech_quad_ip_1"],
+                                                                        sample_tech_quad_op_1 = sp["3"]["sample_tech_quad_op_1"]
+                                                                        )
+        tech_quad_op = gut.get_gpt_model_response(p_3_1_q, m, j)
+        tech_quad.update({ k : tech_quad_op})
 
+    return tech_quad
 
+def get_enablement_route(tech_reasoning_json):
+    
+    m, j = gut.initialize_gpt_models()
+    final_result = {}
+    for k, v in tech_reasoning_json.items():
 
-    return True
+        p_3_2_r = PromptTemplate.from_template(sp["3"]["get_route"]).format( enablement_route_instructions = sp["3"]["enablement_route_instructions"], 
+                                                                        persona = sp["business_context"]["businessContext"]["persona"],
+                                                                        application = v,
+                                                                        dsb_instructions = sp["3"]["dsb_instructions"],
+                                                                        list_of_gai = sp["3"]["list_of_gai"],
+                                                                        sample_tech_en_op_2 = sp["3"]["sample_tech_en_op_2"]
+                                                                        )
+
+        
+        final_op = gut.get_gpt_model_response(p_3_2_r, m, j)
+        v.update(final_op)
+        final_result.update({ k : v})
+    return final_result
 
 # Function 1: Save data to a JSON file
 def save_to_json(path: str, filename: str, data: dict):

@@ -1,4 +1,6 @@
 sp = {
+        "business_context" : "",
+        "ppt_template_path" : "./utils/mori_template_2.pptx",
 "1" : {
         "value_areas" : {
                 'Operational Efficiency': {'Description': 'performing current workflows with less cost, more accuracy'},
@@ -249,10 +251,268 @@ sp = {
                 Ensure the output json follows the format provided in the sample output json
                 """       
     },
-"3" : {
+"3" : {        
+        "ai_enablment_business_matrix" : {
+                "Quadrant 1": {
+                        "description": "Enterprise Apps available to all",
+                        "strategy": "Deploy First - Shape later if tool unsuitable. This quadrant focuses on deploying already available tools for users across the organisation that are readily deployable with all accesses and governances approved.",
+                        "examples": ["General productivity tools", "Collaboration platforms"]
+                },
+                "Quadrant 2": {
+                        "description": "Specialised Apps; ‘Process or Team Copilot’",
+                        "strategy": "Identify and implement specialized applications that enhance specific processes or team functions. These tools are tailored to meet the unique needs of different teams or processes.",
+                        "examples": ["Team-specific automation tools", "Process optimization applications"]
+                },
+                "Quadrant 3": {
+                        "description": "Virtual Low Code / No Code Agents",
+                        "strategy": "Empower users to create and customize their own solutions with minimal coding. Focus on providing platforms that enable rapid development and deployment of virtual agents.",
+                        "examples": ["Customizable virtual agents", "Low code development platforms"]
+                },
+                "Quadrant 4": {
+                        "description": "Multi-tenanted specialised Copilot",
+                        "strategy": "Develop and deploy industry-specific AI solutions that cater to specialized needs. These solutions are designed to provide expert assistance in niche areas.",
+                        "examples": ["Industry-specific AI solutions", "Specialized virtual assistants"]
+                }
+        },
+        "sample_tech_quad_ip_1" : {
+                "Strategy": "To responsibly use AI while executing the implementations outlined in the strategy for various value areas, we need to consider the applications based on their Risk & Complexity vs Impact graph and determine their Horizon classification based on timelines and effort for implementation.",
+                "applications": [
+                        {
+                        "category_name": "Content Workers",
+                        "riskComplexity": "Low to Medium Risk & Complexity",
+                        "impact": "Medium Impact",
+                        "description": "AI-powered automation to streamline claims processing and enhance engineering tooling governance.",
+                        "value_area_name": "Operational Efficiency",
+                        "horizonClassification": "Horizon 1 (FY24-FY26)",
+                        "ai_use_class": "Everyday Use",
+                        "risks": {
+                                "infoExposure": "Document Upload",
+                                "infoSensitivity": "Internal",
+                                "level_of_specialisation_interaction": "Process Augmentation : Expert in the Loop",
+                                "app_operation": "Internal or Non-material Applications",
+                                "riskRating": 3,
+                                "reasoning": "The application involves internal documents and requires expert oversight, leading to a moderate risk rating."
+                        }
+                        },
+                        {
+                        "category_name": "Connected Knowledge",
+                        "riskComplexity": "High Risk & Complexity",
+                        "impact": "Very High Impact",
+                        "description": "Develop AI models to forecast engineering market trends and customer behavior for strategic planning.",
+                        "value_area_name": "Strategic Planning And Risk Management",
+                        "horizonClassification": "Horizon 3 (FY26-30)",
+                        "ai_use_class": "Transformation",
+                        "risks": {
+                                "infoExposure": "Training/Tuning",
+                                "infoSensitivity": "Highly Protected",
+                                "level_of_specialisation_interaction": "Process Intelligence : AI First",
+                                "app_operation": "External or Material Insurance Operations",
+                                "riskRating": 5,
+                                "reasoning": "Forecasting market trends involves highly protected information and is transformative in nature, requiring the highest level of risk management."
+                        }
+                        }
+                ]
+         },
+        "sample_tech_quad_op_1" : {
+                "1": {
+                "new_app_name": "DocStreamliner",
+                "value_area_name": "Operational Efficiency",
+                "ai_use_class": "Everyday Use",
+                "category_name": "Content Workers",
+                "description": "AI-powered automation to streamline claims processing and enhance engineering tooling governance.",
+                "ai_enablement_quadrant": "Quadrant 2",
+                "quadrant_reasoning": "This application falls into Quadrant 2 as it involves specialized tools for document review and content generation, tailored to enhance specific processes within the procurement and supplier management function."
+                },
+                "2": {
+                "new_app_name": "TrendForecaster",
+                "value_area_name": "Strategic Planning And Risk Management",
+                "ai_use_class": "Transformation",
+                "category_name": "Connected Knowledge",
+                "description": "Develop AI models to forecast engineering market trends and customer behavior for strategic planning.",
+                "ai_enablement_quadrant": "Quadrant 4",
+                "quadrant_reasoning": "This application falls into Quadrant 4 as it involves developing industry-specific AI solutions for forecasting market trends, which requires specialized expertise and caters to niche strategic planning needs."
+                }
+        },
         "get_quad" : """
-        """
-},
+                In this final step of our strategy building, we are to decide the Technological Enablement of the suggested AI application, suggesting how the AI applications need to be implemented. 
+                Evaluate the following applications and their descriptions against the provided tech enablement matrix and map them to one of the 4 quadrants: 
+                Application : <<{application}>>
+                Tech Enablement Matrix : <<{ai_enablment_business_matrix}>>
+
+                Here is how the sample input - output should look like: 
+                sample input : <<{sample_tech_quad_ip_1}>>
+                sample output : <<{sample_tech_quad_op_1}>>
+
+                Strictly follow the json format mentioned in the sample output. 
+                """,
+        "enablement_route_instructions" : """
+                <instructions>
+                <implementation_categories>
+                        <category>
+                        <name>Deploy for Users</name>
+                        <description>This category is applicable for applications like chatbots, search engines, report generation, coding copilot. Here we can easily just deploy one of the existing solutions already available.</description>
+                        </category>
+                        <category>
+                        <name>Shape with Activators</name>
+                        <description>This category is applicable for applications where direct deployment is not possible, but a bit of augmentation to customise the application would help. Something like Low-Code/NoCode tools.</description>
+                        </category>
+                        <category>
+                        <name>Compose with Builders</name>
+                        <description>This category is applicable for highly complex applications that require building from scratch. These would include an inhouse Knowledge Bot, Customer Service Assistant for Insurance, Architecture Governance Assistant and similar solutions.</description>
+                        </category>
+                </implementation_categories>
+                </instructions>
+                """,
+        "dsb_instructions" : """
+                        <instructions>
+                        <if_condition>
+                                <condition>
+                                IAG does not have any Data or IP advantage in the domain of the operation of this application (Large volume of Data or Highly Specialised Knowledge)
+                                </condition>
+                                <action>
+                                Deploy First and Shape later(only if Deployed tool is unsuitable)
+                                </action>
+                                <examples>
+                                <example>MS Copilot</example>
+                                <example>Github Copilot</example>
+                                <example>Nice CXOne</example>
+                                <example>NewRelic AI</example>
+                                <example>Appian AI</example>
+                                </examples>
+                        </if_condition>
+                        <if_condition>
+                                <condition>
+                                IAG has a specific Data Advantage (due to large volume of data available in the domain) or an IP advantage (due to large amount of specialised understanding of the niche) in the domain of the operation of this application
+                                </condition>
+                                <actions>
+                                <check>
+                                        <question>Is the data to be used for the application associated with high risk?</question>
+                                        <question>Does the application require a high degree of customisation?</question>
+                                        <if_either_true>
+                                        <action>Compose with Builders model - build the application with the help of the AI CoE</action>
+                                        <examples>
+                                                <example>CASI</example>
+                                                <example>ARKI</example>
+                                                <example>AAP on GCP</example>
+                                        </examples>
+                                        </if_either_true>
+                                        <if_neither_true>
+                                        <action>Shaping with Activators model - enhance existing applications with an AI layer</action>
+                                        <description>Low code and no-code applications would form a part of this segment.</description>
+                                        <examples>
+                                                <example>LUMI</example>
+                                                <example>GENI</example>
+                                        </examples>
+                                        </if_neither_true>
+                                </check>
+                                </actions>
+                        </if_condition>
+                        </instructions>
+
+                        """,
+        "list_of_gai" :{
+                "Live Uses": {
+                        "Microsoft Copilot for web": {
+                        "Description": "AI chat solution (think ChatGPT) available as part of IAG Microsoft 365 license",
+                        "Usage": "Find out how others are using Copilot for Web here: Copilot for web - Prompt ideas (sharepoint.com)"
+                        },
+                        "GitHub Copilot": {
+                        "Description": "Developer Assistant to write code and solve issues, faster",
+                        "Features": [
+                                "Suggests individual lines and whole functions instantly",
+                                "Powered by a generative AI model developed by GitHub, OpenAI, and Microsoft"
+                        ],
+                        "Representatives": ["Artika Narayan", "Glen Kennedy"]
+                        },
+                        "GenAI Claims assistant": {
+                        "Description": "Improved employee and customer experience in claims handling",
+                        "Functionality": "Claims Agent asks questions and CASI provides answers from relevant Product Disclosure Statements and policy documents",
+                        "Scope": "Now extended to Property and Motor Claims",
+                        "Representatives": ["Anna Coticchio", "MICHAEL LO1"]
+                        },
+                        "New Relic AI": {
+                        "Description": "Observability Assistant",
+                        "Purpose": "Designed to help every team member improve observability, not just engineers",
+                        "Integration": "Combines OpenAI's large language models (LLMs) with unified telemetry data platform",
+                        "Representatives": ["Lee McRae", "Shefali Varma", "Anuj Kumar"]
+                        },
+                        "Appian" : "The Appian AI Process Platform includes everything you need to design, automate, and optimize even the most complex processes, from start to finish.", 
+                        "NICE CX ONE" : {
+                        "description": "Designed to exponentially boost overall customer experience performance.",
+                        "integration": "Combines the company’s CXone, Copilot, Autopilot, and Actions tools in a CX-aware AI platform.",
+                        "functions": [
+                                "Advanced augmentation",
+                                "Effortless skill transfer between humans and AI",
+                                "Inserting contextual insights at key moments throughout the customer journey"
+                                ],
+                        "benefits": "Users benefit from AI-leveraging capabilities, allowing for contextual insights during the customer journey."
+                        }
+                },
+                "Other Pilots": {
+                        "Copilot for M365": {
+                        "Description": "Gen AI within the Microsoft apps",
+                        "Details": "Embedded in Microsoft 365 apps such as Teams, Outlook, Word & PowerPoint, connected to Microsoft data",
+                        "Status": "Early Adopter Program with 300 Early Adopters currently using the tool",
+                        "Representatives": ["Daniel Egan", "Duane Herring"]
+                        },
+                        "Generative AI Agent Builder - LUMI": {
+                        "Description": "Build safe, reusable GAI agents, anchored in our data to automate tasks",
+                        "Applications": [
+                                "Content centre script creation",
+                                "Marketing content creation",
+                                "Customer response editing"
+                        ],
+                        "Resources": "Check out or add your use case here - LUMI Use Cases - Strategy & Innovation - Analytics - Confluence (atlassian.net)",
+                        "Representatives": ["Ehsan Mazloumi", "Omid Karr"]
+                        },
+                        "Gemini": {
+                        "Description": "Generative AI Assistant across Google Cloud Platform",
+                        "Purpose": "Increase productivity and efficiency in data engineering, data analysis, and platform security and operations workflows",
+                        "Technology": "Powered by generative AI models from Google",
+                        "Representatives": ["Burak Hoban", "Omid Karr"]
+                        },
+                        "Knowledge Assist": {
+                        "Description": "Improve the quality and search & retrieval of knowledge articles",
+                        "Purpose": "Increase productivity and efficiency in service and claims knowledge by quickly accessing and improving the quality of knowledge articles",
+                        "Representatives": ["Omid Karr", "Ehsan Mazloumi"]
+                        },
+                        "ARKI ArchAssist": {
+                        "Description": "Improve the quality and efficiency of developing IT artefacts and assessments",
+                        "Usage": "Used to create draft artefacts for IT Assessments and understanding",
+                        "Representative": "Kirit Kundu"
+                        }
+                }
+        },
+        "sample_tech_en_op_2" : {
+                        "app_name": "TeamAssistant",
+                        "value_area_name": "Team Success and Effectiveness",
+                        "ai_use_class": "Everyday Use",
+                        "enablement_route": "Deploy for Users",
+                        "potential_app_reuse": ["Microsoft Copilot for Web", "Github Copilot"],
+                        "data_advantage" : "low",
+                        "ip_advantage" : "low"
+                },
+        "get_route" : """
+                In this final step of our strategy building, we are to decide the Technological Enablement Route of the suggested AI application. 
+                enablement_route_instructions :- 
+                {enablement_route_instructions}
+                
+                Consider the below questions and answers provided by persona : {persona} for an AI recommended application implementation :-
+                {application}
+                
+                Here are some guiding instructions :-
+                {dsb_instructions}
+                
+                Also, take reference of these solutions that are currently available in the organisation, while mapping. 
+                You should suggest which Enablement route can be suggested and which applications can be probably reused, from the deployable solutions in this list.
+                {list_of_gai}
+                
+                Here's a sample output format: 
+                <<{sample_tech_en_op_2}>>
+
+                Ensure the output is valid json and only has keys mentioned in the sample output. Reverify your json before returning output.
+                """ 
+        },
 "4" : {
     "get_format_prompt" : """Take into account the following instructions : {special_instruction}
                 Evaluate the available input <<{previous_output}>> against the sample output format <<{expected_sample_op}>>.

@@ -8,7 +8,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, validator
 from typing import List, Dict, Union, Optional
 from pptx import Presentation
-from signup import generate_next_id, create_user_folders, save_users
+from utils.signup import generate_next_id, create_user_folders, save_users
 from ppt import create_slide
 import utils.fe_utils as fut
 import utils.segment_outputs as so
@@ -141,9 +141,14 @@ def convert_ai_use_json_list(input_list):
 
 def extract_applications(data):
     applications = []
-    for key, value in data.items():
-        # applications.extend(value['applications'])
-        applications.extend(value)
+    id_counter = 1  # Initialize the counter
+    print(data, "+"*80)
+    for key, value in data.items():  # Changed from item() to items() to fix syntax
+        for application in value:
+            application['id'] = id_counter  # Add the incremental id
+            applications.append(application)  # Use append instead of extend
+            id_counter += 1  # Increment the counter for the next application
+
     return applications
 
 # Pydantic model for request body
@@ -161,7 +166,7 @@ class DataModelList(BaseModel):
 
 class GeneratePPTRequest(BaseModel):
     type: str  
-    selected_cards: List[str] 
+    selected_cards: List[dict] 
 
 @app.post("/save-business-context")
 async def save_business_context(data: DataModel, User_id: str = Header(...)):
@@ -210,26 +215,6 @@ async def save_suggestions(data: DataModel, User_id: str = Header(...)):
 
     return opportunities
 
-@app.get("/fetch-ai-use")
-async def fetch_ai_use(User_id: str = Header(...)):
-    user_check_result = user_exists(User_id)
-    if user_check_result is None:
-        raise HTTPException(status_code=403, detail="User not found")
-    #save ai_use json to ./jsons/{User_id}/output/","ai_use_gpt_output.json"
-    
-    business_context = so.load_business_context(User_id)
-    selected_ai_apps, selected_ai_apps_status, selected_ai_apps_error = read_from_json(f"./jsons/{User_id}/input/", "ai_strategy_input.json")
-    apps_json = fut.convert_apps_list_json(selected_ai_apps)
-    
-    ai_use_json, ai_use_list = so.get_ai_use(business_context, apps_json)
-    save_to_json(f"./jsons/{User_id}/gpt_output/", "ai_use.json", ai_use_json)
-    save_to_json(f"./jsons/{User_id}/output/", "ai_use.json", ai_use_list)
-
-    # ai_use, ai_status, ai_error = read_from_json(f"./jsons/{User_id}/output/","ai_use_gpt_output.json")
-    # result = fut.convert_ai_use_json_list(ai_use["applications"])
-
-    return ai_use_list
-
 @app.get("/fetch-ai-strategy")
 async def fetch_ai_strategy(User_id: str = Header(...)):
     user_check_result = user_exists(User_id)
@@ -241,25 +226,16 @@ async def fetch_ai_strategy(User_id: str = Header(...)):
 
     ai_apps = so.get_ai_applications(business_context, opps)
     save_to_json(f"./jsons/{User_id}/gpt_output/", "ai_strategy_output.json", ai_apps)
-    save_to_json(f"./jsons/{User_id}/output/", "ai_strategy_output.json", ai_apps)
 
-    ai_strategy, ai_status, ai_error = read_from_json(f"./jsons/{User_id}/output/", "ai_strategy_output.json")
+    flatten_ai_apps = fut.extract_and_flatten_strategy_op(ai_apps)
+    save_to_json(f"./jsons/{User_id}/gpt_output/", "flattened_ai_strategy_output.json", flatten_ai_apps)
 
-    application_list = extract_applications(ai_strategy)
+    application_list1 = [v for k, v in flatten_ai_apps.items()]
+    
+    save_to_json(f"./jsons/{User_id}/output/", "ai_application_list.json", application_list1)
+
+    application_list = extract_applications(ai_apps)
     return application_list
-
-@app.get("/fetch-tech-reasoning")
-async def fetch_tech_reasoning(User_id: str = Header(...)):
-    user_check_result = user_exists(User_id)
-    if user_check_result is None:
-        raise HTTPException(status_code=403, detail="User not found")
-
-    tech_enablement, tech_status, tech_error = read_from_json(f"./jsons/{User_id}/output/", "tech_enablement_values.json")
-
-    if tech_status != 200:
-        raise HTTPException(status_code=tech_status, detail=tech_error)
-
-    return tech_enablement
 
 @app.post("/save-ai-strategy")
 async def save_ai_strategy(data: DataModelList, User_id: str = Header(...)):
@@ -273,6 +249,62 @@ async def save_ai_strategy(data: DataModelList, User_id: str = Header(...)):
         raise HTTPException(status_code=ai_status, detail=error_message)
     return ai_use
 
+@app.get("/fetch-ai-use")
+async def fetch_ai_use(User_id: str = Header(...)):
+    user_check_result = user_exists(User_id)
+    if user_check_result is None:
+        raise HTTPException(status_code=403, detail="User not found")
+    #save ai_use json to ./jsons/{User_id}/output/","ai_use_gpt_output.json"
+    
+    business_context = so.load_business_context(User_id)
+    selected_ai_apps, selected_ai_apps_status, selected_ai_apps_error = read_from_json(f"./jsons/{User_id}/input/", "ai_strategy_input.json")
+    apps_json = fut.convert_apps_list_json(selected_ai_apps)
+    # print(apps_json)
+    print("="*80)
+    
+    save_to_json(f"./jsons/{User_id}/output/", "ordered_apps.json", apps_json)
+    # add id key here 
+
+    raw_ai_use, ai_use_json, ai_use_list, ordered_apps = so.get_ai_use(business_context, apps_json)
+    save_to_json(f"./jsons/{User_id}/gpt_output/", "raw_ai_use.json", raw_ai_use)
+    save_to_json(f"./jsons/{User_id}/gpt_output/", "ai_use.json", ai_use_json)
+    save_to_json(f"./jsons/{User_id}/output/", "ai_use_list.json", ai_use_list)
+    save_to_json(f"./jsons/{User_id}/output/", "ordered_apps_post_ai_use.json", ordered_apps)
+
+    # ai_use, ai_status, ai_error = read_from_json(f"./jsons/{User_id}/output/","ai_use_gpt_output.json")
+    # result = fut.convert_ai_use_json_list(ai_use["applications"])
+
+    return ai_use_list
+
+@app.get("/fetch-tech-reasoning")
+async def fetch_tech_reasoning(User_id: str = Header(...)):
+    user_check_result = user_exists(User_id)
+    if user_check_result is None:
+        raise HTTPException(status_code=403, detail="User not found")
+
+    ai_use_json, status, error = read_from_json(f"./jsons/{User_id}/gpt_output/", "ai_use.json")
+    
+    # get op on quad 
+    tech_quad = so.get_tech_quadrant(ai_use_json)
+    save_to_json(f"./jsons/{User_id}/gpt_output/", "tech_quad_raw.json", tech_quad)
+
+    tech_quad_dict = fut.nested_dict_to_dict(tech_quad) 
+    save_to_json(f"./jsons/{User_id}/output/", "tech_quad_dict.json",tech_quad_dict)
+
+    input_data, input_code, input_message = read_from_json(f"./jsons/{User_id}/output/", "tech_quad_dict.json")
+    question_data, question_code, question_message = read_from_json(f"./jsons/{User_id}/output/", "tech_quad_question.json")
+    if input_code != 200:
+        raise HTTPException(status_code=input_code, detail=input_message)
+    if question_code != 200:
+        raise HTTPException(status_code=question_code, detail=question_message)
+
+
+    transformed_data = fut.transform_tech_reasoning_json(User_id, input_data, question_data)
+    save_to_json(f"./jsons/{User_id}/output/", "tech_enablement_values.json", transformed_data)
+
+    return transformed_data
+
+
 @app.post("/save-tech-reasoning")
 async def save_tech_reasoning(data: DataModel, User_id: str = Header(...)):
     user_check_result = user_exists(User_id)
@@ -280,10 +312,18 @@ async def save_tech_reasoning(data: DataModel, User_id: str = Header(...)):
         raise HTTPException(status_code=403, detail="User not found")
 
     save_to_json(f"./jsons/{User_id}/input/", "tech_reasoning.json", data.data)
-    suggestion_output, status_code, error_message = read_from_json(f"./jsons/{User_id}/output/", "result.json")
+    tech_reasoning, status_code, error_message = read_from_json(f"./jsons/{User_id}/input/", "tech_reasoning.json")
+    
+    final_result = so.get_enablement_route(tech_reasoning)
+    save_to_json(f"./jsons/{User_id}/gpt_output/", "final_result.json", final_result)
+    # convert final_result to result
+    result_output = fut.convert_final_result(final_result)
+    save_to_json(f"./jsons/{User_id}/output/", "converted_final_result.json", result_output)
+    
+    result_output, status_code, error_message = read_from_json(f"./jsons/{User_id}/output/", "result.json")
     if status_code != 200:
         raise HTTPException(status_code=status_code, detail=error_message)
-    return suggestion_output
+    return result_output
 
 @app.post("/generate-ppt")
 async def generate_ppt(request: GeneratePPTRequest, User_id: str = Header(...)):
@@ -294,19 +334,25 @@ async def generate_ppt(request: GeneratePPTRequest, User_id: str = Header(...)):
     if request.type.lower() not in ["short", "comprehensive"]:
         raise HTTPException(status_code=400, detail="Invalid type. Use 'short' or 'comprehensive'.")
     
-    json_file = "short_table.json" if request.type == "short" else "table.json"
-    filename = "short_presentation.pptx" if request.type == "short" else "presentation.pptx"
+    # json_file = "short_table.json" if request.type == "short" else "table.json"
+    # filename = "short_presentation.pptx" if request.type == "short" else "presentation.pptx"
+    # json_data, status_code, error_message = read_from_json(f"./jsons/{User_id}/output/", json_file)
 
-    json_data, status_code, error_message = read_from_json(f"./jsons/{User_id}/output/", json_file)
+    save_to_json(f"./jsons/{User_id}/input/", "final_selected_result.json", request.selected_cards)
 
-    # Filter slides
-    filtered_json_data = filter_slides(json_data.get("slides", []), request.selected_cards)
+    json_file = "final_result.json" if request.type == "short" else "table.json"
+    filename = "MORI_tool_recommendations.pptx" if request.type == "short" else "presentation.pptx"
+
+    json_data, status_code, error_message = read_from_json(f"./jsons/{User_id}/gpt_output/", json_file)
+
+    # # Filter slides
+    # filtered_json_data = filter_slides(json_data.get("slides", []), request.selected_cards)
 
     if status_code != 200:
         raise HTTPException(status_code=status_code, detail=error_message)
     
     try:
-        presentation_data = PresentationData(**filtered_json_data)
+        presentation_data = PresentationData(**json_data)
     except ValueError as e:
         raise HTTPException(status_code=400, detail=f"Invalid JSON structure: {str(e)}")
 
@@ -314,6 +360,9 @@ async def generate_ppt(request: GeneratePPTRequest, User_id: str = Header(...)):
     for slide_data in presentation_data.slides:
         create_slide(prs, slide_data)
 
+    # prs = Presentation(ppt_template)
+    # ppt_template = sp["ppt_template_path"]
+    # create_the_ppt(prs, template_path = ppt_template, data = json_data)
     ppt_io = io.BytesIO()
     prs.save(ppt_io)
     ppt_io.seek(0)

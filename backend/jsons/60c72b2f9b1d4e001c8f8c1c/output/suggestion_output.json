@@ -16,7 +16,7 @@
   {
     "id": 2,
     "text": "Customer Value",
-    "recommended": false,
+    "recommended": true,
     "question": "Could you please provide a few examples of enhancing customer value?",
     "examples": [
       "improving customer experience, customer service, and increasing personalisation\u200b",
@@ -28,7 +28,7 @@
   {
     "id": 3,
     "text": "Competitive Advantage",
-    "recommended": false,
+    "recommended": true,
     "question": "Could you please provide a few examples of achieving competitive advantage?",
     "examples": [
       "new products and services that differentiate from competitors\u200b",

@@ -4,8 +4,8 @@
       "value_area_name": "Operational Efficiency",
       "category_name": "Personal Assistants",
       "riskComplexity": "Low Risk & Complexity",
-      "impact": "Medium Impact",
-      "description": "Deploy AI-enhanced chatbots to provide 24/7 procurement inquiry support and guided procurement processes, improving stakeholder satisfaction and compliance.",
+      "impact": "Low Impact",
+      "description": "AI-powered chatbots for internal use to assist employees with procurement inquiries. These chatbots can provide immediate responses to frequently asked questions, guide users through procurement processes, and help in managing low-value transactions, thereby increasing efficiency and freeing up human resources for more strategic tasks.",
       "horizonClassification": "Horizon 1 (FY24-FY26)",
       "ai_use_class": "Everyday Use"
     },
@@ -13,86 +13,108 @@
       "value_area_name": "Operational Efficiency",
       "category_name": "Triage, Review & Risk Assessment",
       "riskComplexity": "Medium Risk & Complexity",
-      "impact": "High Impact",
-      "description": "Introduce machine learning algorithms to analyze procurement patterns and predict future inventory needs, optimizing stock levels and reducing waste for operational continuity.",
+      "impact": "Medium Impact",
+      "description": "AI-driven tools for procurement and supplier management that can assess risks, review contracts, and ensure compliance with regulatory requirements such as CPS230. These tools can help prioritize actions, identify potential issues, and suggest optimizations for contract renewals and procurement strategies.",
       "horizonClassification": "Horizon 2 (FY25-FY27)",
       "ai_use_class": "Augmentation"
     }
   ],
   "2": [
     {
-      "value_area_name": "Decision Intelligence And Reporting",
+      "value_area_name": "Customer Value",
+      "category_name": "Customer Service Delivery",
+      "riskComplexity": "Medium Risk & Complexity",
+      "impact": "High Impact",
+      "description": "AI-driven chatbots for external supplier and stakeholder interactions to streamline procurement processes, provide tailored recommendations, and improve overall customer satisfaction.",
+      "horizonClassification": "Horizon 1 (FY24-FY26)",
+      "ai_use_class": "Everyday Use"
+    },
+    {
+      "value_area_name": "Customer Value",
       "category_name": "Triage, Review & Risk Assessment",
       "riskComplexity": "Medium to High Risk & Complexity",
       "impact": "High Impact",
-      "description": "AI-driven predictive analytics models to assess supplier risks and performance, which aligns with regulatory requirements such as APRA's CPS 230. This application would provide foresight into potential issues, enabling proactive management of supplier relationships.",
-      "horizonClassification": "Horizon 2 (FY25-FY27)",
-      "ai_use_class": "Augmentation"
-    },
-    {
-      "value_area_name": "Decision Intelligence And Reporting",
-      "category_name": "Connected Knowledge",
-      "riskComplexity": "High Risk & Complexity",
-      "impact": "High Impact",
-      "description": "Implementation of AI-driven data visualization tools for real-time, interactive reporting on procurement metrics. This would facilitate strategic decision-making and continuous improvement in procurement processes.",
+      "description": "AI-powered sentiment analysis tools for analyzing customer feedback on supplier performance, identifying areas for improvement, and informing strategic decisions in supplier relationships and service delivery.",
       "horizonClassification": "Horizon 2 (FY25-FY27)",
       "ai_use_class": "Augmentation"
     }
   ],
   "3": [
     {
-      "value_area_name": "Procurement and Supplier Management",
+      "value_area_name": "Competitive Advantage",
       "category_name": "Triage, Review & Risk Assessment",
       "riskComplexity": "Medium to High Risk & Complexity",
       "impact": "High Impact",
-      "description": "AI-driven solutions for automating the supplier onboarding and management process, which includes risk assessment and compliance checks against regulatory requirements such as CPS230. This will reduce manual effort and improve the speed and efficiency of the procurement cycle.",
+      "description": "AI-driven predictive analytics for assessing and forecasting market trends and supplier risks. This tool would analyze global market data and provide insights to negotiate better terms with suppliers, ensuring the procurement process is ahead of the curve.",
       "horizonClassification": "Horizon 2 (FY25-FY27)",
       "ai_use_class": "Augmentation"
     },
     {
-      "value_area_name": "Procurement and Supplier Management",
-      "category_name": "End-to-End Decisioning",
+      "value_area_name": "Competitive Advantage",
+      "category_name": "Connected Knowledge",
       "riskComplexity": "High Risk & Complexity",
       "impact": "High Impact",
-      "description": "Advanced AI systems for managing major contract renewals, including negotiation simulations, cost optimization analysis, and predictive analytics for future procurement needs. This will support strategic decision-making and optimize spend.",
+      "description": "Advanced AI systems that integrate unstructured data from various sources to identify emerging tech trends. This connected knowledge hub would enable the company to capitalize on procurement innovation opportunities and stay competitive.",
       "horizonClassification": "Horizon 3 (FY26-FY30)",
       "ai_use_class": "Transformation"
-    },
-    {
-      "value_area_name": "Technology Effectiveness",
-      "category_name": "Connected Knowledge",
-      "riskComplexity": "Medium to High Risk & Complexity",
-      "impact": "High Impact",
-      "description": "AI to monitor and analyze IT infrastructure performance, leveraging unstructured data and predictive models to identify areas for technological improvement and ensure alignment with continuous improvement metrics.",
-      "horizonClassification": "Horizon 2 (FY25-FY27)",
-      "ai_use_class": "Augmentation"
-    },
-    {
-      "value_area_name": "Technology Effectiveness",
-      "category_name": "Content Workers",
-      "riskComplexity": "Low to Medium Risk & Complexity",
-      "impact": "Medium Impact",
-      "description": "Automated tools for document review and content generation to support the creation of category/portfolio plans and procurement process documentation, enhancing the efficiency and accuracy of these critical documents.",
-      "horizonClassification": "Horizon 1 (FY24-FY26)",
-      "ai_use_class": "Everyday Use"
     }
   ],
   "4": [
     {
+      "value_area_name": "Decision Intelligence And Reporting",
+      "category_name": "Triage, Review & Risk Assessment",
+      "riskComplexity": "Medium to High Risk & Complexity",
+      "impact": "High Impact",
+      "description": "AI algorithms to enhance decision-making by providing real-time analytics on procurement spend, supplier performance, and market conditions. This will help in identifying cost-saving opportunities and improving supplier governance.",
+      "horizonClassification": "Horizon 2 (FY25-FY27)",
+      "ai_use_class": "Augmentation"
+    },
+    {
+      "value_area_name": "Decision Intelligence And Reporting",
+      "category_name": "Connected Knowledge",
+      "riskComplexity": "High Risk & Complexity",
+      "impact": "High Impact",
+      "description": "An AI-powered dashboard that consolidates data from various departments, offering a holistic view of operations to inform strategic decisions. This will serve as a central point for data-driven insights, facilitating better procurement and supplier management strategies.",
+      "horizonClassification": "Horizon 3 (FY26-FY30)",
+      "ai_use_class": "Transformation"
+    }
+  ],
+  "5": [
+    {
+      "value_area_name": "Technology Effectiveness",
+      "category_name": "Triage, Review & Risk Assessment",
+      "riskComplexity": "Medium to High Risk & Complexity",
+      "impact": "High Impact",
+      "description": "AI-driven monitoring system for software licenses and regulatory compliance to reduce the risk of non-compliance and penalties. This system would automate the tracking of licenses and ensure adherence to regulations like CPS230.",
+      "horizonClassification": "Horizon 2 (FY25-FY27)",
+      "ai_use_class": "Augmentation"
+    },
+    {
+      "value_area_name": "Technology Effectiveness",
+      "category_name": "End-to-End Decisioning",
+      "riskComplexity": "High Risk & Complexity",
+      "impact": "High Impact",
+      "description": "Integration of AI with IT systems for predictive security measures, capable of identifying potential breaches before they occur and taking preventative actions to safeguard procurement data integrity and confidentiality.",
+      "horizonClassification": "Horizon 3 (FY26-FY30)",
+      "ai_use_class": "Transformation"
+    }
+  ],
+  "6": [
+    {
       "value_area_name": "Strategic Planning And Risk Management",
       "category_name": "Triage, Review & Risk Assessment",
       "riskComplexity": "Medium to High Risk & Complexity",
       "impact": "High Impact",
-      "description": "AI-driven scenario planning tools that assist in forecasting and strategic planning by analyzing procurement trends, supplier performance, and market conditions. These tools can help align procurement strategies with organizational priorities and anticipate future challenges.",
+      "description": "AI-driven tools for risk assessment in procurement, analyzing market conditions and supplier performance to anticipate and mitigate risks. This helps in strategic planning by providing foresight into potential disruptions and ensuring compliance with regulatory requirements.",
       "horizonClassification": "Horizon 2 (FY25-FY27)",
       "ai_use_class": "Augmentation"
     },
     {
       "value_area_name": "Strategic Planning And Risk Management",
-      "category_name": "End-to-End Decisioning",
+      "category_name": "Connected Knowledge",
       "riskComplexity": "High Risk & Complexity",
       "impact": "High Impact",
-      "description": "Advanced AI systems for real-time contract analysis that can predict renewal risks and identify strategic opportunities. These systems would enable more effective negotiations and help maintain beneficial relationships with key suppliers by providing actionable insights and decision support.",
+      "description": "Leveraging AI to integrate unstructured data from various sources to form a comprehensive knowledge base that can be used for strategic decision-making. This can help in identifying long-term opportunities and optimizing procurement strategies.",
       "horizonClassification": "Horizon 3 (FY26-FY30)",
       "ai_use_class": "Transformation"
     }

@@ -1,20 +1,32 @@
 [
   {
-    "value_area_name": "Technology Effectiveness",
-    "category_name": "Content Workers",
-    "riskComplexity": "Low to Medium Risk & Complexity",
-    "impact": "Medium Impact",
-    "description": "Automated tools for document review and content generation to support the creation of category/portfolio plans and procurement process documentation, enhancing the efficiency and accuracy of these critical documents.",
-    "horizonClassification": "Horizon 1 (FY24-FY26)",
-    "ai_use_class": "Everyday Use"
-  },
-  {
     "value_area_name": "Operational Efficiency",
     "category_name": "Personal Assistants",
     "riskComplexity": "Low Risk & Complexity",
-    "impact": "Medium Impact",
-    "description": "Deploy AI-enhanced chatbots to provide 24/7 procurement inquiry support and guided procurement processes, improving stakeholder satisfaction and compliance.",
+    "impact": "Low Impact",
+    "description": "AI-powered chatbots for handling routine procurement inquiries to improve stakeholder engagement and streamline the procurement process. These chatbots can provide immediate responses to frequently asked questions, guide users through procurement procedures, and offer support for basic supplier management tasks.",
     "horizonClassification": "Horizon 1 (FY24-FY26)",
-    "ai_use_class": "Everyday Use"
+    "ai_use_class": "Everyday Use",
+    "id": 1
+  },
+  {
+    "value_area_name": "Operational Efficiency",
+    "category_name": "Triage, Review & Risk Assessment",
+    "riskComplexity": "Medium Risk & Complexity",
+    "impact": "Medium Impact",
+    "description": "Machine learning algorithms to optimize inventory levels, which can analyze historical data and predict future inventory requirements. This will reduce waste, ensure resource availability, and support the Procurement and Supplier Governance uplift by providing data-driven insights for better decision-making.",
+    "horizonClassification": "Horizon 2 (FY25-FY27)",
+    "ai_use_class": "Augmentation",
+    "id": 2
+  },
+  {
+    "value_area_name": "Customer Value",
+    "category_name": "Triage, Review & Risk Assessment",
+    "riskComplexity": "Medium to High Risk & Complexity",
+    "impact": "High Impact",
+    "description": "AI-powered sentiment analysis tools for analyzing customer feedback to identify service enhancement opportunities. These tools can process large volumes of feedback data to provide actionable insights, informing training programs and service improvements.",
+    "horizonClassification": "Horizon 2 (FY25-FY27)",
+    "ai_use_class": "Augmentation",
+    "id": 4
   }
 ]

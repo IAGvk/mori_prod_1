@@ -1,0 +1,46 @@
+{
+  "1": [
+    {
+      "value_area_name": "Technology Effectiveness",
+      "category_name": "Content Workers",
+      "riskComplexity": "Low to Medium Risk & Complexity",
+      "impact": "Medium Impact",
+      "description": "Automated tools for document review and content generation to support the creation of category/portfolio plans and procurement process documentation, enhancing the efficiency and accuracy of these critical documents.",
+      "horizonClassification": "Horizon 1 (FY24-FY26)",
+      "ai_use_class": "Everyday Use",
+      "risks": {
+        "infoExposure": "Document Upload or Training/Tuning tasks",
+        "infoSensitivity": "Internal",
+        "level_of_specialisation_interaction": "Process Augmentation with Expert in the Loop",
+        "app_operation": "Internal or Non-material Applications",
+        "riskRating": [
+          3,
+          2
+        ],
+        "reasoning": "Given the 'Low to Medium Risk & Complexity' and 'Medium Impact' of the application, along with the use of 'Internal' information for 'Document Upload or Training/Tuning tasks', the risk rating is determined as 3 for info sensitivity and 2 for level of specialisation-interaction. The application is categorized under 'Internal or Non-material Applications' due to its everyday use within the organization, which does not directly affect external operations or material insurance operations."
+      }
+    }
+  ],
+  "2": [
+    {
+      "value_area_name": "Operational Efficiency",
+      "category_name": "Personal Assistants",
+      "riskComplexity": "Low Risk & Complexity",
+      "impact": "Medium Impact",
+      "description": "Deploy AI-enhanced chatbots to provide 24/7 procurement inquiry support and guided procurement processes, improving stakeholder satisfaction and compliance.",
+      "horizonClassification": "Horizon 1 (FY24-FY26)",
+      "ai_use_class": "Everyday Use",
+      "risks": {
+        "infoExposure": "Document Upload or Training/Tuning tasks",
+        "infoSensitivity": "Internal",
+        "level_of_specialisation_interaction": "Process Augmentation with Expert in the Loop",
+        "app_operation": "Internal or Non-material Applications",
+        "riskRating": [
+          3,
+          2
+        ],
+        "reasoning": "The application involves AI-enhanced chatbots which likely require document upload or training/tuning with internal information. Given the low risk and complexity, along with medium impact, the risk rating is moderate. The chatbots are part of process augmentation with an expert in the loop, and they are used for internal or non-material applications, which aligns with a risk rating of 2 for the level of specialisation and type of application."
+      }
+    }
+  ]
+}

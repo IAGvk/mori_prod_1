@@ -1,38 +1,20 @@
 [
   {
-    "name": "Technology Effectiveness",
-    "applicationTypes": "Content Workers",
-    "horizon": "Everyday Use Horizon 1 (FY24-FY26)",
-    "infoExposure": "Document Upload or Training/Tuning tasks",
-    "dataSensitivity": "Internal",
-    "complexityOfUsage": "Low to Medium Risk & Complexity",
+    "name": "Strategic Planning And Risk Management",
+    "applicationTypes": "Connected Knowledge",
+    "horizon": "Transformation Horizon 3 (FY26-FY30)",
+    "infoExposure": "Training/Tuning tasks",
+    "dataSensitivity": "Highly Protected",
+    "complexityOfUsage": "High Risk & Complexity",
     "riskRating": [
-      3,
-      2
+      5,
+      5
     ],
-    "description": "Automated tools for document review and content generation to support the creation of category/portfolio plans and procurement process documentation, enhancing the efficiency and accuracy of these critical documents.",
+    "description": "Leveraging AI to integrate unstructured data from various sources to form a comprehensive knowledge base that can be used for strategic decision-making. This can help in identifying long-term opportunities and optimizing procurement strategies.",
     "reasoning": [
-      "Given the 'Low to Medium Risk & Complexity' and 'Medium Impact' of the application, along with the use of 'Internal' information for 'Document Upload or Training/Tuning tasks', the risk rating is determined as 3 for info sensitivity and 2 for level of specialisation-interaction. The application is categorized under 'Internal or Non-material Applications' due to its everyday use within the organization, which does not directly affect external operations or material insurance operations."
+      "Given the high risk and complexity, along with the high impact of the AI application, the use of highly protected information for training and tuning tasks in a transformational AI use case requires the highest level of caution. The external or material insurance operations imply a high level of specialization and interaction, which further increases the risk rating. The horizon classification indicates a long-term strategic implementation, which necessitates careful planning and risk management."
     ],
-    "level_of_specialisation_interactionact": "Process Augmentation with Expert in the Loop",
-    "app_operation": "Internal or Non-material Applications"
-  },
-  {
-    "name": "Operational Efficiency",
-    "applicationTypes": "Personal Assistants",
-    "horizon": "Everyday Use Horizon 1 (FY24-FY26)",
-    "infoExposure": "Document Upload or Training/Tuning tasks",
-    "dataSensitivity": "Internal",
-    "complexityOfUsage": "Low Risk & Complexity",
-    "riskRating": [
-      3,
-      2
-    ],
-    "description": "Deploy AI-enhanced chatbots to provide 24/7 procurement inquiry support and guided procurement processes, improving stakeholder satisfaction and compliance.",
-    "reasoning": [
-      "The application involves AI-enhanced chatbots which likely require document upload or training/tuning with internal information. Given the low risk and complexity, along with medium impact, the risk rating is moderate. The chatbots are part of process augmentation with an expert in the loop, and they are used for internal or non-material applications, which aligns with a risk rating of 2 for the level of specialisation and type of application."
-    ],
-    "level_of_specialisation_interactionact": "Process Augmentation with Expert in the Loop",
-    "app_operation": "Internal or Non-material Applications"
+    "level_of_specialisation_interactionact": "Process Intelligence : AI First",
+    "app_operation": "External or Material Insurance Operations"
   }
 ]

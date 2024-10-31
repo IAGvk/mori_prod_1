@@ -1,11 +1,25 @@
 {
   "message": [
     {
-      "text": "Improve effectiveness in procurement by improving user satisfaction by 5% and increasing compliance",
+      "text": "mplement AI-driven procurement automation to streamline supplier onboarding and management processes, reducing manual effort and increasing efficiency.",
       "isBot": false,
       "value_area": "Operational Efficiency",
       "question": "Could you please provide a few examples of implementing operational efficiency?",
-      "answered_examples": "Improve effectiveness in procurement by improving user satisfaction by 5% and increasing compliance"
+      "answered_examples": "mplement AI-driven procurement automation to streamline supplier onboarding and management processes, reducing manual effort and increasing efficiency."
+    },
+    {
+      "text": "Implement AI-driven feedback analysis to continuously improve supplier management and customer interactions.",
+      "isBot": false,
+      "value_area": "Customer Value",
+      "question": "Could you please provide a few examples of enhancing customer value?",
+      "answered_examples": "Implement AI-driven feedback analysis to continuously improve supplier management and customer interactions."
+    },
+    {
+      "text": "Leverage AI to gain insights into market trends and competitor strategies, enhancing procurement and partnering decisions.\u201d, ",
+      "isBot": false,
+      "value_area": "Competitive Advantage",
+      "question": "Could you please provide a few examples of achieving competitive advantage?",
+      "answered_examples": "Leverage AI to gain insights into market trends and competitor strategies, enhancing procurement and partnering decisions.\u201d, "
     },
     {
       "text": "real-time insights into supplier performance and procurement metrics for Supplier Governance uplift with reference to APRA survey, CPS 230",
