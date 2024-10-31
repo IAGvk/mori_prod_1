@@ -178,7 +178,7 @@ def convert_final_result(nested_dict):
 
 
 
-def create_the_ppt(prs, template_path, data = None):
+def create_the_ppt(prs, data = None):
     # prs = Presentation(template_path)
 
     # ======================================== slide_1 ================================================== table
@@ -294,3 +294,4 @@ def create_the_ppt(prs, template_path, data = None):
     title_text_frame.paragraphs[0].font.color.rgb = RGBColor(255, 255, 255)
 
     # prs.save(f'MORI_tool_recommendations.pptx')
+    return prs

@@ -54,7 +54,7 @@
         ]
       }
     ],
-    "quadrant_reasoning": "This application falls into Quadrant 2 as it is a specialized application designed to act as a 'Process or Team Copilot', enhancing the procurement process and team functions with AI-powered chatbots tailored for routine inquiries and basic tasks.",
+    "quadrant_reasoning": "This application falls into Quadrant 2 as it is a specialized application designed to act as a 'Process or Team Copilot', enhancing the procurement process and team functions with AI-powered chatbots tailored for routine inquiries and basic support tasks.",
     "questions": [
       {
         "id": "aiUsageInTeam",
@@ -311,7 +311,7 @@
         ]
       }
     ],
-    "quadrant_reasoning": "This application falls into Quadrant 2 as it is a specialized application designed to enhance the process of inventory management. It acts as a 'Process or Team Copilot' by providing data-driven insights for better decision-making, tailored to the specific needs of the procurement and supplier governance function.",
+    "quadrant_reasoning": "This application falls into Quadrant 2 as it is a specialized application designed to optimize inventory management processes, providing a 'Process or Team Copilot' that enhances specific team functions with data-driven insights.",
     "questions": [
       {
         "id": "aiUsageInTeam",
@@ -514,7 +514,7 @@
     ]
   },
   {
-    "title": "CustomerSentimentAnalyzer - Triage, Review & Risk Assessment",
+    "title": "CustomerFeedbackAnalyzer - Triage, Review & Risk Assessment",
     "description": "AI-powered sentiment analysis tools for analyzing customer feedback to identify service enhancement opportunities. These tools can process large volumes of feedback data to provide actionable insights, informing training programs and service improvements.",
     "defaultInfo": [
       {
@@ -568,7 +568,7 @@
         ]
       }
     ],
-    "quadrant_reasoning": "This application falls into Quadrant 2 as it is a specialized application designed to enhance the triage, review, and risk assessment process for customer feedback. It serves as a 'Process or Team Copilot' by providing actionable insights to inform service improvements and training programs.",
+    "quadrant_reasoning": "This application falls into Quadrant 2 as it is a specialized application designed to augment the triage, review, and risk assessment process by analyzing customer feedback. It is tailored to enhance specific team functions, such as customer service, by providing process augmentation with expert oversight.",
     "questions": [
       {
         "id": "aiUsageInTeam",

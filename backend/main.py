@@ -12,6 +12,9 @@ from utils.signup import generate_next_id, create_user_folders, save_users
 from ppt import create_slide
 import utils.fe_utils as fut
 import utils.segment_outputs as so
+import utils.segment_prompts as sp
+
+sp = sp.sp
 
 app = FastAPI()
 
@@ -320,7 +323,9 @@ async def save_tech_reasoning(data: DataModel, User_id: str = Header(...)):
     result_output = fut.convert_final_result(final_result)
     save_to_json(f"./jsons/{User_id}/output/", "converted_final_result.json", result_output)
     
-    result_output, status_code, error_message = read_from_json(f"./jsons/{User_id}/output/", "result.json")
+    # result_output, status_code, error_message = read_from_json(f"./jsons/{User_id}/output/", "result.json")
+    result_output, status_code, error_message = read_from_json(f"./jsons/{User_id}/output/", "converted_final_result.json")
+
     if status_code != 200:
         raise HTTPException(status_code=status_code, detail=error_message)
     return result_output
@@ -334,16 +339,15 @@ async def generate_ppt(request: GeneratePPTRequest, User_id: str = Header(...)):
     if request.type.lower() not in ["short", "comprehensive"]:
         raise HTTPException(status_code=400, detail="Invalid type. Use 'short' or 'comprehensive'.")
     
-    # json_file = "short_table.json" if request.type == "short" else "table.json"
-    # filename = "short_presentation.pptx" if request.type == "short" else "presentation.pptx"
-    # json_data, status_code, error_message = read_from_json(f"./jsons/{User_id}/output/", json_file)
+    json_file = "short_table.json" if request.type == "short" else "table.json"
+    filename = "short_presentation.pptx" if request.type == "short" else "presentation.pptx"
+    json_data, status_code, error_message = read_from_json(f"./jsons/{User_id}/output/", json_file)
 
     save_to_json(f"./jsons/{User_id}/input/", "final_selected_result.json", request.selected_cards)
 
-    json_file = "final_result.json" if request.type == "short" else "table.json"
-    filename = "MORI_tool_recommendations.pptx" if request.type == "short" else "presentation.pptx"
-
-    json_data, status_code, error_message = read_from_json(f"./jsons/{User_id}/gpt_output/", json_file)
+    # json_file = "final_result.json" if request.type == "short" else "table.json"
+    # filename = "MORI_tool_recommendations.pptx" if request.type == "short" else "presentation.pptx"
+    new_data, status_code, error_message = read_from_json(f"./jsons/{User_id}/gpt_output/", "final_result.json")
 
     # # Filter slides
     # filtered_json_data = filter_slides(json_data.get("slides", []), request.selected_cards)
@@ -356,13 +360,13 @@ async def generate_ppt(request: GeneratePPTRequest, User_id: str = Header(...)):
     except ValueError as e:
         raise HTTPException(status_code=400, detail=f"Invalid JSON structure: {str(e)}")
 
-    prs = Presentation()
-    for slide_data in presentation_data.slides:
-        create_slide(prs, slide_data)
+    # prs = Presentation()
+    # for slide_data in presentation_data.slides:
+    #     create_slide(prs, slide_data)
 
-    # prs = Presentation(ppt_template)
-    # ppt_template = sp["ppt_template_path"]
-    # create_the_ppt(prs, template_path = ppt_template, data = json_data)
+    ppt_template = sp["ppt_template_path"]
+    prs = Presentation(ppt_template)
+    prs = fut.create_the_ppt(prs, new_data)
     ppt_io = io.BytesIO()
     prs.save(ppt_io)
     ppt_io.seek(0)

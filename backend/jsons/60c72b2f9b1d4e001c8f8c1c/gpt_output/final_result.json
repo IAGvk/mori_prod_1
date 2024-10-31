@@ -5,11 +5,11 @@
     "description": "AI-powered chatbots for handling routine procurement inquiries to improve stakeholder engagement and streamline the procurement process. These chatbots can provide immediate responses to frequently asked questions, guide users through procurement procedures, and offer support for basic supplier management tasks.",
     "value_area_name": "Operational Efficiency",
     "ai_enablement_quadrant": "Quadrant-2",
-    "quadrant_reasoning": "This application falls into Quadrant 2 as it is a specialized application designed to act as a 'Process or Team Copilot' for the procurement team, enhancing specific processes and team functions with AI-powered chatbots.",
+    "quadrant_reasoning": "This application falls into Quadrant 2 as it is a specialized application designed to act as a 'Process or Team Copilot', enhancing the procurement process and team functions with AI-powered chatbots tailored for routine inquiries and basic support tasks.",
     "questions": {
       "1": {
         "question": "how widely AI is used in your current team today?",
-        "answer": "AI has not yet been integrated into our team's operations."
+        "answer": "AI is applied in a limited number of specific tasks or experimental projects."
       },
       "2": {
         "question": "What do you think is the volume of data the organization has available for this application?",
@@ -21,19 +21,19 @@
       },
       "4": {
         "question": "What do you think is the sensitivity of the data that will be used?",
-        "answer": "Generally sensitive (e.g., financial records)"
+        "answer": "Moderately sensitive(e.g., internal business documents)"
       },
       "5": {
         "question": "What is the accuracy tolerance for the application's output for this use case?",
-        "answer": "Very high accuracy required (above 95%)"
+        "answer": "Moderate accuracy required (80-95%)"
       },
       "6": {
         "question": "Will the data to be used for this application be considered to be core to IAG's insurance, customer or employee operations?",
-        "answer": "It is core to one of these operations"
+        "answer": "It is core to two of these operations."
       },
       "7": {
         "question": "Which segment would you consider your business vertical to be most closely aligned to ?",
-        "answer": "People & Finance, Operations, Risk"
+        "answer": "Marketing, Digital, Customer Experience"
       }
     },
     "app_name": "ProcureAssist",
@@ -53,7 +53,7 @@
     "value_area_name": "Operational Efficiency",
     "ai_use_class": "Augmentation",
     "ai_enablement_quadrant": "Quadrant-2",
-    "quadrant_reasoning": "This application falls into Quadrant 2 as it is a specialized application designed to enhance the process of inventory management. It acts as a 'Process or Team Copilot' by providing data-driven insights for better decision-making, tailored to the specific needs of the procurement and supplier governance function.",
+    "quadrant_reasoning": "This application falls into Quadrant 2 as it is a specialized application designed to optimize inventory management processes, providing a 'Process or Team Copilot' that enhances specific team functions with data-driven insights.",
     "questions": {
       "1": {
         "question": "how widely AI is used in your current team today?",
@@ -61,7 +61,7 @@
       },
       "2": {
         "question": "What do you think is the volume of data the organization has available for this application?",
-        "answer": "Large data volume (terabytes)"
+        "answer": "Small but manageable data volume (megabytes)"
       },
       "3": {
         "question": "What do you think is the quality of data the organization has available?",
@@ -69,15 +69,15 @@
       },
       "4": {
         "question": "What do you think is the sensitivity of the data that will be used?",
-        "answer": "Moderately sensitive(e.g., internal business documents)"
+        "answer": "Low sensitive (e.g., public-facing content)"
       },
       "5": {
         "question": "What is the accuracy tolerance for the application's output for this use case?",
-        "answer": "Moderate accuracy required (80-95%)"
+        "answer": "Some tolerance for inaccuracies (60-80%)"
       },
       "6": {
         "question": "Will the data to be used for this application be considered to be core to IAG's insurance, customer or employee operations?",
-        "answer": "It is core to one of these operations"
+        "answer": "It is core all of these operations."
       },
       "7": {
         "question": "Which segment would you consider your business vertical to be most closely aligned to ?",
@@ -85,16 +85,16 @@
       }
     },
     "app_name": "InventoryOptimizer",
-    "enablement_route": "Compose with Builders",
+    "enablement_route": "Shape with Activators",
     "potential_app_reuse": [
-      "GenAI Claims assistant",
-      "New Relic AI"
+      "Appian",
+      "GenAI Claims assistant"
     ],
-    "data_advantage": "high",
-    "ip_advantage": "high"
+    "data_advantage": "low",
+    "ip_advantage": "low"
   },
   "3": {
-    "new_app_name": "CustomerSentimentAnalyzer",
+    "new_app_name": "CustomerFeedbackAnalyzer",
     "category_name": "Triage, Review & Risk Assessment",
     "description": "AI-powered sentiment analysis tools for analyzing customer feedback to identify service enhancement opportunities. These tools can process large volumes of feedback data to provide actionable insights, informing training programs and service improvements.",
     "value_area_name": "Customer Value",
@@ -108,36 +108,36 @@
       },
       "2": {
         "question": "What do you think is the volume of data the organization has available for this application?",
-        "answer": "Large data volume (terabytes)"
+        "answer": "Small but manageable data volume (megabytes)"
       },
       "3": {
         "question": "What do you think is the quality of data the organization has available?",
-        "answer": "High quality, well-curated data"
+        "answer": "Average quality, requires some cleaning"
       },
       "4": {
         "question": "What do you think is the sensitivity of the data that will be used?",
-        "answer": " Highly sensitive (e.g., personally identifiable information)"
+        "answer": "Low sensitive (e.g., public-facing content)"
       },
       "5": {
         "question": "What is the accuracy tolerance for the application's output for this use case?",
-        "answer": "Very high accuracy required (above 95%)"
+        "answer": "Some tolerance for inaccuracies (60-80%)"
       },
       "6": {
         "question": "Will the data to be used for this application be considered to be core to IAG's insurance, customer or employee operations?",
-        "answer": "It is core to two of these operations."
+        "answer": "It is core all of these operations."
       },
       "7": {
         "question": "Which segment would you consider your business vertical to be most closely aligned to ?",
-        "answer": "Marketing, Digital, Customer Experience"
+        "answer": "People & Finance, Operations, Risk"
       }
     },
-    "app_name": "CustomerSentimentAnalyzer",
-    "enablement_route": "Compose with Builders",
+    "app_name": "CustomerFeedbackAnalyzer",
+    "enablement_route": "Shape with Activators",
     "potential_app_reuse": [
       "GenAI Claims assistant",
       "New Relic AI"
     ],
-    "data_advantage": "high",
-    "ip_advantage": "high"
+    "data_advantage": "low",
+    "ip_advantage": "low"
   }
 }

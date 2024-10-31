@@ -1,5 +1,19 @@
 sp = {
-        "business_context" : "",
+        "business_context" : {
+                "businessContext": {
+                "persona": "Executive Manager",
+                "businessVertical": "Tech & Ops - Partnering, Procurement & Commercial ",
+                "winningAspiration": "Become a function that our stakeholders want to work with, using our capabilities to create value today, while leveraging our external perspective to capitalise on the opportunities of tomorrow."
+                },
+                "focusAreas": [
+                { 
+                "name": "Procurement and Supplier Management",
+                "priorityOutcome": "Lead the way on IAG\u2019s Procurement and Supplier Governance uplift (deliver against APRA survey, CPS230, Audit findings, etc). Optimise our Procurement & Partnering process to make it easier to onboard/manage suppliers. Leverage metrics to demonstrate continuous improvement. Optimise spend through category/portfolio plans in-line with T&O priorities. Nail major contract renewals e.g. Microsoft, PwC, EY, Salesforce.",
+                "measurableTarget": "X% increase in PP&C Customer Satisfaction scores X% Reduction in software costs (contract term consolidation / optimisation)",
+                "risksAndDependencies": "-External regulatory requirements i.e. CPS230, -PP&C capacity to support high volume of low value activity,  -Internal cost challenges and stretches"
+                }
+                ]
+                },
         "ppt_template_path" : "./utils/mori_template_2.pptx",
 "1" : {
         "value_areas" : {
